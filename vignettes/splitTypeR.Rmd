@@ -16,6 +16,7 @@ BiocStyle::markdown()
 suppressPackageStartupMessages({
     library(knitr)
     library(SummarizedExperiment)
+    library(splitTypeR)
 })
 ```
 
@@ -99,6 +100,7 @@ if (!require("BiocManager", quietly = TRUE)) {
 
 BiocManager::install("splitTypeR") 
 
+library(splitTypeR)
 ```
 
 <br />
@@ -708,3 +710,5 @@ sessionInfo()
 ```
 
 <br />
+
+# References
