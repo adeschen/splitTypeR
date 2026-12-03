@@ -22,7 +22,7 @@ The RNA-seq data of the PDAC PDOs published in:
 All raw sequencing data are available from the NCBI dbGaP archive under
 accession number phs001611.v1.p1. The data is also available through the 
 Genomic Data Commons (GDC) under the project identifier ORGANOID-PANCREATIC. 
-In the GDS portal, most of the data is under controlled access except for the 
+In the GDC portal, most of the data is under controlled access except for the 
 transcriptome profiling (gene expression quantification) which is openly 
 available.
 
