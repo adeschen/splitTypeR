@@ -19,18 +19,7 @@ the modified S4 object when the new value is valid.
 A generic function for replacement of signatures slot in a 
 S4 object.
 }
-\examples{
- 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(signatures="character"))
-
-# Create an instance
-obj <- new("MyClass", signatures="123")
-
-# Call the generic (assuming a method is implemented)
-# signatures(obj) <- "333"
-
-}
 \author{
 Astrid Deschênes
 }
+\keyword{internal}

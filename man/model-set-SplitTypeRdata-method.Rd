@@ -21,31 +21,7 @@ valid.
 A function for replacement of the model slot in a 
 \code{SplitTypeRdata} class.
 }
-\examples{
-
-## Load required library
-library(mixtools)
-
-## Two demo signatures
-sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"), 
-    "SignatureB"=c("ACTR2", "AKT1"))
-    
-## Create a SplitTypeRdata object with the signatures
-demo <- new("SplitTypeRdata", signatures=sign)
-
-## Create demo model
-set.seed(121)
-modelExp <- normalmixEM(c(sample(1:25, size=12, replace=TRUE), 
-                sample(23:45, size=12, replace=TRUE)), k=2, verb=FALSE)
-                
-## Create demo models
-demoModels <- list()
-demoModels[[names(sign)[1]]] <- modelExp
-demoModels[[names(sign)[2]]] <- modelExp
-
-model(demo) <- demoModels
-
-}
 \author{
 Astrid Deschênes
 }
+\keyword{internal}
