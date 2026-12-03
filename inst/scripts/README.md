@@ -19,8 +19,16 @@ The RNA-seq data of the PDAC PDOs published in:
 > Responders to Chemotherapy in Pancreatic Cancer. Cancer Discov.
 > 2018;8(9):1112-1129. doi:10.1158/2159-8290.CD-18-0349
 
-The raw sequencing data are available from the NCBI dbGaP archive under
-accession number phs001611.v1.p1.
+All raw sequencing data are available from the NCBI dbGaP archive under
+accession number phs001611.v1.p1. The data is also available through the 
+Genomic Data Commons (GDC) under the project identifier ORGANOID-PANCREATIC. 
+In the GDS portal, most of the data is under controlled access except for the 
+transcriptome profiling (gene expression quantification) which is openly 
+available.
+
+All the information associated to each PDO (sex, tissue, etc..) comes 
+from the publicaly available supplementary table S1 associated to 
+Tiriac et al. (2018). 
 
 ### Processing
 
@@ -32,13 +40,18 @@ accession number phs001611.v1.p1.
    expressed in at least 20% of the PDOs. Only genes expressed in at least
    two samples were retained before processing.
 
+This specific processing has been implemented for this package.
+
 ### Content
 
 * `assays(se)[["normalizedCounts"]]`: the normalized expected counts.
 * `rowRanges(se)`: the genomic location of each gene, with the `gene_id`
   (Ensembl identifier), `gene_type` and `gene_name` columns.
 * `colData(se)`: the `Organoid_Line`, `Birth.Sex`, `Tissue.Source` and
-  `Tissue.Type` of each PDO.
+  `Tissue.Type` of each PDO. The `Organoid_Line`, `Birth.Sex`, and 
+  `Tissue.Source` respectively correspond to the `Organoid`, `Sex`, and `Site` 
+  columns in Table S1A from Tiriac et al. (2018). The `Tissue.Type` is 
+  derived from the `Tissue.Source` column.
 
 
 ## Moffitt_Tiriac_2018_Assignation.txt
