@@ -226,9 +226,106 @@ test_that("create a SplitTypeRdata object with threshold parameter in SplitTypeR
     
     expResults <- list("SignatureA"=0.1234, "SignatureB"=-0.2345)
     
-    paramTest <- SplitTypeRdata(threshold=expResults)
-    
+    sign <- list("SignatureA"=c("Gene1", "Gene2", "Gene3"),
+                 "SignatureB"=c("Gene10", "Gene12"))
+
+    paramTest <- SplitTypeRdata(signatures=sign, threshold=expResults)
+
     expect_equal(threshold(paramTest), expResults)
+})
+
+
+#############################################################################
+### Tests validity method
+#############################################################################
+
+## Small consistent set of slots used by the validity tests
+validSign <- list("SignatureA"=c("Gene1", "Gene2", "Gene3"),
+    "SignatureB"=c("Gene10", "Gene12"))
+validGSVA <- matrix(data=c(0.45, -0.32, 0.12, -0.51, 0.38, 0.29), nrow=2,
+    byrow=TRUE, dimnames=list(c("SignatureA", "SignatureB"),
+    c("Sample_1", "Sample_2", "Sample_3")))
+validSD <- list("SignatureA"=c(Sample_1=0.01, Sample_2=0.02, Sample_3=0.03),
+    "SignatureB"=c(Sample_1=0.04, Sample_2=0.05, Sample_3=0.06))
+validClass <- list("SignatureA"=data.frame(GSVA_score=c(0.45, -0.32, 0.12),
+        classification=c("SignatureA", "unclassified", "unclassified"),
+        row.names=c("Sample_1", "Sample_2", "Sample_3")),
+    "SignatureB"=NA)
+
+test_that("a SplitTypeRdata object with consistent slots should be valid", {
+
+    paramTest <- SplitTypeRdata(signatures=validSign, gsvaResults=validGSVA,
+        standardDeviation=validSD,
+        threshold=list("SignatureA"=0.1, "SignatureB"=NA),
+        classification=validClass)
+
+    expect_true(validObject(paramTest))
+})
+
+test_that("a SplitTypeRdata object without signatures but with other slots should generate an error", {
+
+    expect_error(SplitTypeRdata(gsvaResults=validGSVA),
+        "the 'signatures' slot must be set when the following slots are set: gsvaResults")
+})
+
+test_that("a SplitTypeRdata object with unnamed signatures should generate an error", {
+
+    expect_error(SplitTypeRdata(signatures=list(c("Gene1"), c("Gene2"))),
+        "the 'signatures' slot must be a list with a unique non-empty name")
+    expect_error(SplitTypeRdata(signatures=list("A"=c("Gene1"),
+        "A"=c("Gene2"))),
+        "the 'signatures' slot must be a list with a unique non-empty name")
+})
+
+test_that("a SplitTypeRdata object with non-character signature should generate an error", {
+
+    expect_error(SplitTypeRdata(signatures=list("A"=c(1, 2))),
+        "each entry of the 'signatures' slot must be a character vector")
+})
+
+test_that("a SplitTypeRdata object with gsvaResults not matching the signatures should generate an error", {
+
+    wrongGSVA <- validGSVA
+    rownames(wrongGSVA) <- c("SignatureA", "SignatureC")
+
+    expect_error(SplitTypeRdata(signatures=validSign, gsvaResults=wrongGSVA),
+        "the 'gsvaResults' slot must be a numeric matrix with one row per signature")
+})
+
+test_that("a SplitTypeRdata object with per-signature slot not matching the signatures should generate an error", {
+
+    expect_error(SplitTypeRdata(signatures=validSign,
+        threshold=list("Foo"=0.1)),
+        "the names of the 'threshold' slot must be identical to the signature names")
+    expect_error(SplitTypeRdata(signatures=validSign,
+        model=list("SignatureB"=NA, "SignatureA"=NA)),
+        "the names of the 'model' slot must be identical to the signature names")
+})
+
+test_that("a SplitTypeRdata object with a non-numeric threshold should generate an error", {
+
+    expect_error(SplitTypeRdata(signatures=validSign,
+        threshold=list("SignatureA"=c(0.1, 0.2), "SignatureB"="a")),
+        "each entry of the 'threshold' slot must be a single numeric value or NA")
+})
+
+test_that("a SplitTypeRdata object with samples not matching gsvaResults should generate an error", {
+
+    wrongSD <- validSD
+    names(wrongSD[["SignatureB"]]) <- c("Sample_1", "Sample_2", "Sample_9")
+
+    expect_error(SplitTypeRdata(signatures=validSign, gsvaResults=validGSVA,
+        standardDeviation=wrongSD),
+        "the samples of the 'standardDeviation' slot must be identical to the samples")
+})
+
+test_that("a setter assigning a value that does not match the signatures should generate an error", {
+
+    paramTest <- SplitTypeRdata(signatures=validSign, gsvaResults=validGSVA)
+
+    expect_error(threshold(paramTest) <- list("Foo"=0.1),
+        "the names of the 'threshold' slot must be identical to the signature names")
+    expect_null(threshold(paramTest))
 })
 
 test_that("create a SplitTypeRdata class with standardDeviation setter and getter should return an object", {
