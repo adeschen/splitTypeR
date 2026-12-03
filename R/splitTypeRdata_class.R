@@ -8,7 +8,7 @@
 #' 
 #' @name ListOrNULL-class
 #' @rdname ListOrNULL-class
-#' @exportClass ListOrNULL
+#' @keywords internal
 setClassUnion("ListOrNULL", members = c("list", "NULL"))
 
 
@@ -22,7 +22,7 @@ setClassUnion("ListOrNULL", members = c("list", "NULL"))
 #' 
 #' @name MatrixOrNULL-class
 #' @rdname MatrixOrNULL-class
-#' @exportClass MatrixOrNULL
+#' @keywords internal
 setClassUnion("MatrixOrNULL", members = c("matrix", "NULL"))
 
 
@@ -629,20 +629,9 @@ setMethod("classification", "SplitTypeRdata", function(x) {
 #' 
 #' @return the modified S4 object when the new value is valid.
 #' 
-#' @examples
-#'  
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(signatures="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", signatures="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # signatures(obj) <- "333"
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
-#' @export
+#' @keywords internal
 setGeneric("signatures<-", function(x, value) standardGeneric("signatures<-"))
 
 
@@ -659,22 +648,10 @@ setGeneric("signatures<-", function(x, value) standardGeneric("signatures<-"))
 #' @return the modified \code{SplitTypeRdata} object when the new value is 
 #' valid.
 #' 
-#' @examples
-#' 
-#' ## Create a SplitTypeRdata object
-#' paramDemo <- new("SplitTypeRdata")
-#' 
-#' ## Demo study data frame
-#' signaDemo <- list("SignatureA"=c("KRAS", "AKT1", "MTOR"), 
-#'     "SignatureB"=c("PIK3CB", "CTTN"))
-#' 
-#' ## Assign the new list to the signatures slot in the object
-#' signatures(paramDemo) <- signaDemo
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @importFrom methods validObject
-#' @export
+#' @keywords internal
 setMethod("signatures<-", "SplitTypeRdata", function(x, value) {
     x@signatures <- value
     
@@ -695,20 +672,9 @@ setMethod("signatures<-", "SplitTypeRdata", function(x, value) {
 #' 
 #' @return the modified S4 object when the new value is valid.
 #' 
-#' @examples
-#'  
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(gsvaResults="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", gsvaResults="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # gsvaResults(obj) <- "333"
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
-#' @export
+#' @keywords internal
 setGeneric("gsvaResults<-", function(x, value) 
     standardGeneric("gsvaResults<-"))
 
@@ -727,27 +693,10 @@ setGeneric("gsvaResults<-", function(x, value)
 #' @return the modified \code{SplitTypeRdata} object when the new value is 
 #' valid.
 #' 
-#' @examples
-#' 
-#' ## Two demo signatures
-#' sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"), 
-#'     "SignatureB"=c("ACTR2", "AKT1"))
-#'     
-#' ## Create a SplitTypeRdata object with the signatures
-#' demo <- new("SplitTypeRdata", signatures=sign)
-#' 
-#' ## Demo study data frame
-#' signaDemo <- matrix(data=c(0.23772165, -0.71262458, 0.42328775, 
-#'     -0.65149268, 0.18324268, 0.007158662), nrow=2, ncol=3, byrow=FALSE)
-#' colnames(signaDemo) <- paste0("Patient_", 1:3)
-#' rownames(signaDemo) <- c("SignatureA", "SignatureB")
-#' 
-#' gsvaResults(demo) <- signaDemo
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @importFrom methods validObject
-#' @export
+#' @keywords internal
 setMethod("gsvaResults<-", "SplitTypeRdata", function(x, value) {
     x@gsvaResults <- value
     
@@ -768,20 +717,9 @@ setMethod("gsvaResults<-", "SplitTypeRdata", function(x, value) {
 #' 
 #' @return the modified S4 object when the new value is valid.
 #' 
-#' @examples
-#'  
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(permutations="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", permutations="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # permutations(obj) <- "333"
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
-#' @export
+#' @keywords internal
 setGeneric("permutations<-", function(x, value) 
     standardGeneric("permutations<-"))
 
@@ -799,34 +737,10 @@ setGeneric("permutations<-", function(x, value)
 #' @return the modified \code{SplitTypeRdata} object when the new value is 
 #' valid.
 #' 
-#' @examples
-#' 
-#' ## Two demo signatures
-#' sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"), 
-#'     "SignatureB"=c("ACTR2", "AKT1"))
-#'     
-#' ## Create a SplitTypeRdata object with the signatures
-#' demo <- new("SplitTypeRdata", signatures=sign)
-#' 
-#' ## Demo study data frame
-#' demoPerm1 <- matrix(data=c(0.23772165, -0.71262458, 0.42328775, 
-#'         -0.65149268, 0.18324268, 0.007158662), nrow=2, ncol=3, byrow=FALSE)
-#' rownames(demoPerm1) <- paste0("Patient_", 1:2)
-#' 
-#' demoPerm2 <- matrix(data=c(0.29772165, 0.21262458, 0.42218775, 
-#'         0.65133268, 0.18324268, -0.017158662), nrow=2, ncol=4, byrow=FALSE)
-#' rownames(demoPerm2) <- paste0("Patient_", 1:2)
-#' demoPerm <- list()
-#' demoPerm[[names(sign)[1]]] <- demoPerm1
-#' demoPerm[[names(sign)[2]]] <- demoPerm2
-#' 
-#' 
-#' permutations(demo) <- demoPerm
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @importFrom methods validObject
-#' @export
+#' @keywords internal
 setMethod("permutations<-", "SplitTypeRdata", function(x, value) {
     x@permutations <- value
     
@@ -847,20 +761,9 @@ setMethod("permutations<-", "SplitTypeRdata", function(x, value) {
 #' 
 #' @return the modified S4 object when the new value is valid.
 #' 
-#' @examples
-#'  
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(model="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", model="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # model(obj) <- "333"
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
-#' @export
+#' @keywords internal
 setGeneric("model<-", function(x, value) 
     standardGeneric("model<-"))
 
@@ -878,34 +781,10 @@ setGeneric("model<-", function(x, value)
 #' @return the modified \code{SplitTypeRdata} object when the new value is 
 #' valid.
 #' 
-#' @examples
-#' 
-#' ## Load required library
-#' library(mixtools)
-#' 
-#' ## Two demo signatures
-#' sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"), 
-#'     "SignatureB"=c("ACTR2", "AKT1"))
-#'     
-#' ## Create a SplitTypeRdata object with the signatures
-#' demo <- new("SplitTypeRdata", signatures=sign)
-#' 
-#' ## Create demo model
-#' set.seed(121)
-#' modelExp <- normalmixEM(c(sample(1:25, size=12, replace=TRUE), 
-#'                 sample(23:45, size=12, replace=TRUE)), k=2, verb=FALSE)
-#'                 
-#' ## Create demo models
-#' demoModels <- list()
-#' demoModels[[names(sign)[1]]] <- modelExp
-#' demoModels[[names(sign)[2]]] <- modelExp
-#' 
-#' model(demo) <- demoModels
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @importFrom methods validObject
-#' @export
+#' @keywords internal
 setMethod("model<-", "SplitTypeRdata", function(x, value) {
     x@model <- value
     
@@ -926,20 +805,9 @@ setMethod("model<-", "SplitTypeRdata", function(x, value) {
 #' 
 #' @return the modified S4 object when the new value is valid.
 #' 
-#' @examples
-#'  
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(threshold="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", threshold="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # threshold(obj) <- "333"
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
-#' @export
+#' @keywords internal
 setGeneric("threshold<-", function(x, value) 
     standardGeneric("threshold<-"))
 
@@ -957,22 +825,10 @@ setGeneric("threshold<-", function(x, value)
 #' @return the modified \code{SplitTypeRdata} object when the new value is 
 #' valid.
 #' 
-#' @examples
-#' 
-#' ## Two demo signatures
-#' sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"), 
-#'     "SignatureB"=c("ACTR2", "AKT1"))
-#'     
-#' ## Create a SplitTypeRdata object with the signatures
-#' demo <- new("SplitTypeRdata", signatures=sign)
-#' 
-#' ## Assign a classification threshold to each signature
-#' threshold(demo) <- list("SignatureA"=0.12, "SignatureB"=-0.05)
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @importFrom methods validObject
-#' @export
+#' @keywords internal
 setMethod("threshold<-", "SplitTypeRdata", function(x, value) {
     x@threshold <- value
     
@@ -993,20 +849,9 @@ setMethod("threshold<-", "SplitTypeRdata", function(x, value) {
 #' 
 #' @return the modified S4 object when the new value is valid.
 #' 
-#' @examples
-#'  
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(standardDeviation="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", standardDeviation="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # standardDeviation(obj) <- "333"
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
-#' @export
+#' @keywords internal
 setGeneric("standardDeviation<-", function(x, value) 
     standardGeneric("standardDeviation<-"))
 
@@ -1027,26 +872,10 @@ setGeneric("standardDeviation<-", function(x, value)
 #' @return the modified \code{SplitTypeRdata} object when the new value is 
 #' valid.
 #' 
-#' @examples
-#' 
-#' ## Two demo signatures
-#' sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"), 
-#'     "SignatureB"=c("ACTR2", "AKT1"))
-#'     
-#' ## Create a SplitTypeRdata object with the signatures
-#' demo <- new("SplitTypeRdata", signatures=sign)
-#' 
-#' ## Create standard deviations
-#' demoSD <- list()
-#' demoSD[[names(sign)[1]]] <- c(0.01748988, 0.08992500, 0.11781061, 0.0747440)
-#' demoSD[[names(sign)[2]]] <- c(0.02058364, 0.08476766, 0.14783058, 0.1009961)
-#' 
-#' standardDeviation(demo) <- demoSD
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @importFrom methods validObject
-#' @export
+#' @keywords internal
 setMethod("standardDeviation<-", "SplitTypeRdata", function(x, value) {
     x@standardDeviation <- value
     
@@ -1067,20 +896,9 @@ setMethod("standardDeviation<-", "SplitTypeRdata", function(x, value) {
 #' 
 #' @return the modified S4 object when the new value is valid.
 #' 
-#' @examples
-#'  
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(upscaling="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", upscaling="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # upscaling(obj) <- "333"
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
-#' @export
+#' @keywords internal
 setGeneric("upscaling<-", function(x, value) 
     standardGeneric("upscaling<-"))
 
@@ -1098,28 +916,10 @@ setGeneric("upscaling<-", function(x, value)
 #' @return the modified \code{SplitTypeRdata} object when the new value is 
 #' valid.
 #' 
-#' @examples
-#' 
-#' ## Two demo signatures
-#' sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"), 
-#'     "SignatureB"=c("ACTR2", "AKT1"))
-#'     
-#' ## Create a SplitTypeRdata object with the signatures
-#' demo <- new("SplitTypeRdata", signatures=sign)
-#' 
-#' ## Create demo upscaling data
-#' demoUp <- list()
-#' demoUp[[names(sign)[1]]] <- matrix(data=c(0.0174988, 0.0892500, 0.1178101, 
-#' 0.0744401, 0.0654692, 0.2546492), nrow=2, ncol=3, byrow=FALSE)
-#' demoUp[[names(sign)[2]]] <- matrix(data=c(0.3749488, 0.4894500, 0.2118101, 
-#' 0.4444401, 0.4154692, 0.8543392), nrow=2, ncol=3, byrow=FALSE)
-#' 
-#' upscaling(demo) <- demoUp
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @importFrom methods validObject
-#' @export
+#' @keywords internal
 setMethod("upscaling<-", "SplitTypeRdata", function(x, value) {
     x@upscaling <- value
     
@@ -1141,20 +941,9 @@ setMethod("upscaling<-", "SplitTypeRdata", function(x, value) {
 #' 
 #' @return the modified S4 object when the new value is valid.
 #' 
-#' @examples
-#'  
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(classification="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", classification="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # classification(obj) <- "333"
-#' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
-#' @export
+#' @keywords internal
 setGeneric("classification<-", function(x, value) 
     standardGeneric("classification<-"))
 
@@ -1172,36 +961,10 @@ setGeneric("classification<-", function(x, value)
 #' @return the modified \code{SplitTypeRdata} object when the new value is 
 #' valid.
 #' 
-#' @examples
-#'
-#' ## Two demo signatures
-#' sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"),
-#'     "SignatureB"=c("ACTR2", "AKT1"))
-#'
-#' ## Create a SplitTypeRdata object with the signatures
-#' demo <- new("SplitTypeRdata", signatures=sign)
-#'
-#' ## Create the classification of 3 samples for each signature
-#' ## Each entry contains the GSVA score of each sample and its
-#' ## classification (the signature name or "unclassified")
-#' demoClass <- list()
-#' demoClass[["SignatureA"]] <- data.frame(GSVA_score=c(0.45, -0.32, 0.12),
-#'     classification=c("SignatureA", "unclassified", "unclassified"),
-#'     row.names=c("Sample_1", "Sample_2", "Sample_3"))
-#' demoClass[["SignatureB"]] <- data.frame(GSVA_score=c(-0.51, 0.38, 0.29),
-#'     classification=c("unclassified", "SignatureB", "SignatureB"),
-#'     row.names=c("Sample_1", "Sample_2", "Sample_3"))
-#'
-#' ## Assign the classification to the object
-#' classification(demo) <- demoClass
-#'
-#' ## Get the classification for the first signature
-#' classification(demo)[["SignatureA"]]
-#'
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @importFrom methods validObject
-#' @export
+#' @keywords internal
 setMethod("classification<-", "SplitTypeRdata", function(x, value) {
     x@classification <- value
     

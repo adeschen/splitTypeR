@@ -19,18 +19,7 @@ the modified S4 object when the new value is valid.
 A generic function for replacement of threshold slot in a 
 S4 object.
 }
-\examples{
- 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(threshold="character"))
-
-# Create an instance
-obj <- new("MyClass", threshold="123")
-
-# Call the generic (assuming a method is implemented)
-# threshold(obj) <- "333"
-
-}
 \author{
 Astrid Deschênes
 }
+\keyword{internal}
