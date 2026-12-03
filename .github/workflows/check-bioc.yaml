@@ -56,9 +56,9 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { os: ubuntu-latest, r: 'devel', bioc: 'devel', cont: "bioconductor/bioconductor_docker:devel-R-4.6.0"}
-          - { os: macOS-latest, r: '4.6', bioc: '3.23'}
-          - { os: windows-latest, r: '4.6', bioc: '3.23'}
+          - { os: ubuntu-latest, r: 'devel', bioc: 'devel', cont: "bioconductor/bioconductor_docker:devel-r-4.7.0"}
+          - { os: macOS-latest, r: '4.6', bioc: '3.24'}
+          - { os: windows-latest, r: '4.6', bioc: '3.24'}
           ## Check https://github.com/r-lib/actions/tree/master/examples
           ## for examples using the http-user-agent
     env:
