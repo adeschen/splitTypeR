@@ -96,14 +96,101 @@ setClass("SplitTypeRdata",
         )
 )
 
+## Slots that contain one entry per signature
+perSignatureSlots <- c("permutations", "standardDeviation", "upscaling",
+    "model", "threshold", "classification")
+
+## TRUE when the entry is a single NA value, used for a signature
+## for which the mixture model could not be calculated
+isSingleNA <- function(x) {
+    length(x) == 1 && !is.list(x) && is.na(x)
+}
+
+## Validate the signatures slot
+validateSignaturesSlot <- function(signatures) {
+    sNames <- names(signatures)
+    if (length(signatures) == 0 || is.null(sNames) || any(sNames == "") ||
+            anyDuplicated(sNames) > 0) {
+        return(paste0("the 'signatures' slot must be a list with a ",
+            "unique non-empty name for each signature"))
+    }
+    if (!all(vapply(signatures, is.character, logical(1)))) {
+        return(paste0("each entry of the 'signatures' slot must be a ",
+            "character vector of gene names"))
+    }
+    character(0)
+}
+
+## Validate that the slots match the signatures
+validateSignatureNames <- function(object) {
+    sNames <- names(object@signatures)
+    msg <- character(0)
+    gsva <- object@gsvaResults
+    if (!is.null(gsva) && (!is.numeric(gsva) || nrow(gsva) != length(sNames)
+            || !setequal(rownames(gsva), sNames))) {
+        msg <- c(msg, paste0("the 'gsvaResults' slot must be a numeric ",
+            "matrix with one row per signature (row names identical to ",
+            "the signature names)"))
+    }
+    for (slotName in perSignatureSlots) {
+        value <- slot(object, slotName)
+        if (!is.null(value) && !identical(names(value), sNames)) {
+            msg <- c(msg, paste0("the names of the '", slotName, "' slot ",
+                "must be identical to the signature names"))
+        }
+    }
+    thr <- object@threshold
+    if (!is.null(thr) && !all(vapply(thr, function(x) {
+            isSingleNA(x) || (is.numeric(x) && length(x) == 1)},
+            logical(1)))) {
+        msg <- c(msg, paste0("each entry of the 'threshold' slot must be a ",
+            "single numeric value or NA"))
+    }
+    msg
+}
+
+## Validate that the slots match the samples of the GSVA results
+validateSampleNames <- function(object) {
+    samples <- colnames(object@gsvaResults)
+    if (is.null(samples)) return(character(0))
+    getNames <- list(standardDeviation=names, permutations=rownames,
+        upscaling=rownames, classification=rownames)
+    msg <- character(0)
+    for (slotName in names(getNames)) {
+        value <- slot(object, slotName)
+        ok <- vapply(value, function(x) {
+            isSingleNA(x) || identical(getNames[[slotName]](x), samples)},
+            logical(1))
+        if (!all(ok)) {
+            msg <- c(msg, paste0("the samples of the '", slotName, "' slot ",
+                "must be identical to the samples (column names) of the ",
+                "'gsvaResults' slot"))
+        }
+    }
+    msg
+}
+
 ## Validation
 setValidity("SplitTypeRdata", function(object) {
 
-    if (!is.null(object@signatures)) {
-        signTmp <- names(object@signatures)
+    otherSlots <- c("gsvaResults", perSignatureSlots)
+    if (is.null(object@signatures)) {
+        filled <- !vapply(otherSlots, function(s) is.null(slot(object, s)),
+            logical(1))
+        if (any(filled)) {
+            return(paste0("the 'signatures' slot must be set when the ",
+                "following slots are set: ",
+                paste0(otherSlots[filled], collapse=", ")))
+        }
+        return(TRUE)
     }
-    
-    TRUE
+
+    msg <- validateSignaturesSlot(object@signatures)
+    if (length(msg) == 0) {
+        msg <- c(validateSignatureNames(object), validateSampleNames(object))
+    }
+
+    if (length(msg) == 0) TRUE else msg
 })
 
 
