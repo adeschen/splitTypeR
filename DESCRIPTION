@@ -1,6 +1,6 @@
 Package: splitTypeR
 Type: Package
-Version: 0.99.9
+Version: 0.99.10
 Date: 2026-10-24
 Title: Transcriptomic Classification using Mixture of Normal Distributions
 Description: The splitTypeR package enables the classification of bulk 
