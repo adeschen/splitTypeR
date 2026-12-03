@@ -27,7 +27,7 @@ transcriptome profiling (gene expression quantification) which is openly
 available.
 
 All the information associated to each PDO (sex, tissue, etc..) comes 
-from the publicaly available supplementary table S1 associated to 
+from the publicly available supplementary table S1 associated to 
 Tiriac et al. (2018). 
 
 ### Processing
@@ -40,7 +40,8 @@ Tiriac et al. (2018).
    expressed in at least 20% of the PDOs. Only genes expressed in at least
    two samples were retained before processing.
 
-This specific processing has been implemented for this package.
+The dataset resulting from this specific processing has been created 
+for this package.
 
 ### Content
 
