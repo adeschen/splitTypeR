@@ -30,7 +30,7 @@ test_that("plotDensityWithUpscalingSamplesBimodal() must return an error when si
     set.seed(1221)
 
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-        expectedCountsMatrix=expNormalCountsDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo, 
         permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     expect_error(plotDensityWithUpscalingSamplesBimodal(x=results, 
@@ -44,7 +44,7 @@ test_that("plotDensityWithUpscalingSamplesBimodal() must return an error when x 
     set.seed(121)
 
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-        expectedCountsMatrix=expNormalCountsDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo, 
         permRatio=0.75, permNbr=5, upscaleNbr=3)
     
     model(results) <- NULL
@@ -59,7 +59,7 @@ test_that("plotDensityWithUpscalingSamplesBimodal() must return NULL invisibly w
     set.seed(121)
 
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-        expectedCountsMatrix=expNormalCountsDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo, 
         permRatio=0.75, permNbr=10, upscaleNbr=5)
 
     ## Use a null device to prevent the creation of a Rplots.pdf file
@@ -75,7 +75,7 @@ test_that("plotDensityWithUpscalingSamplesBimodal() must restore the graphical p
     set.seed(121)
 
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-        expectedCountsMatrix=expNormalCountsDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo, 
         permRatio=0.75, permNbr=10, upscaleNbr=5)
 
     ## Use a null device to prevent the creation of a Rplots.pdf file
@@ -112,7 +112,7 @@ test_that("plotPermutationSamplesDistribution() must return an error when the si
     set.seed(1221)
 
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-        expectedCountsMatrix=log2(expNormalCountsDemo + 1), 
+        expectedCountsMatrixLog=log2(expNormalCountsDemo + 1), 
         permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     expect_error(plotPermutationSamplesDistribution(x=results, 
@@ -128,7 +128,7 @@ test_that("plotPermutationSamplesDistribution() must return an error when one sa
     set.seed(1221)
 
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-        expectedCountsMatrix=expNormalCountsDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo, 
         permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     expect_error(plotPermutationSamplesDistribution(x=results, 
@@ -141,7 +141,7 @@ test_that("plotPermutationSamplesDistribution() must return a ggplot object when
     set.seed(1241)
 
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-        expectedCountsMatrix=expNormalCountsDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo, 
         permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     resultGraph <- plotPermutationSamplesDistribution(x=results, 
@@ -175,7 +175,7 @@ test_that("plotPermutationSamplesNormal() must return an error when signature is
     set.seed(1221)
     
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-                expectedCountsMatrix=log2(expNormalCountsDemo+1), 
+                expectedCountsMatrixLog=log2(expNormalCountsDemo+1), 
                 permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     expect_error(plotPermutationSamplesNormal(x=results, 
@@ -190,7 +190,7 @@ test_that("plotPermutationSamplesNormal() must return an error when one sample i
     set.seed(1221)
     
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-                                   expectedCountsMatrix=expNormalCountsDemo, 
+                                   expectedCountsMatrixLog=expNormalCountsDemo, 
                                    permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     expect_error(plotPermutationSamplesNormal(x=results, 
@@ -203,7 +203,7 @@ test_that("plotPermutationSamplesNormal() must return a ggplot object when succe
     set.seed(1241)
     
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-                expectedCountsMatrix=log2(expNormalCountsDemo+1), 
+                expectedCountsMatrixLog=log2(expNormalCountsDemo+1), 
                 permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     resultGraph <- plotPermutationSamplesNormal(x=results, 
