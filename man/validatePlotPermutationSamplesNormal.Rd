@@ -45,7 +45,7 @@ set.seed(1221)
 ## Run classification on the 30 patients using 10 permutations on 75\% of 
 ## the dataset, and 10 points per patient for the up-scaling step
 results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-    expectedCountsMatrix=log2(expNormalCountsDemo + 1), 
+    expectedCountsMatrixLog=log2(expNormalCountsDemo + 1), 
     permRatio=0.75, permNbr=10, upscaleNbr=5)
     
 ## Validation should return TRUE when all parameters are valid

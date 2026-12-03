@@ -16,7 +16,7 @@ test_that("validatePlotDensityWithUpscalingSamplesBimodal() must return TRUE whe
     set.seed(121)
     
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-                    expectedCountsMatrix=expNormalCountsDemo, 
+                    expectedCountsMatrixLog=expNormalCountsDemo, 
                     permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     expect_true(splitTypeR:::validatePlotDensityWithUpscalingSamplesBimodal(x=results,
@@ -35,7 +35,7 @@ test_that("validatePlotPermutationSamplesNormal() must return TRUE when all para
     set.seed(121)
     
     results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-                    expectedCountsMatrix=expNormalCountsDemo, 
+                    expectedCountsMatrixLog=expNormalCountsDemo, 
                     permRatio=0.75, permNbr=10, upscaleNbr=5)
     
     expect_true(splitTypeR:::validatePlotPermutationSamplesNormal(x=results, 

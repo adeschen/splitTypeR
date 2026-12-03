@@ -18,7 +18,7 @@ test_that("runSubtypingBimodal() must return error when geneLists is a list with
     gList[["test"]] <- c("ABC1", "ABC2")
     
     expect_error(runSubtypingBimodal(geneLists=gList, 
-        expectedCountsMatrix=matrix(data=rep(3, 6), nrow = 2), 
+        expectedCountsMatrixLog=matrix(data=rep(3, 6), nrow = 2), 
         permRatio=0.8, permNbr=10, upscaleNbr=4), error_message)
 })
 

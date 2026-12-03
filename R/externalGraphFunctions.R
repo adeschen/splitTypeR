@@ -50,7 +50,7 @@
 #' ## Run classification on the 30 patients using 20 permutations on 75% of 
 #' ## the dataset, and 10 points per patient for the up-scaling step
 #' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-#'     expectedCountsMatrix=expNormalCountsDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
 #'     permRatio=0.75, permNbr=20, upscaleNbr=5)
 #'     
 #' ## Graph result
@@ -179,7 +179,7 @@ plotDensityWithUpscalingSamplesBimodal <- function(x, signature, breaks=22L,
 #' ## Run classification on the 30 patients using 20 permutations on 75% of 
 #' ## the dataset, and 10 points per patient for the up-scaling step
 #' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-#'     expectedCountsMatrix=expNormalCountsDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
 #'     permRatio=0.75, permNbr=30, upscaleNbr=5)
 #'     
 #' ## Graph the enrichment results from the permutation for 3 samples
@@ -285,7 +285,7 @@ plotPermutationSamplesDistribution <- function(x, signature, samples,
 #' ## Run classification on the 30 patients using 20 permutations on 75% of 
 #' ## the dataset, and 10 points per patient for the up-scaling step
 #' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-#'     expectedCountsMatrix=log2(expNormalCountsDemo + 1), 
+#'     expectedCountsMatrixLog=log2(expNormalCountsDemo + 1), 
 #'     permRatio=0.75, permNbr=30, upscaleNbr=5)
 #'     
 #' ## Graph the enrichment results from the permutation for 3 samples
