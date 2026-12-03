@@ -89,17 +89,21 @@ This classification method is designed for bulk transcriptomic datasets.
 
 # Installation
 
-As with any R package, the __`r Rpackage("splitTypeR")`__ package should first 
-be loaded with the following command:
+The __`r Rpackage("splitTypeR")`__ package can be installed from
+Bioconductor with the following commands:
 
-```{r loadingPackage, warning=FALSE, message=FALSE, eval=FALSE}
-
+```{r installation, eval=FALSE}
 if (!require("BiocManager", quietly = TRUE)) {
     install.packages("BiocManager")
 }
 
-BiocManager::install("splitTypeR") 
+BiocManager::install("splitTypeR")
+```
 
+As with any R package, the __`r Rpackage("splitTypeR")`__ package should
+then be loaded with the following command:
+
+```{r loadingPackage, warning=FALSE, message=FALSE}
 library(splitTypeR)
 ```
 
