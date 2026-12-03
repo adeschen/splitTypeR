@@ -1,3 +1,36 @@
+CHANGES IN VERSION 0.99.10
+--------------------------
+
+NEW FEATURES
+
+    - The validity method of the SplitTypeRdata class now checks the 
+    consistency between the slots: the signatures must be set before any 
+    other slot, the signatures must have unique non-empty names, the 
+    per-signature slots must use the signature names, each threshold must 
+    be a single numeric value (or NA) and the samples must match the 
+    column names of the GSVA results.
+
+    - A package logo has been added (man/figures/logo.png). The logo is 
+    licensed under CC BY 4.0. Its source code is available at 
+    https://github.com/adeschen/splitTypeR_logo.
+
+BUG FIXES
+
+    - The setters of the SplitTypeRdata class and the ListOrNULL and
+    MatrixOrNULL class unions are no longer exported. The SplitTypeRdata 
+    object is now read-only for users through the exported getters.
+    
+    - The examples and the tests now use the full argument name 
+    expectedCountsMatrixLog in the calls to runSubtypingBimodal() instead 
+    of relying on partial argument matching.
+    
+DOCUMENTATION
+
+    - The installation section of the vignette has been updated. 
+    
+    - A References title has been added to the vignette.
+    
+    
 CHANGES IN VERSION 0.99.9
 -------------------------
 
