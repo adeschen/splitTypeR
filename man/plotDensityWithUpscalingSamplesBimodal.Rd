@@ -17,9 +17,6 @@ plotDensityWithUpscalingSamplesBimodal(
 )
 }
 \arguments{
-\item{x}{a "SplitTypeRdata" object, the output object 
-from \code{runSubtyping}function, to be graphed.}
-
 \item{signature}{a \code{character} string representing the signature 
 that will be used to create the graph. The signature must 
 be present in the object.}
@@ -40,6 +37,10 @@ Default: \code{"azure4"}.}
 \item{colorFillingSamples}{a \code{character} string representing the 
 color of the histogram filling for the sample distribution. 
 Default: \code{"azure3"}.}
+
+\item{a}{\code{SplitTypeRdata} object containing the signature-specific 
+classification for each sample as well as all the results generated at 
+each step of the statistical workflow.}
 }
 \value{
 \code{NULL}, invisibly. The function is called for its side 
