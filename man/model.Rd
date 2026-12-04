@@ -3,30 +3,31 @@
 \encoding{UTF-8}
 \name{model}
 \alias{model}
-\title{Generic function for getting the model slot in a class}
+\alias{model,SplitTypeRdata-method}
+\title{Getter for the model slot in a SplitTypeRdata class}
 \usage{
 model(x)
+
+\S4method{model}{SplitTypeRdata}(x)
 }
 \arguments{
-\item{x}{an object.}
+\item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-an object.
+\code{NULL} or a \code{list} of the mixture models calculated  
+for each signature. The \code{list} should have one entry per signature.
 }
 \description{
-A generic function for getting the model slot in a 
-class. The function is implemented for the \code{SplitTypeRdata} class.
+A function for getting the model slot in a 
+\code{SplitTypeRdata} class.
 }
 \examples{
 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(model="character"))
+## Create a SplitTypeRdata object
+splitData <- SplitTypeRdata()
 
-# Create an instance
-obj <- new("MyClass", model="123")
-
-# Call the generic (assuming a method is implemented)
-# model(obj)
+## Extract the model slot for the object
+model(splitData)
 
 }
 \author{
