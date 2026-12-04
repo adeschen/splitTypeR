@@ -8,19 +8,19 @@
 validateRunSubtypingSubSection(nbAll, permRatio, permNbr, upscaleNbr)
 }
 \arguments{
-\item{nbAll}{a \code{integer} representing the total number of samples 
+\item{nbAll}{an \code{integer} representing the total number of samples 
 present in the expression matrix.}
 
 \item{permRatio}{a \code{numeric} between 0 and 1 representing the
 number of samples that are retained for the permutation step. The 
-rounded value of the number of patients multiplied by this \code{numeric}  
-should be inferior to the total number of patients so that the 
+rounded value of the number of samples multiplied by this \code{numeric}  
+should be lower than the total number of samples so that the 
 permutation step is not done on the entire cohort.}
 
-\item{permNbr}{a \code{integer} bigger than or equal to 5 representing the
+\item{permNbr}{an \code{integer} bigger than or equal to 5 representing the
 number of permutation samplings done.}
 
-\item{upscaleNbr}{a \code{integer}, 2 or higher, representing the
+\item{upscaleNbr}{an \code{integer}, 2 or higher, representing the
 number of values taken from the normal distribution for each sample to run 
 the upscaling step.}
 }

@@ -15,7 +15,7 @@
 #' @param permRatio a \code{numeric} between 0 and 1 representing the
 #' number of samples that are retained for the permutation step.
 #' 
-#' @param permNbr a \code{integer} bigger than or equal to 5 representing the
+#' @param permNbr an \code{integer} bigger than or equal to 5 representing the
 #' number of permutation samplings done. 
 #' 
 #' @returns a \code{list} containing two entries named "PERMUTATIONS" and "SD".
@@ -121,8 +121,8 @@ permuteGSVA <- function(geneLists, countMatrix, permRatio, permNbr) {
 #' entry contains a \code{vector} of the standard deviations for each sample as 
 #' calculated from the permutations. 
 #' 
-#' @param nbValues a \code{integer} superior or egal to 2 representing the 
-#' number of values sampled. 
+#' @param nbValues an \code{integer} greater than or equal to 2 representing
+#' the number of values sampled.
 #' 
 #' @returns a \code{list} containing one entry for each gene signature present 
 #' in the \code{geneLists} object. Each entry contains a \code{matrix} with 
@@ -376,7 +376,7 @@ calculateThreshold <- function(geneLists, modelMix) {
 #' reject the null hypothesis are assigned to the signature classification. 
 #' By contrast, samples that fail to reject the null hypothesis remain 
 #' unclassified. The null hypothesis is rejected when the probability of 
-#' the samples being part of the alternative distribution is inferior to 0.05. 
+#' the samples being part of the alternative distribution is lower than 0.05. 
 #' 
 #' @param geneLists a \code{list} containing signature gene lists. 
 #'

@@ -9,20 +9,20 @@
 #' 
 #' @param expectedCountsMatrixLog a log2-normalized gene expression data 
 #' \code{matrix} with rows corresponding to genes and columns to samples. 
-#' Other data that also be used as long as it conforms with the Gaussian 
+#' Other data can also be used as long as it conforms with the Gaussian 
 #' behavior. As examples, log2(TPM + 1), log2(CPM + 1), or vst(counts) would 
 #' be acceptable.
 #' 
 #' @param permRatio a \code{numeric} between 0 and 1 representing the
 #' number of samples that are retained for the permutation step. The 
-#' rounded value of the number of patients multiplied by this \code{numeric}  
-#' should be inferior to the total number of patients so that the 
+#' rounded value of the number of samples multiplied by this \code{numeric}  
+#' should be lower than the total number of samples so that the 
 #' permutation step is not done on the entire cohort.
 #'
-#' @param permNbr a \code{integer} bigger than or equal to 5 representing the
+#' @param permNbr an \code{integer} bigger than or equal to 5 representing the
 #' number of permutation sampling done. 
 #' 
-#' @param upscaleNbr a \code{integer}, 2 or higher, representing the
+#' @param upscaleNbr an \code{integer}, 2 or higher, representing the
 #' number of values taken for the normal distribution for each sample to run 
 #' the upscaling step. 
 #' 
@@ -94,19 +94,19 @@ validateRunSubtyping <- function(geneLists, expectedCountsMatrixLog,
 #' runSubtyping function. When a parameter is incorrect, a message is sent to 
 #' the user before quitting the program.
 #' 
-#' @param nbAll a \code{integer} representing the total number of samples 
+#' @param nbAll an \code{integer} representing the total number of samples 
 #' present in the expression matrix. 
 #' 
 #' @param permRatio a \code{numeric} between 0 and 1 representing the
 #' number of samples that are retained for the permutation step. The 
-#' rounded value of the number of patients multiplied by this \code{numeric}  
-#' should be inferior to the total number of patients so that the 
+#' rounded value of the number of samples multiplied by this \code{numeric}  
+#' should be lower than the total number of samples so that the 
 #' permutation step is not done on the entire cohort.
 #'
-#' @param permNbr a \code{integer} bigger than or equal to 5 representing the
+#' @param permNbr an \code{integer} bigger than or equal to 5 representing the
 #' number of permutation samplings done. 
 #' 
-#' @param upscaleNbr a \code{integer}, 2 or higher, representing the
+#' @param upscaleNbr an \code{integer}, 2 or higher, representing the
 #' number of values taken from the normal distribution for each sample to run 
 #' the upscaling step. 
 #' 
