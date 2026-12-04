@@ -43,10 +43,26 @@
 #'     two normal distributions
 #'     \item \link{getGeneSignaturesNames} for the names of the available and 
 #'     ready-to-use gene signature lists
-#'     \item \link{getGeneSignatures} for the available and 
+#'     \item \link{getGeneSignatures} for the available and
 #'     ready-to-use gene signature lists
+#'     \item \link{getGenesInSignature} for the genes of a specific
+#'     ready-to-use gene signature list
+#'     \item \link{SplitTypeRdata-class} for the object returned by
+#'     \link{runSubtypingBimodal}, whose content is accessed with the
+#'     getters \link{signatures}, \link{gsvaResults}, \link{permutations},
+#'     \link{standardDeviation}, \link{upscaling}, \link{model},
+#'     \link{threshold} and \link{classification}
+#'     \item \link{plotPermutationSamplesDistribution} for a graph of the
+#'     enrichment results obtained during the permutation step for
+#'     selected samples
+#'     \item \link{plotPermutationSamplesNormal} for violin plots of the
+#'     enrichment results obtained during the permutation step for
+#'     selected samples
+#'     \item \link{plotDensityWithUpscalingSamplesBimodal} for a graph of
+#'     the signature and alternative distributions obtained from the
+#'     up-scaling step
 #' }
-#' 
+#'
 #' @encoding UTF-8
 #' @keywords package
 "_PACKAGE"
