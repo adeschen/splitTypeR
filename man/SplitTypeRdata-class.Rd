@@ -16,7 +16,7 @@ for each signature. The \code{list} should have one entry per signature.
 Default: \code{NULL}.}
 
 \item{\code{gsvaResults}}{\code{NULL} or a  \code{numeric} \code{matrix} with 
-the sample GSVA results for each signature. The \code{matrix} should be 
+the sample GSVA results for each signature. The \code{matrix} should 
 have one row per signature. 
 Default: \code{NULL}.}
 

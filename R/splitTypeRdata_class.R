@@ -33,7 +33,7 @@ setClassUnion("MatrixOrNULL", members = c("matrix", "NULL"))
 #' Default: \code{NULL}.
 #' 
 #' @slot gsvaResults \code{NULL} or a  \code{numeric} \code{matrix} with 
-#' the sample GSVA results for each signature. The \code{matrix} should be 
+#' the sample GSVA results for each signature. The \code{matrix} should 
 #' have one row per signature. 
 #' Default: \code{NULL}.
 #' 
@@ -310,7 +310,8 @@ setGeneric("signatures", function(x) standardGeneric("signatures"))
 #' 
 #' @param x a \code{SplitTypeRdata} object.
 #' 
-#' @return a \code{list}.
+#' @return \code{NULL} or a \code{list} of the genes for each signature. 
+#' The \code{list} should have one entry per signature. 
 #' 
 #' @examples
 #' 
@@ -363,7 +364,7 @@ setGeneric("gsvaResults", function(x) standardGeneric("gsvaResults"))
 #' @param x a \code{SplitTypeRdata} object.
 #' 
 #' @return \code{NULL} or a \code{matrix} of the GSVA results for each 
-#' signature. The \code{matrix} should have one entry per signature. 
+#' signature. The \code{matrix} should have one row per signature. 
 #' 
 #' @examples
 #' 
@@ -408,14 +409,15 @@ setMethod("gsvaResults", "SplitTypeRdata", function(x) {
 setGeneric("permutations", function(x) standardGeneric("permutations"))
 
 
-#' Getter for the signatures slot in a SplitTypeRdata class
+#' Getter for the permutations slot in a SplitTypeRdata class
 #' 
 #' @description A function for getting the permutations slot in a 
 #' \code{SplitTypeRdata} class. 
 #' 
 #' @param x a \code{SplitTypeRdata} object.
 #' 
-#' @return a \code{list}.
+#' @return \code{NULL} or a \code{list} of the permutation results for 
+#' each signature. The \code{list} should have one entry per signature.
 #' 
 #' @examples
 #' 
