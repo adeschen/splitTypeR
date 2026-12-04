@@ -7,7 +7,7 @@
 #' selected signature. The graph also contains the histogram of the 
 #' enriched scores for the upscaled dataset (not the original dataset).
 #' 
-#' @param a \code{SplitTypeRdata} object, the output of the 
+#' @param x a \code{SplitTypeRdata} object, the output of the 
 #' \code{\link{runSubtypingBimodal}} function, to be graphed.
 #'
 #' @param signature a \code{character} string representing the signature 
@@ -248,8 +248,8 @@ plotPermutationSamplesDistribution <- function(x, signature, samples,
 #' as violin plots, as obtained from the permutation step, for the selected 
 #' samples.
 #'
-#' @param x a \code{list} of class "splitTypeResults", the output object 
-#' from \code{runSubtyping}function, to be graphed.
+#' @param x a \code{SplitTypeRdata} object, the output of the 
+#' \code{\link{runSubtypingBimodal}} function, to be graphed.
 #'
 #' @param signature a \code{character} string representing the signature 
 #' that will be used to create the graph. The signature must 
