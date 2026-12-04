@@ -19,8 +19,8 @@ and the signatures (row).}
 entry contains a \code{vector} of the standard deviations for each sample as 
 calculated from the permutations.}
 
-\item{nbValues}{a \code{integer} superior or egal to 2 representing the 
-number of values sampled.}
+\item{nbValues}{an \code{integer} greater than or equal to 2 representing
+the number of values sampled.}
 }
 \value{
 a \code{list} containing one entry for each gene signature present 
