@@ -19,7 +19,7 @@ signature gene lists.}
 \item{permRatio}{a \code{numeric} between 0 and 1 representing the
 number of samples that are retained for the permutation step.}
 
-\item{permNbr}{a \code{integer} bigger than or equal to 5 representing the
+\item{permNbr}{an \code{integer} bigger than or equal to 5 representing the
 number of permutation samplings done.}
 }
 \value{

@@ -157,7 +157,7 @@ plotDensityWithUpscalingSamplesBimodal <- function(x, signature, breaks=22L,
 #' @param size a \code{numeric} that represents the size of the points 
 #' on the graph. Default: \code{0.95}.
 #' 
-#' @param seed a \code{integer} that will be used as seed to make the jitter 
+#' @param seed an \code{integer} that will be used as seed to make the jitter 
 #' reproducible. If \code{NA}, the seed is initialized with a random value. 
 #' Default: \code{NA}.
 #' 
