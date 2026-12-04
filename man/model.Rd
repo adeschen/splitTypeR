@@ -23,11 +23,19 @@ A function for getting the model slot in a
 }
 \examples{
 
-## Create a SplitTypeRdata object
-splitData <- SplitTypeRdata()
+## Load the demo signatures and expression data
+data("signaturesDemo")
+data("expNormalCountsDemo")
 
-## Extract the model slot for the object
-model(splitData)
+## Run the classification on the demo data
+set.seed(121)
+results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
+    permRatio=0.75, permNbr=20, upscaleNbr=10)
+
+## Means of the two normal distributions of the mixture model
+## for the Classical signature
+model(results)$Classical$mu
 
 }
 \author{

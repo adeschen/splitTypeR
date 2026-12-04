@@ -23,11 +23,18 @@ A function for getting the classification slot in a
 }
 \examples{
 
-## Create a SplitTypeRdata object
-splitData <- SplitTypeRdata()
+## Load the demo signatures and expression data
+data("signaturesDemo")
+data("expNormalCountsDemo")
 
-## Extract the model slot for the object
-classification(splitData)
+## Run the classification on the demo data
+set.seed(121)
+results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
+    permRatio=0.75, permNbr=20, upscaleNbr=10)
+
+## Classification of the first samples for the Classical signature
+head(classification(results)$Classical)
 
 }
 \author{

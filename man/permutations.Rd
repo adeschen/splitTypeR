@@ -23,11 +23,19 @@ A function for getting the permutations slot in a
 }
 \examples{
 
-## Create a SplitTypeRdata object
-splitData <- SplitTypeRdata()
+## Load the demo signatures and expression data
+data("signaturesDemo")
+data("expNormalCountsDemo")
 
-## Extract the permutations slot for the object
-permutations(splitData)
+## Run the classification on the demo data
+set.seed(121)
+results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
+    permRatio=0.75, permNbr=20, upscaleNbr=10)
+
+## First 5 permutations (columns) for the first 5 samples (rows)
+## of the Classical signature
+permutations(results)$Classical[seq_len(5), seq_len(5)]
 
 }
 \author{
