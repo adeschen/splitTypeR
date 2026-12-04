@@ -7,9 +7,8 @@
 #' selected signature. The graph also contains the histogram of the 
 #' enriched scores for the upscaled dataset (not the original dataset).
 #' 
-#' @param a \code{SplitTypeRdata} object containing the signature-specific 
-#' classification for each sample as well as all the results generated at 
-#' each step of the statistical workflow. 
+#' @param a \code{SplitTypeRdata} object, the output of the 
+#' \code{\link{runSubtypingBimodal}} function, to be graphed.
 #'
 #' @param signature a \code{character} string representing the signature 
 #' that will be used to create the graph. The signature must 
@@ -128,8 +127,8 @@ plotDensityWithUpscalingSamplesBimodal <- function(x, signature, breaks=22L,
 #' specified samples. The graph also includes a compact display of the 
 #' continuous distribution of the values for each sample. 
 #'
-#' @param x a \code{list} of class "SplitTypeRdata", the output object 
-#' from \code{runSubtyping}function, to be graphed.
+#' @param x a \code{SplitTypeRdata} object, the output of the 
+#' \code{\link{runSubtypingBimodal}} function, to be graphed.
 #'
 #' @param signature a \code{character} string representing the signature 
 #' that will be used to create the graph. The signature must 
