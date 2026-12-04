@@ -25,11 +25,18 @@ A function for getting the threshold slot in a
 }
 \examples{
 
-## Create a SplitTypeRdata object
-splitData <- SplitTypeRdata()
+## Load the demo signatures and expression data
+data("signaturesDemo")
+data("expNormalCountsDemo")
 
-## Extract the threshold slot for the object
-threshold(splitData)
+## Run the classification on the demo data
+set.seed(121)
+results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
+    permRatio=0.75, permNbr=20, upscaleNbr=10)
+
+## Classification threshold of each signature
+threshold(results)
 
 }
 \author{

@@ -23,11 +23,18 @@ A function for getting the standardDeviation slot in a
 }
 \examples{
 
-## Create a SplitTypeRdata object
-splitData <- SplitTypeRdata()
+## Load the demo signatures and expression data
+data("signaturesDemo")
+data("expNormalCountsDemo")
 
-## Extract the sd slot for the object
-standardDeviation(splitData)
+## Run the classification on the demo data
+set.seed(121)
+results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
+    permRatio=0.75, permNbr=20, upscaleNbr=10)
+
+## Standard deviation of the first 5 samples for the Classical signature
+standardDeviation(results)$Classical[seq_len(5)]
 
 }
 \author{
