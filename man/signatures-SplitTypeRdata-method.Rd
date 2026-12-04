@@ -11,7 +11,8 @@
 \item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-a \code{list}.
+\code{NULL} or a \code{list} of the genes for each signature. 
+The \code{list} should have one entry per signature.
 }
 \description{
 A function for getting the signatures slot in a 
