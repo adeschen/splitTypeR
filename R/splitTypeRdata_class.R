@@ -682,8 +682,8 @@ setGeneric("classification", function(x)
 #' 
 #' @param x a \code{SplitTypeRdata} object.
 #' 
-#' @return \code{NULL} or a \code{list} NULL or a list of the classification 
-#' for each signature. The list should have one entry per signature. 
+#' @return \code{NULL} or a \code{list} of the classification 
+#' for each signature. The \code{list} should have one entry per signature. 
 #' 
 #' @examples
 #' 
@@ -1100,8 +1100,8 @@ setMethod("classification<-", "SplitTypeRdata", function(x, value) {
 #' each signature. The \code{list} should have one entry per signature. 
 #' Default: \code{NULL}.
 #' 
-#' @return an object of class \code{SplitTypeRdata} that contains all the 
-#' required parameters needed by the RAIDS workflow.
+#' @return an object of class \code{SplitTypeRdata} that contains the 
+#' signatures and the results of each step of the splitTypeR workflow.
 #' 
 #'
 #' @examples

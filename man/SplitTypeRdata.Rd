@@ -52,8 +52,8 @@ each signature. The \code{list} should have one entry per signature.
 Default: \code{NULL}.}
 }
 \value{
-an object of class \code{SplitTypeRdata} that contains all the 
-required parameters needed by the RAIDS workflow.
+an object of class \code{SplitTypeRdata} that contains the 
+signatures and the results of each step of the splitTypeR workflow.
 }
 \description{
 This function creates a SplitTypeRdata object using the values 
