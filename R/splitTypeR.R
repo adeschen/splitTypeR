@@ -1,4 +1,4 @@
-#' Transcriptomic classification using multimodal distributions
+#' Transcriptomic classification using mixture of normal distributions
 #'
 #' The \code{splitTypeR} package provides an automated statistical 
 #' framework for classifying heterogeneous biological samples based on 
