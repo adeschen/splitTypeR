@@ -3,30 +3,31 @@
 \encoding{UTF-8}
 \name{upscaling}
 \alias{upscaling}
-\title{Generic function for getting the upscaling slot in a class}
+\alias{upscaling,SplitTypeRdata-method}
+\title{Getter for the upscaling slot in a SplitTypeRdata class}
 \usage{
 upscaling(x)
+
+\S4method{upscaling}{SplitTypeRdata}(x)
 }
 \arguments{
-\item{x}{an object.}
+\item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-an object.
+\code{NULL} or a \code{list} of the upscaling data for each 
+signature. The \code{list} should have one entry per signature.
 }
 \description{
-A generic function for getting the upscaling slot in a 
-class. The function is implemented for the \code{SplitTypeRdata} class.
+A function for getting the upscaling slot in a 
+\code{SplitTypeRdata} class.
 }
 \examples{
 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(upscaling="character"))
+## Create a SplitTypeRdata object
+splitData <- SplitTypeRdata()
 
-# Create an instance
-obj <- new("MyClass", upscaling="123")
-
-# Call the generic (assuming a method is implemented)
-# upscaling(obj)
+## Extract the upscaling slot for the object
+upscaling(splitData)
 
 }
 \author{
