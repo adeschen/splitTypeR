@@ -696,11 +696,13 @@ Cancer Research. This project is supported by the Lustgarten Foundation.
 Claude Sonnet 5 was used for improving the workflow figure. It was also used 
 for proofreading and copyediting sections of this text.
 
-Claude Opus 5.5, through Claude Code, was used to assist with code 
-maintenance, including renaming the demonstration signatures, updating the 
-associated documentation and unit tests, removing unused internal data, and 
-adding the Quick start section to this vignette. All changes were reviewed 
-and validated by the package maintainer.
+Claude Opus 5.5, through Claude Code, was used to assist with code
+maintenance and package development, including bug fixes, refactoring of
+the `SplitTypeRdata` class, updates to the documentation, unit tests and
+this vignette (including the Step 5 schematic figure), and the preparation
+of the package for Bioconductor submission. It was also used to assist with
+the design of the package logo. All changes were reviewed and validated by
+the package maintainer.
 
 <br />
 
