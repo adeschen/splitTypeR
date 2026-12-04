@@ -5,7 +5,7 @@
 \name{splitTypeR-package}
 \alias{splitTypeR-package}
 \alias{splitTypeR}
-\title{Transcriptomic classification using multimodal distributions}
+\title{Transcriptomic classification using mixture of normal distributions}
 \description{
 The \code{splitTypeR} package provides an automated statistical 
 framework for classifying heterogeneous biological samples based on 

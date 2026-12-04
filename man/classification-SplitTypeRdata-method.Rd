@@ -11,8 +11,8 @@
 \item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-\code{NULL} or a \code{list} NULL or a list of the classification 
-for each signature. The list should have one entry per signature.
+\code{NULL} or a \code{list} of the classification 
+for each signature. The \code{list} should have one entry per signature.
 }
 \description{
 A function for getting the classification slot in a 
