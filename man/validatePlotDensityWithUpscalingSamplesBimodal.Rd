@@ -17,8 +17,8 @@ validatePlotDensityWithUpscalingSamplesBimodal(
 )
 }
 \arguments{
-\item{x}{a "SplitTypeRdata" object, the output object 
-from \code{runSubtyping}function, to be graphed.}
+\item{x}{a \code{SplitTypeRdata} object, the output of the 
+\code{\link{runSubtypingBimodal}} function, to be graphed.}
 
 \item{signature}{a \code{character} string representing the signature 
 that will be used to create the graph. The signature must 
