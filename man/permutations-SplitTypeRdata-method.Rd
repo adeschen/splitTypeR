@@ -3,7 +3,7 @@
 \encoding{UTF-8}
 \name{permutations,SplitTypeRdata-method}
 \alias{permutations,SplitTypeRdata-method}
-\title{Getter for the signatures slot in a SplitTypeRdata class}
+\title{Getter for the permutations slot in a SplitTypeRdata class}
 \usage{
 \S4method{permutations}{SplitTypeRdata}(x)
 }
@@ -11,7 +11,8 @@
 \item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-a \code{list}.
+\code{NULL} or a \code{list} of the permutation results for 
+each signature. The \code{list} should have one entry per signature.
 }
 \description{
 A function for getting the permutations slot in a 
