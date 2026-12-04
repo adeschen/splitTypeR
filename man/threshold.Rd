@@ -3,30 +3,33 @@
 \encoding{UTF-8}
 \name{threshold}
 \alias{threshold}
-\title{Generic function for getting the threshold slot in a class}
+\alias{threshold,SplitTypeRdata-method}
+\title{Getter for the threshold slot in a SplitTypeRdata class}
 \usage{
 threshold(x)
+
+\S4method{threshold}{SplitTypeRdata}(x)
 }
 \arguments{
-\item{x}{an object.}
+\item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-an object.
+\code{NULL} or a \code{list} of the classification thresholds  
+for each signature. The threshold corresponds to the 95th percentile of 
+the "low-mean" distribution of the mixture model. The \code{list} should 
+be have one entry per signature.
 }
 \description{
-A generic function for getting the threshold slot in a 
-class. The function is implemented for the \code{SplitTypeRdata} class.
+A function for getting the threshold slot in a 
+\code{SplitTypeRdata} class.
 }
 \examples{
 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(threshold="character"))
+## Create a SplitTypeRdata object
+splitData <- SplitTypeRdata()
 
-# Create an instance
-obj <- new("MyClass", threshold="123")
-
-# Call the generic (assuming a method is implemented)
-# threshold(obj)
+## Extract the threshold slot for the object
+threshold(splitData)
 
 }
 \author{

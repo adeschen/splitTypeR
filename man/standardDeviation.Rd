@@ -3,29 +3,31 @@
 \encoding{UTF-8}
 \name{standardDeviation}
 \alias{standardDeviation}
-\title{Generic function for getting the standardDeviation slot in a class}
+\alias{standardDeviation,SplitTypeRdata-method}
+\title{Getter for the standardDeviation slot in a SplitTypeRdata class}
 \usage{
 standardDeviation(x)
+
+\S4method{standardDeviation}{SplitTypeRdata}(x)
 }
 \arguments{
-\item{x}{an object.}
+\item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-an object.
+\code{NULL} or a \code{list} of the sample standard deviation 
+for each signature. The \code{list} should have one entry per signature.
 }
 \description{
-A generic function for getting the standardDeviation slot in a 
-class. The function is implemented for the \code{SplitTypeRdata} class.
+A function for getting the standardDeviation slot in a 
+\code{SplitTypeRdata} class.
 }
 \examples{
 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(standardDeviation="character"))
+## Create a SplitTypeRdata object
+splitData <- SplitTypeRdata()
 
-# Create an instance
-obj <- new("MyClass", standardDeviation="123")
-
-
+## Extract the sd slot for the object
+standardDeviation(splitData)
 
 }
 \author{

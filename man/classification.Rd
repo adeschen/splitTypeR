@@ -3,30 +3,31 @@
 \encoding{UTF-8}
 \name{classification}
 \alias{classification}
-\title{Generic function for getting the classification slot in a class}
+\alias{classification,SplitTypeRdata-method}
+\title{Getter for the classification slot in a SplitTypeRdata class}
 \usage{
 classification(x)
+
+\S4method{classification}{SplitTypeRdata}(x)
 }
 \arguments{
-\item{x}{an object.}
+\item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-an object.
+\code{NULL} or a \code{list} of the classification 
+for each signature. The \code{list} should have one entry per signature.
 }
 \description{
-A generic function for getting the classification slot in a 
-class. The function is implemented for the \code{SplitTypeRdata} class.
+A function for getting the classification slot in a 
+\code{SplitTypeRdata} class.
 }
 \examples{
 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(classification="character"))
+## Create a SplitTypeRdata object
+splitData <- SplitTypeRdata()
 
-# Create an instance
-obj <- new("MyClass", classification="123")
-
-# Call the generic (assuming a method is implemented)
-# classification(obj)
+## Extract the model slot for the object
+classification(splitData)
 
 }
 \author{

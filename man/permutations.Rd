@@ -3,30 +3,31 @@
 \encoding{UTF-8}
 \name{permutations}
 \alias{permutations}
-\title{Generic function for getting the permutations slot in a class}
+\alias{permutations,SplitTypeRdata-method}
+\title{Getter for the permutations slot in a SplitTypeRdata class}
 \usage{
 permutations(x)
+
+\S4method{permutations}{SplitTypeRdata}(x)
 }
 \arguments{
-\item{x}{an object.}
+\item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-an object.
+\code{NULL} or a \code{list} of the permutation results for 
+each signature. The \code{list} should have one entry per signature.
 }
 \description{
-A generic function for getting the permutations slot in a 
-class. The function is implemented for the \code{SplitTypeRdata} class.
+A function for getting the permutations slot in a 
+\code{SplitTypeRdata} class.
 }
 \examples{
 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(permutations="character"))
+## Create a SplitTypeRdata object
+splitData <- SplitTypeRdata()
 
-# Create an instance
-obj <- new("MyClass", permutations="123")
-
-# Call the generic (assuming a method is implemented)
-# permutations(obj)
+## Extract the permutations slot for the object
+permutations(splitData)
 
 }
 \author{

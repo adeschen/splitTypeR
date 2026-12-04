@@ -277,28 +277,7 @@ setMethod("show", "SplitTypeRdata", function(object) {
 ## All the getter functions for the SplitTypeRdata class
 ###########################################################################
 
-#' Generic function for getting the signatures slot in a class
-#' 
-#' @description A generic function for getting the signatures slot in a 
-#' class. The function is implemented for the \code{SplitTypeRdata} class.
-#' 
-#' @param x an object.
-#' 
-#' @return an object.
-#' 
-#' @examples
-#' 
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(signatures="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", signatures="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # signatures(obj)
-#' 
-#' @author Astrid Deschênes
-#' @encoding UTF-8
+#' @rdname signatures
 #' @export
 setGeneric("signatures", function(x) standardGeneric("signatures"))
 
@@ -324,39 +303,19 @@ setGeneric("signatures", function(x) standardGeneric("signatures"))
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' 
+#' @rdname signatures
 #' @export
 setMethod("signatures", "SplitTypeRdata", function(x) {
     return(x@signatures)
 })
 
 
-#' Generic function for getting the gsvaResults slot in a class
-#' 
-#' @description A generic function for getting the gsvaResults slot in a 
-#' class. The function is implemented for the \code{SplitTypeRdata} class.
-#' 
-#' @param x an object.
-#' 
-#' @return an object.
-#' 
-#' @examples
-#' 
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(gsvaResults="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", gsvaResults="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # gsvaResults(obj)
-#' 
-#' @author Astrid Deschênes
-#' @encoding UTF-8
+#' @rdname gsvaResults
 #' @export
 setGeneric("gsvaResults", function(x) standardGeneric("gsvaResults"))
 
 
-#' Getter for the signatures slot in a SplitTypeRdata class
+#' Getter for the gsvaResults slot in a SplitTypeRdata class
 #' 
 #' @description A function for getting the gsvaResults slot in a 
 #' \code{SplitTypeRdata} class. 
@@ -377,34 +336,14 @@ setGeneric("gsvaResults", function(x) standardGeneric("gsvaResults"))
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' 
+#' @rdname gsvaResults
 #' @export
 setMethod("gsvaResults", "SplitTypeRdata", function(x) {
     return(x@gsvaResults)
 })
 
 
-#' Generic function for getting the permutations slot in a class
-#' 
-#' @description A generic function for getting the permutations slot in a 
-#' class. The function is implemented for the \code{SplitTypeRdata} class.
-#' 
-#' @param x an object.
-#' 
-#' @return an object.
-#' 
-#' @examples
-#' 
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(permutations="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", permutations="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # permutations(obj)
-#' 
-#' @author Astrid Deschênes
-#' @encoding UTF-8
+#' @rdname permutations
 #' @export
 setGeneric("permutations", function(x) standardGeneric("permutations"))
 
@@ -429,35 +368,14 @@ setGeneric("permutations", function(x) standardGeneric("permutations"))
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
+#' @rdname permutations
 #' @export
 setMethod("permutations", "SplitTypeRdata", function(x) {
     return(x@permutations)
 })
 
 
-#' Generic function for getting the standardDeviation slot in a class
-#' 
-#' @description A generic function for getting the standardDeviation slot in a 
-#' class. The function is implemented for the \code{SplitTypeRdata} class.
-#' 
-#' @param x an object.
-#' 
-#' @return an object.
-#' 
-#' @examples
-#' 
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(standardDeviation="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", standardDeviation="123")
-#' 
-# # Call the generic (assuming a method is implemented)
-# # standardDeviation(obj)
-#' 
-#' 
-#' @author Astrid Deschênes
-#' @encoding UTF-8
+#' @rdname standardDeviation
 #' @export
 setGeneric("standardDeviation", function(x) 
         standardGeneric("standardDeviation"))
@@ -483,34 +401,14 @@ setGeneric("standardDeviation", function(x)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
+#' @rdname standardDeviation
 #' @export
 setMethod("standardDeviation", "SplitTypeRdata", function(x) {
     return(x@standardDeviation)
 })
 
 
-#' Generic function for getting the upscaling slot in a class
-#' 
-#' @description A generic function for getting the upscaling slot in a 
-#' class. The function is implemented for the \code{SplitTypeRdata} class.
-#' 
-#' @param x an object.
-#' 
-#' @return an object.
-#' 
-#' @examples
-#' 
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(upscaling="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", upscaling="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # upscaling(obj)
-#' 
-#' @author Astrid Deschênes
-#' @encoding UTF-8
+#' @rdname upscaling
 #' @export
 setGeneric("upscaling", function(x) 
     standardGeneric("upscaling"))
@@ -536,34 +434,14 @@ setGeneric("upscaling", function(x)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
+#' @rdname upscaling
 #' @export
 setMethod("upscaling", "SplitTypeRdata", function(x) {
     return(x@upscaling)
 })
 
 
-#' Generic function for getting the model slot in a class
-#' 
-#' @description A generic function for getting the model slot in a 
-#' class. The function is implemented for the \code{SplitTypeRdata} class.
-#' 
-#' @param x an object.
-#' 
-#' @return an object.
-#' 
-#' @examples
-#' 
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(model="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", model="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # model(obj)
-#' 
-#' @author Astrid Deschênes
-#' @encoding UTF-8
+#' @rdname model
 #' @export
 setGeneric("model", function(x) 
     standardGeneric("model"))
@@ -589,34 +467,14 @@ setGeneric("model", function(x)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
+#' @rdname model
 #' @export
 setMethod("model", "SplitTypeRdata", function(x) {
     return(x@model)
 })
 
 
-#' Generic function for getting the threshold slot in a class
-#' 
-#' @description A generic function for getting the threshold slot in a 
-#' class. The function is implemented for the \code{SplitTypeRdata} class.
-#' 
-#' @param x an object.
-#' 
-#' @return an object.
-#' 
-#' @examples
-#' 
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(threshold="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", threshold="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # threshold(obj)
-#' 
-#' @author Astrid Deschênes
-#' @encoding UTF-8
+#' @rdname threshold
 #' @export
 setGeneric("threshold", function(x) 
     standardGeneric("threshold"))
@@ -644,34 +502,14 @@ setGeneric("threshold", function(x)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
+#' @rdname threshold
 #' @export
 setMethod("threshold", "SplitTypeRdata", function(x) {
     return(x@threshold)
 })
 
 
-#' Generic function for getting the classification slot in a class
-#' 
-#' @description A generic function for getting the classification slot in a 
-#' class. The function is implemented for the \code{SplitTypeRdata} class.
-#' 
-#' @param x an object.
-#' 
-#' @return an object.
-#' 
-#' @examples
-#' 
-#' # Define a dummy class to show usage
-#' setClass("MyClass", slots = list(classification="character"))
-#' 
-#' # Create an instance
-#' obj <- new("MyClass", classification="123")
-#' 
-#' # Call the generic (assuming a method is implemented)
-#' # classification(obj)
-#' 
-#' @author Astrid Deschênes
-#' @encoding UTF-8
+#' @rdname classification
 #' @export
 setGeneric("classification", function(x) 
     standardGeneric("classification"))
@@ -697,6 +535,7 @@ setGeneric("classification", function(x)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
+#' @rdname classification
 #' @export
 setMethod("classification", "SplitTypeRdata", function(x) {
     return(x@classification)

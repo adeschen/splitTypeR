@@ -3,30 +3,31 @@
 \encoding{UTF-8}
 \name{gsvaResults}
 \alias{gsvaResults}
-\title{Generic function for getting the gsvaResults slot in a class}
+\alias{gsvaResults,SplitTypeRdata-method}
+\title{Getter for the gsvaResults slot in a SplitTypeRdata class}
 \usage{
 gsvaResults(x)
+
+\S4method{gsvaResults}{SplitTypeRdata}(x)
 }
 \arguments{
-\item{x}{an object.}
+\item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-an object.
+\code{NULL} or a \code{matrix} of the GSVA results for each 
+signature. The \code{matrix} should have one row per signature.
 }
 \description{
-A generic function for getting the gsvaResults slot in a 
-class. The function is implemented for the \code{SplitTypeRdata} class.
+A function for getting the gsvaResults slot in a 
+\code{SplitTypeRdata} class.
 }
 \examples{
 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(gsvaResults="character"))
+## Create a SplitTypeRdata object
+splitData <- SplitTypeRdata()
 
-# Create an instance
-obj <- new("MyClass", gsvaResults="123")
-
-# Call the generic (assuming a method is implemented)
-# gsvaResults(obj)
+## Extract the gsvaResults slot for the object
+gsvaResults(splitData)
 
 }
 \author{

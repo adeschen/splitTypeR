@@ -3,30 +3,31 @@
 \encoding{UTF-8}
 \name{signatures}
 \alias{signatures}
-\title{Generic function for getting the signatures slot in a class}
+\alias{signatures,SplitTypeRdata-method}
+\title{Getter for the signatures slot in a SplitTypeRdata class}
 \usage{
 signatures(x)
+
+\S4method{signatures}{SplitTypeRdata}(x)
 }
 \arguments{
-\item{x}{an object.}
+\item{x}{a \code{SplitTypeRdata} object.}
 }
 \value{
-an object.
+\code{NULL} or a \code{list} of the genes for each signature. 
+The \code{list} should have one entry per signature.
 }
 \description{
-A generic function for getting the signatures slot in a 
-class. The function is implemented for the \code{SplitTypeRdata} class.
+A function for getting the signatures slot in a 
+\code{SplitTypeRdata} class.
 }
 \examples{
 
-# Define a dummy class to show usage
-setClass("MyClass", slots = list(signatures="character"))
+## Create a SplitTypeRdata object
+splitData <- SplitTypeRdata()
 
-# Create an instance
-obj <- new("MyClass", signatures="123")
-
-# Call the generic (assuming a method is implemented)
-# signatures(obj)
+## Extract the signature slot for the object
+signatures(splitData)
 
 }
 \author{
