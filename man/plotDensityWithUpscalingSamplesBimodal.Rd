@@ -38,9 +38,8 @@ Default: \code{"azure4"}.}
 color of the histogram filling for the sample distribution. 
 Default: \code{"azure3"}.}
 
-\item{a}{\code{SplitTypeRdata} object containing the signature-specific 
-classification for each sample as well as all the results generated at 
-each step of the statistical workflow.}
+\item{a}{\code{SplitTypeRdata} object, the output of the 
+\code{\link{runSubtypingBimodal}} function, to be graphed.}
 }
 \value{
 \code{NULL}, invisibly. The function is called for its side 
