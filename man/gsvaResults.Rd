@@ -23,11 +23,18 @@ A function for getting the gsvaResults slot in a
 }
 \examples{
 
-## Create a SplitTypeRdata object
-splitData <- SplitTypeRdata()
+## Load the demo signatures and expression data
+data("signaturesDemo")
+data("expNormalCountsDemo")
 
-## Extract the gsvaResults slot for the object
-gsvaResults(splitData)
+## Run the classification on the demo data
+set.seed(121)
+results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
+    permRatio=0.75, permNbr=20, upscaleNbr=10)
+
+## GSVA scores of the first 5 samples for each signature
+gsvaResults(results)[, seq_len(5)]
 
 }
 \author{

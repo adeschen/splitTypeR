@@ -294,11 +294,18 @@ setGeneric("signatures", function(x) standardGeneric("signatures"))
 #' 
 #' @examples
 #' 
-#' ## Create a SplitTypeRdata object
-#' splitData <- SplitTypeRdata()
+#' ## Load the demo signatures and expression data
+#' data("signaturesDemo")
+#' data("expNormalCountsDemo")
 #' 
-#' ## Extract the signature slot for the object
-#' signatures(splitData)
+#' ## Run the classification on the demo data
+#' set.seed(121)
+#' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
+#'     permRatio=0.75, permNbr=20, upscaleNbr=10)
+#' 
+#' ## Genes of each signature
+#' signatures(results)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
@@ -327,11 +334,18 @@ setGeneric("gsvaResults", function(x) standardGeneric("gsvaResults"))
 #' 
 #' @examples
 #' 
-#' ## Create a SplitTypeRdata object
-#' splitData <- SplitTypeRdata()
+#' ## Load the demo signatures and expression data
+#' data("signaturesDemo")
+#' data("expNormalCountsDemo")
 #' 
-#' ## Extract the gsvaResults slot for the object
-#' gsvaResults(splitData)
+#' ## Run the classification on the demo data
+#' set.seed(121)
+#' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
+#'     permRatio=0.75, permNbr=20, upscaleNbr=10)
+#' 
+#' ## GSVA scores of the first 5 samples for each signature
+#' gsvaResults(results)[, seq_len(5)]
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
@@ -360,11 +374,19 @@ setGeneric("permutations", function(x) standardGeneric("permutations"))
 #' 
 #' @examples
 #' 
-#' ## Create a SplitTypeRdata object
-#' splitData <- SplitTypeRdata()
+#' ## Load the demo signatures and expression data
+#' data("signaturesDemo")
+#' data("expNormalCountsDemo")
 #' 
-#' ## Extract the permutations slot for the object
-#' permutations(splitData)
+#' ## Run the classification on the demo data
+#' set.seed(121)
+#' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
+#'     permRatio=0.75, permNbr=20, upscaleNbr=10)
+#' 
+#' ## First 5 permutations (columns) for the first 5 samples (rows)
+#' ## of the Classical signature
+#' permutations(results)$Classical[seq_len(5), seq_len(5)]
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
@@ -393,11 +415,18 @@ setGeneric("standardDeviation", function(x)
 #' 
 #' @examples
 #' 
-#' ## Create a SplitTypeRdata object
-#' splitData <- SplitTypeRdata()
+#' ## Load the demo signatures and expression data
+#' data("signaturesDemo")
+#' data("expNormalCountsDemo")
 #' 
-#' ## Extract the sd slot for the object
-#' standardDeviation(splitData)
+#' ## Run the classification on the demo data
+#' set.seed(121)
+#' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
+#'     permRatio=0.75, permNbr=20, upscaleNbr=10)
+#' 
+#' ## Standard deviation of the first 5 samples for the Classical signature
+#' standardDeviation(results)$Classical[seq_len(5)]
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
@@ -426,11 +455,19 @@ setGeneric("upscaling", function(x)
 #' 
 #' @examples
 #' 
-#' ## Create a SplitTypeRdata object
-#' splitData <- SplitTypeRdata()
+#' ## Load the demo signatures and expression data
+#' data("signaturesDemo")
+#' data("expNormalCountsDemo")
 #' 
-#' ## Extract the upscaling slot for the object
-#' upscaling(splitData)
+#' ## Run the classification on the demo data
+#' set.seed(121)
+#' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
+#'     permRatio=0.75, permNbr=20, upscaleNbr=10)
+#' 
+#' ## First 5 up-scaled values (columns) for the first 5 samples (rows)
+#' ## of the Classical signature
+#' upscaling(results)$Classical[seq_len(5), seq_len(5)]
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
@@ -459,11 +496,19 @@ setGeneric("model", function(x)
 #' 
 #' @examples
 #' 
-#' ## Create a SplitTypeRdata object
-#' splitData <- SplitTypeRdata()
+#' ## Load the demo signatures and expression data
+#' data("signaturesDemo")
+#' data("expNormalCountsDemo")
 #' 
-#' ## Extract the model slot for the object
-#' model(splitData)
+#' ## Run the classification on the demo data
+#' set.seed(121)
+#' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
+#'     permRatio=0.75, permNbr=20, upscaleNbr=10)
+#' 
+#' ## Means of the two normal distributions of the mixture model
+#' ## for the Classical signature
+#' model(results)$Classical$mu
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
@@ -494,11 +539,18 @@ setGeneric("threshold", function(x)
 #' 
 #' @examples
 #' 
-#' ## Create a SplitTypeRdata object
-#' splitData <- SplitTypeRdata()
+#' ## Load the demo signatures and expression data
+#' data("signaturesDemo")
+#' data("expNormalCountsDemo")
 #' 
-#' ## Extract the threshold slot for the object
-#' threshold(splitData)
+#' ## Run the classification on the demo data
+#' set.seed(121)
+#' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
+#'     permRatio=0.75, permNbr=20, upscaleNbr=10)
+#' 
+#' ## Classification threshold of each signature
+#' threshold(results)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
@@ -527,11 +579,18 @@ setGeneric("classification", function(x)
 #' 
 #' @examples
 #' 
-#' ## Create a SplitTypeRdata object
-#' splitData <- SplitTypeRdata()
+#' ## Load the demo signatures and expression data
+#' data("signaturesDemo")
+#' data("expNormalCountsDemo")
 #' 
-#' ## Extract the model slot for the object
-#' classification(splitData)
+#' ## Run the classification on the demo data
+#' set.seed(121)
+#' results <- runSubtypingBimodal(geneLists=signaturesDemo, 
+#'     expectedCountsMatrixLog=expNormalCountsDemo, 
+#'     permRatio=0.75, permNbr=20, upscaleNbr=10)
+#' 
+#' ## Classification of the first samples for the Classical signature
+#' head(classification(results)$Classical)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
