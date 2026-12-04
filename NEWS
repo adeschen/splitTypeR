@@ -14,7 +14,7 @@ NEW FEATURES
     licensed under CC BY 4.0. Its source code is available at 
     https://github.com/adeschen/splitTypeR_logo.
 
-BUG FIXES
+SIGNIFICANT USER-VISIBLE CHANGES
 
     - The setters of the SplitTypeRdata class and the ListOrNULL and
     MatrixOrNULL class unions are no longer exported. The SplitTypeRdata 
