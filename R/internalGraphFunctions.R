@@ -4,8 +4,9 @@
 #' plotPermutationSamplesNormal function. When a parameter is incorrect, a 
 #' message is sent to the user before quitting the program.
 #'
-#' @param x a \code{list} of class "splitTypeResults", the output object 
-#' from \code{runSubtyping}function, to be graphed.
+#' @param x a \code{SplitTypeRdata} object containing the signature-specific 
+#' classification for each sample as well as all the results generated at 
+#' each step of the statistical workflow.
 #'
 #' @param signature a \code{character} string representing the signature 
 #' that will be used to create the graph. The signature must 
