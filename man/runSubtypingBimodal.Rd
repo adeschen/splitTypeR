@@ -42,9 +42,12 @@ number of values taken for the normal distribution for each sample to run
 the up-scaling step. Default: \code{10}.}
 }
 \value{
-a \code{list} of class \code{splitTypeResults} containing the 
-signature-specific classification for each sample as well as all the 
-results generated at each step of the statistical workflow.
+a \code{SplitTypeRdata} object containing the signature-specific  
+classification for each sample as well as all the results generated at 
+each step of the statistical workflow. The results can be accessed with 
+the getters (\code{signatures()}, \code{gsvaResults()}, 
+\code{permutations()}, \code{standardDeviation()}, \code{upscaling()}, 
+\code{model()}, \code{threshold()} and \code{classification()}).
 }
 \description{
 This function classifies heterogeneous biological samples 
