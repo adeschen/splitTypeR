@@ -72,6 +72,26 @@ set.seed(144)
 ## Calculate standard deviation for each sample using permutation method
 result <- splitTypeR:::permuteGSVA(geneLists=geneLists, 
     countMatrix=expNormalCountsDemo, permRatio=0.75, permNbr=20)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 
 ## The output contains all the permutations and the calculated standard 
 ## deviation in two lists called "SD" and "PERMUTATIONS"

@@ -73,11 +73,32 @@ data(expNormalCountsDemo)
 
 gsvaParameter <- gsvaParam(exprData=as.matrix(expNormalCountsDemo),
     geneSets=geneLists)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 resClass <- gsva(param=gsvaParameter, verbose=FALSE)
 
 ## Calculate standard deviation for each sample using the permutation method
 permResult <- splitTypeR:::permuteGSVA(geneLists=geneLists, 
     countMatrix=expNormalCountsDemo, permRatio=0.75, permNbr=20)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 
 ## Draw 10 values from the normal distribution for each sample (upscaling)
 normResult <- splitTypeR:::extractFromNormalDist(geneLists=geneLists, 

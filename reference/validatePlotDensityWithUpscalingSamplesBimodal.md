@@ -80,6 +80,17 @@ set.seed(1221)
 results <- runSubtypingBimodal(geneLists=signaturesDemo, 
     expectedCountsMatrix=expNormalCountsDemo, 
     permRatio=0.75, permNbr=10, upscaleNbr=5)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
     
 ## Validation should return TRUE when all parameters are valid
 splitTypeR:::validatePlotDensityWithUpscalingSamplesBimodal(x=results, 

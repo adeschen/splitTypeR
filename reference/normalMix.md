@@ -32,7 +32,7 @@ a `list` containing one entry for each gene signature present in the
 distributions for the signature calculated with sampled values. The
 entry corresponds to the object returned by the
 \`mixtools::normalmixEM\` function. When the mixture of two normal
-distributions cannot be calculated successfully, the \\NA\\ value is
+distributions cannot be calculated successfully, the \\'NA\\' value is
 present.
 
 ## Author
@@ -65,11 +65,32 @@ set.seed(144)
 ## Calculate GSVA scores for the signatures
 gsvaParameter <- gsvaParam(exprData=as.matrix(expNormalCountsDemo),
     geneSets=geneLists)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 resClass <- gsva(param=gsvaParameter, verbose=FALSE)
 
 ## Calculate standard deviation for each sample using the permutation method
 permResult <- splitTypeR:::permuteGSVA(geneLists=geneLists, 
     countMatrix=expNormalCountsDemo, permRatio=0.75, permNbr=20)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+#> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 
 ## For each sample, randomly select 10 values (nbValues) from the normal 
 ## curve where mean is the real GSVA value, and the standard deviation is 

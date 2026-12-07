@@ -9,7 +9,7 @@
 (ORCID: <https://orcid.org/0000-0002-8017-2712>), Lustgarten Foundation
 \[fnd\]\
 **Version**: 0.99.9\
-**Compiled date**: 2026-11-05\
+**Compiled date**: 2026-12-07\
 **License**: Artistic-2.0\
 
 ## Licensing and citing
@@ -21,11 +21,9 @@ this software.
 If you use this package for a publication, we would ask you to cite the
 following:
 
-``` r
-
-## Citation information for the splitTypeR package
-citation("splitTypeR")
-```
+\
+`## Citation information for the splitTypeR package`\
+[`citation`](https://rdrr.io/r/utils/citation.html)`(``"splitTypeR"``)`
 
     ## To cite package 'splitTypeR' in publications use:
     ## 
@@ -93,10 +91,14 @@ This classification method is designed for bulk transcriptomic datasets.
 As with any R package, the ***splitTypeR*** package should first be
 loaded with the following command:
 
-``` r
-
-library(splitTypeR)
-```
+\
+`if`` ``(``!`[`require`](https://rdrr.io/r/base/library.html)`(`[`"BiocManager"`](https://bioconductor.github.io/BiocManager/)`, quietly ``=`` ``TRUE``)``)`` ``{`\
+`    `[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
+`}`\
+\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"splitTypeR"``)`` `\
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`splitTypeR`](https://github.com/adeschen/splitTypeR)`)`
 
 \
 
@@ -107,24 +109,45 @@ gene signatures (`signaturesDemo`) and a matrix of normalized expected
 counts for 30 patients (`expNormalCountsDemo`). The whole subtyping
 method can be run on it in a few lines:
 
-``` r
+\
+`## Load the demo signatures and the demo normalized expected counts`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``signaturesDemo``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``expNormalCountsDemo``)`\
+\
+`## Fix seed for reproducible results`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``121``)`\
+\
+`## Run the subtyping method`\
+`## The normalized expected counts used as input are log2-transformed `\
+`quickResult`` ``<-`` `[`runSubtypingBimodal`](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md)`(``geneLists``=``signaturesDemo``,`\
+`    expectedCountsMatrixLog``=`[`log2`](https://rdrr.io/r/base/Log.html)`(``expNormalCountsDemo`` ``+`` ``1``)``,`\
+`    permRatio``=``0.75``, permNbr``=``20``, upscaleNbr``=``10``)`
 
-## Load the demo signatures and the demo normalized expected counts
-data(signaturesDemo)
-data(expNormalCountsDemo)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 
-## Fix seed for reproducible results
-set.seed(121)
-
-## Run the subtyping method
-## The normalized expected counts used as input are log2-transformed 
-quickResult <- runSubtypingBimodal(geneLists=signaturesDemo,
-    expectedCountsMatrixLog=log2(expNormalCountsDemo + 1),
-    permRatio=0.75, permNbr=20, upscaleNbr=10)
-
-## Display a summary of the results
-quickResult
-```
+\
+`## Display a summary of the results`\
+`quickResult`
 
     ## A SplitTypeRdata object
     ## Signatures (2): Classical (62 genes), Basal-like (26 genes)
@@ -164,7 +187,7 @@ phenotype.
 ### Step 1. Enrichment score
 
 The enrichment scores are first computed for every single sample with
-the Bioconductor *[GSVA](https://bioconductor.org/packages/3.24/GSVA)*
+the Bioconductor *[GSVA](https://bioconductor.org/packages/3.25/GSVA)*
 package (Hänzelmann et al. 2013). Those scores represent the real score
 for each sample. Later steps treat this real score as the anchor point
 around which uncertainty gets modeled.
@@ -244,11 +267,9 @@ The ***splitTypeR*** package provides transcriptomic signatures.
 The *getGeneSignaturesNames()* function lists the names of all the
 available signatures.
 
-``` r
-
-## List the names of the available signatures
-getGeneSignaturesNames()
-```
+\
+`## List the names of the available signatures`\
+[`getGeneSignaturesNames`](https://adeschen.github.io/splitTypeR/reference/getGeneSignaturesNames.md)`(``)`
 
     ## [1] "Tiriac_PDAC_PDO_Basal_like" "Tiriac_PDAC_PDO_Classical" 
     ## [3] "Moffitt_Basal_like"         "Moffitt_Classical"         
@@ -261,11 +282,9 @@ while the *getGeneSignatures()* function returns a named list containing
 one or more signatures. When no name is given, *getGeneSignatures()*
 returns all the available signatures.
 
-``` r
-
-## Get the genes of the basal-like signature
-getGenesInSignature(name="Tiriac_PDAC_PDO_Basal_like")
-```
+\
+`## Get the genes of the basal-like signature`\
+[`getGenesInSignature`](https://adeschen.github.io/splitTypeR/reference/getGenesInSignature.md)`(``name``=``"Tiriac_PDAC_PDO_Basal_like"``)`
 
     ##  [1] "ANO1"     "ADORA2B"  "S100A2"   "CSF2"     "ANXA1"    "EREG"    
     ##  [7] "RGS20"    "CELSR1"   "WNT7B"    "AMIGO2"   "PTHLH"    "C12orf54"
@@ -273,12 +292,10 @@ getGenesInSignature(name="Tiriac_PDAC_PDO_Basal_like")
     ## [19] "MUC16"    "IVL"      "SPRR1B"   "BCAR3"    "TTC9"     "PTGES"   
     ## [25] "CST6"     "CATSPER1"
 
-``` r
-
-## Get all the available signatures and count the genes in each one
-allSignatures <- getGeneSignatures()
-lengths(allSignatures)
-```
+\
+`## Get all the available signatures and count the genes in each one`\
+`allSignatures`` ``<-`` `[`getGeneSignatures`](https://adeschen.github.io/splitTypeR/reference/getGeneSignatures.md)`(``)`\
+[`lengths`](https://rdrr.io/r/base/lengths.html)`(``allSignatures``)`
 
     ## Tiriac_PDAC_PDO_Basal_like  Tiriac_PDAC_PDO_Classical 
     ##                         26                         62 
@@ -321,15 +338,13 @@ matrix are ignored. It is recommended to use signatures with 10 genes or
 more to ensure statistical stability and reliability of the enrichment
 scores.
 
-``` r
-
-## Example of custom signatures
-mySignatures <- list(
-    SignatureA=c("GENE1", "GENE2", "GENE3", "GENE4", "GENE5", "GENE6",
-            "GENE7", "GENE8", "GENE9", "GENE10", "GENE11"),
-    SignatureB=c("GENE4", "GENE9", "GENE10", "GENE12", "GENE13", "GENE15",
-            "GENE16", "GENE17", "GENE18", "GENE19", "GENE20", "GENE21"))
-```
+\
+`## Example of custom signatures`\
+`mySignatures`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`    SignatureA``=`[`c`](https://rdrr.io/r/base/c.html)`(``"GENE1"``, ``"GENE2"``, ``"GENE3"``, ``"GENE4"``, ``"GENE5"``, ``"GENE6"``,`\
+`            ``"GENE7"``, ``"GENE8"``, ``"GENE9"``, ``"GENE10"``, ``"GENE11"``)``,`\
+`    SignatureB``=`[`c`](https://rdrr.io/r/base/c.html)`(``"GENE4"``, ``"GENE9"``, ``"GENE10"``, ``"GENE12"``, ``"GENE13"``, ``"GENE15"``,`\
+`            ``"GENE16"``, ``"GENE17"``, ``"GENE18"``, ``"GENE19"``, ``"GENE20"``, ``"GENE21"``)``)`
 
 \
 
@@ -341,7 +356,7 @@ organoids (PDOs) published in Tiriac et al. (Tiriac et al. 2018). The
 RNA-seq has been aligned with GENCODE v48 on GRCh38.p14 genome with STAR
 v2.7.9a (Dobin et al. 2013). Only one PDO per patient was retained. The
 expected counts were processed with
-*[DESeq2](https://bioconductor.org/packages/3.24/DESeq2)* v1.50.2 (Love
+*[DESeq2](https://bioconductor.org/packages/3.25/DESeq2)* v1.50.2 (Love
 et al. 2014) on genes expressed in at least 20% of the PDOs. The
 normalized expression is available in a *SummarizedExperiment* object.
 
@@ -360,18 +375,16 @@ patient-derived organoids (Tiriac et al. 2018).
 The basal-like and classical gene signatures used in the demonstration
 are the ones defined for PDOs in Tiriac et al. (Tiriac et al. 2018).
 
-``` r
-
-## Required package
-library(splitTypeR)
-
-## Prepare the PDOs basal-like and classical signatures
-signaturesList <- list()
-signaturesList[["Basal-like"]] <- 
-        getGenesInSignature("Tiriac_PDAC_PDO_Basal_like")
-signaturesList[["Classical"]] <- 
-        getGenesInSignature("Tiriac_PDAC_PDO_Classical")
-```
+\
+`## Required package`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`splitTypeR`](https://github.com/adeschen/splitTypeR)`)`\
+\
+`## Prepare the PDOs basal-like and classical signatures`\
+`signaturesList`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+`signaturesList``[[``"Basal-like"``]``]`` ``<-`` `\
+`        `[`getGenesInSignature`](https://adeschen.github.io/splitTypeR/reference/getGenesInSignature.md)`(``"Tiriac_PDAC_PDO_Basal_like"``)`\
+`signaturesList``[[``"Classical"``]``]`` ``<-`` `\
+`        `[`getGenesInSignature`](https://adeschen.github.io/splitTypeR/reference/getGenesInSignature.md)`(``"Tiriac_PDAC_PDO_Classical"``)`
 
 \
 
@@ -389,26 +402,24 @@ log-transformed to enable the use of the Gaussian distribution function.
 The current behavior of GSVA is to automatically choose one of the
 available distribution functions.
 
-``` r
-
-## Required package
-library(SummarizedExperiment)
-
-## Load the SummarizedExperiment object
-path <- system.file("extdata", "Tiriac_NormExpCounts.RDS", 
-                        package="splitTypeR")
-se <- readRDS(path)
-
-## Extract the normalized counts and assign the gene names as row names
-## The row names should correspond to the information present in the 
-## gene signatures. In this case, the gene names are used. 
-normCounts <- assays(se)[["normalizedCounts"]]
-rownames(normCounts) <- rowRanges(se)$gene_name
-
-## Log2-transform the data, adding a small pseudo-count to 
-## prevent log2(0) errors 
-log2normCounts <- log2(normCounts + 1)
-```
+\
+`## Required package`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`SummarizedExperiment`](https://bioconductor.org/packages/SummarizedExperiment)`)`\
+\
+`## Load the SummarizedExperiment object`\
+`path`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"Tiriac_NormExpCounts.RDS"``, `\
+`                        package``=``"splitTypeR"``)`\
+`se`` ``<-`` `[`readRDS`](https://rdrr.io/r/base/readRDS.html)`(``path``)`\
+\
+`## Extract the normalized counts and assign the gene names as row names`\
+`## The row names should correspond to the information present in the `\
+`## gene signatures. In this case, the gene names are used. `\
+`normCounts`` ``<-`` `[`assays`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)`(``se``)``[[``"normalizedCounts"``]``]`\
+[`rownames`](https://rdrr.io/r/base/colnames.html)`(``normCounts``)`` ``<-`` ``rowRanges``(``se``)``$``gene_name`\
+\
+`## Log2-transform the data, adding a small pseudo-count to `\
+`## prevent log2(0) errors `\
+`log2normCounts`` ``<-`` `[`log2`](https://rdrr.io/r/base/Log.html)`(``normCounts`` ``+`` ``1``)`
 
 \
 
@@ -431,21 +442,42 @@ used to estimate its standard deviation.
 
 \
 
-``` r
+\
+`## Fix seed for reproducible results`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``81``)`\
+\
+`## Run the subtyping method using the log2-transformed data`\
+`result`` ``<-`` `[`runSubtypingBimodal`](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md)`(``geneLists``=``signaturesList``, `\
+`    expectedCountsMatrixLog``=``log2normCounts``,`\
+`    permRatio``=``0.75``,`\
+`    permNbr``=``20``,`\
+`    upscaleNbr``=``12``)`
 
-## Fix seed for reproducible results
-set.seed(81)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
+    ## ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 
-## Run the subtyping method using the log2-transformed data
-result <- runSubtypingBimodal(geneLists=signaturesList, 
-    expectedCountsMatrixLog=log2normCounts,
-    permRatio=0.75,
-    permNbr=20,
-    upscaleNbr=12)
-
-## Summary of the classification results
-result
-```
+\
+`## Summary of the classification results`\
+`result`
 
     ## A SplitTypeRdata object
     ## Signatures (2): Basal-like (26 genes), Classical (62 genes)
@@ -463,11 +495,9 @@ The information can be accessed using the appropriate getter function.
 
 \
 
-``` r
-
-## Get the list of genes in the classical signature
-signatures(result)[["Classical"]]
-```
+\
+`## Get the list of genes in the classical signature`\
+[`signatures`](https://adeschen.github.io/splitTypeR/reference/signatures.md)`(``result``)``[[``"Classical"``]``]`
 
     ##  [1] "MUC13"      "GPR35"      "USH1C"      "BAIAP2L2"   "GAL3ST1"   
     ##  [6] "VIL1"       "DDC"        "LGALS4"     "TSPAN8"     "SLC5A1"    
@@ -485,11 +515,9 @@ signatures(result)[["Classical"]]
 
 \
 
-``` r
-
-## Get the GSVA scores for all samples in each signature
-gsvaResults(result)
-```
+\
+`## Get the GSVA scores for all samples in each signature`\
+[`gsvaResults`](https://adeschen.github.io/splitTypeR/reference/gsvaResults.md)`(``result``)`
 
     ##                   hF2        hF23       hF24       hF27       hF28        hF3
     ## Basal-like  0.9318280 -0.03854167 -0.2301837  0.1225434  0.5857513  0.9833333
@@ -597,7 +625,7 @@ gsvaResults(result)
     ## attr(,"assay")
     ## [1] "es"
     ## attr(,"gsvaVersion")
-    ## [1] "2.7.28"
+    ## [1] "3.1.5"
     ## attr(,"geneSets")
     ## attr(,"geneSets")$`Basal-like`
     ##  [1] "ANO1"     "ADORA2B"  "S100A2"   "CSF2"     "ANXA1"    "EREG"    
@@ -622,12 +650,10 @@ gsvaResults(result)
 
 \
 
-``` r
-
-## Get the GSVA scores for the first 5 samples in the first 6 permutations 
-## (columns) done for the classical signature
-permutations(result)[['Classical']][seq_len(5), seq_len(6)]
-```
+\
+`## Get the GSVA scores for the first 5 samples in the first 6 permutations `\
+`## (columns) done for the classical signature`\
+[`permutations`](https://adeschen.github.io/splitTypeR/reference/permutations.md)`(``result``)``[[``'Classical'``]``]``[`[`seq_len`](https://rdrr.io/r/base/seq.html)`(``5``)``, `[`seq_len`](https://rdrr.io/r/base/seq.html)`(``6``)``]`
 
     ##             [,1]        [,2]        [,3]        [,4]        [,5]       [,6]
     ## hF2  -0.87955840          NA -0.87809349          NA -0.91255814 -0.8899771
@@ -638,13 +664,11 @@ permutations(result)[['Classical']][seq_len(5), seq_len(6)]
 
 \
 
-``` r
-
-## Get the standard deviation of the GSVA scores for all samples for the 
-## classical signature
-## The standard deviation is inferred from the permutation step
-standardDeviation(result)$Classical
-```
+\
+`## Get the standard deviation of the GSVA scores for all samples for the `\
+`## classical signature`\
+`## The standard deviation is inferred from the permutation step`\
+[`standardDeviation`](https://adeschen.github.io/splitTypeR/reference/standardDeviation.md)`(``result``)``$``Classical`
 
     ##         hF2        hF23        hF24        hF27        hF28         hF3 
     ## 0.026561380 0.095755725 0.120798797 0.081266938 0.065186429 0.008675902 
@@ -663,12 +687,10 @@ standardDeviation(result)$Classical
 
 \
 
-``` r
-
-## Get the first 6 upscaling GSVA scores (columns) for the first 5 samples 
-## for the classical signature
-upscaling(result)[['Classical']][seq_len(5), seq_len(6)]
-```
+\
+`## Get the first 6 upscaling GSVA scores (columns) for the first 5 samples `\
+`## for the classical signature`\
+[`upscaling`](https://adeschen.github.io/splitTypeR/reference/upscaling.md)`(``result``)``[[``'Classical'``]``]``[`[`seq_len`](https://rdrr.io/r/base/seq.html)`(``5``)``, `[`seq_len`](https://rdrr.io/r/base/seq.html)`(``6``)``]`
 
     ##            [,1]        [,2]        [,3]        [,4]        [,5]         [,6]
     ## hF2  -0.8904656 -0.89107386 -0.90166058 -0.90156532 -0.92802494 -0.928665397
@@ -679,43 +701,35 @@ upscaling(result)[['Classical']][seq_len(5), seq_len(6)]
 
 \
 
-``` r
-
-## Get the mixture model for the classical signature
-## This is a mixEM object
-classicalModel <- model(result)[['Classical']]
-
-## Get the two distribution means
-classicalModel$mu
-```
+\
+`## Get the mixture model for the classical signature`\
+`## This is a mixEM object`\
+`classicalModel`` ``<-`` `[`model`](https://adeschen.github.io/splitTypeR/reference/model.md)`(``result``)``[[``'Classical'``]``]`\
+\
+`## Get the two distribution means`\
+`classicalModel``$``mu`
 
     ## [1] -0.6505149  0.3254568
 
-``` r
-
-## Get the two distribution standard deviations
-classicalModel$sigma
-```
+\
+`## Get the two distribution standard deviations`\
+`classicalModel``$``sigma`
 
     ## [1] 0.2503627 0.3296842
 
-``` r
-
-## Get the mixing proportions (the fraction of the values assigned to each
-## distribution)
-classicalModel$lambda
-```
+\
+`## Get the mixing proportions (the fraction of the values assigned to each`\
+`## distribution)`\
+`classicalModel``$``lambda`
 
     ## [1] 0.2802048 0.7197952
 
 \
 
-``` r
-
-## Get the classification threshold of each signature
-## The threshold is the 95th percentile of the "low-mean" distribution
-threshold(result)
-```
+\
+`## Get the classification threshold of each signature`\
+`## The threshold is the 95th percentile of the "low-mean" distribution`\
+[`threshold`](https://adeschen.github.io/splitTypeR/reference/threshold.md)`(``result``)`
 
     ## $`Basal-like`
     ## [1] 0.249288
@@ -725,12 +739,10 @@ threshold(result)
 
 \
 
-``` r
-
-## Get the final classification of the first samples 
-## for the classical signature
-head(classification(result)[['Classical']])
-```
+\
+`## Get the final classification of the first samples `\
+`## for the classical signature`\
+[`head`](https://rdrr.io/r/utils/head.html)`(`[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``)`
 
     ##      GSVA_score classification
     ## hF2  -0.9134078   unclassified
@@ -748,15 +760,13 @@ The *plotPermutationSamplesDistribution()* function enables the
 visualization of the GSVA results obtained during the permutation step
 for a specific signature and specific samples.
 
-``` r
-
-## The GSVA results obtained for three samples during the permutation step 
-## for the classical signature
-## The seed is fixed to ensure reproducibility
-plotPermutationSamplesDistribution(x=result, signature="Classical", 
-    pointColor="darkorange", alpha=1, samples=c("hF23", "hT82", "hT89"), 
-    seed=121)
-```
+\
+`## The GSVA results obtained for three samples during the permutation step `\
+`## for the classical signature`\
+`## The seed is fixed to ensure reproducibility`\
+[`plotPermutationSamplesDistribution`](https://adeschen.github.io/splitTypeR/reference/plotPermutationSamplesDistribution.md)`(``x``=``result``, signature``=``"Classical"``, `\
+`    pointColor``=``"darkorange"``, alpha``=``1``, samples``=`[`c`](https://rdrr.io/r/base/c.html)`(``"hF23"``, ``"hT82"``, ``"hT89"``)``, `\
+`    seed``=``121``)`
 
 ![](splitTypeR_files/figure-html/graphPermutation-1.png)
 
@@ -773,16 +783,14 @@ sampled during the upscaling step. The mean is shown as a vertical
 dotted line, while the normal distribution is shown as a dashed line.
 The sampled GSVA scores are shown as dots in this graph.
 
-``` r
-
-## Fix seed for reproducibility
-set.seed(121)
-
-## The GSVA scores sampled for three samples during the upscaling step 
-## for the classical signature
-plotPermutationSamplesNormal(result, signature="Classical", 
-    samples=c("hF23", "hT82", "hT89"), pointColor="darkviolet")
-```
+\
+`## Fix seed for reproducibility`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``121``)`\
+\
+`## The GSVA scores sampled for three samples during the upscaling step `\
+`## for the classical signature`\
+[`plotPermutationSamplesNormal`](https://adeschen.github.io/splitTypeR/reference/plotPermutationSamplesNormal.md)`(``result``, signature``=``"Classical"``, `\
+`    samples``=`[`c`](https://rdrr.io/r/base/c.html)`(``"hF23"``, ``"hT82"``, ``"hT89"``)``, pointColor``=``"darkviolet"``)`
 
 ![](splitTypeR_files/figure-html/graphUp-1.png)
 
@@ -795,19 +803,15 @@ visualization of the two normal distributions obtained for a specific
 signature. In this graph, the GSVA values are those generated during the
 upscaling step.
 
-``` r
-
-plotDensityWithUpscalingSamplesBimodal(breaks = 26L,
-    signature="Basal-like", result)
-```
+\
+[`plotDensityWithUpscalingSamplesBimodal`](https://adeschen.github.io/splitTypeR/reference/plotDensityWithUpscalingSamplesBimodal.md)`(``breaks ``=`` ``26L``,`\
+`    signature``=``"Basal-like"``, ``result``)`
 
 ![](splitTypeR_files/figure-html/graphDensity-1.png)
 
-``` r
-
-plotDensityWithUpscalingSamplesBimodal(breaks = 26L,
-    signature="Classical", result)
-```
+\
+[`plotDensityWithUpscalingSamplesBimodal`](https://adeschen.github.io/splitTypeR/reference/plotDensityWithUpscalingSamplesBimodal.md)`(``breaks ``=`` ``26L``,`\
+`    signature``=``"Classical"``, ``result``)`
 
 ![](splitTypeR_files/figure-html/graphDensity-2.png)
 
@@ -818,35 +822,33 @@ plotDensityWithUpscalingSamplesBimodal(breaks = 26L,
 Let’s compare the classification obtained here with the one from Tiriac
 et al. (Tiriac et al. 2018).
 
-``` r
-
-## Assignments from Tiriac et al.
-pathAssign <- system.file("extdata", "Moffitt_Tiriac_2018_Assignation.txt",
-                        package="splitTypeR")
-tiriacAssign <- read.table(pathAssign, sep="\t", header=TRUE)
-
-## Assignments from the mixture model are extracted from the result
-## By default, the samples are considered unclassified
-## The samples are classified only if they are assigned to one of the signatures
-## When assigned to both signatures, the samples remain unclassified
-assignation <- data.frame(
-        Samples=rownames(classification(result)[['Classical']]), 
-        newAssignation="unclassified")
-assignation$Classical <- classification(result)[['Classical']]$classification
-assignation$Basal <- classification(result)[['Basal-like']]$classification
-assignation$newAssignation[which(assignation$Classical == "Classical" & 
-                    assignation$Basal == "unclassified")] <- "Classical"
-assignation$newAssignation[which(assignation$Basal == "Basal-like" & 
-                    assignation$Classical == "unclassified")] <- "Basal-like"
-
-## Merge the current assignments with the Tiriac et al. assignments into 
-## one data frame
-assignation <- merge(assignation[, c("Samples", "newAssignation")], 
-                        tiriacAssign, by.x="Samples", 
-                        by.y="Line", all.y=FALSE, all.x=FALSE)
-
-table(assignation$newAssignation, assignation$Moffitt)
-```
+\
+`## Assignments from Tiriac et al.`\
+`pathAssign`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"Moffitt_Tiriac_2018_Assignation.txt"``,`\
+`                        package``=``"splitTypeR"``)`\
+`tiriacAssign`` ``<-`` `[`read.table`](https://rdrr.io/r/utils/read.table.html)`(``pathAssign``, sep``=``"\t"``, header``=``TRUE``)`\
+\
+`## Assignments from the mixture model are extracted from the result`\
+`## By default, the samples are considered unclassified`\
+`## The samples are classified only if they are assigned to one of the signatures`\
+`## When assigned to both signatures, the samples remain unclassified`\
+`assignation`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`        Samples``=`[`rownames`](https://rdrr.io/r/base/colnames.html)`(`[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``)``, `\
+`        newAssignation``=``"unclassified"``)`\
+`assignation``$``Classical`` ``<-`` `[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``$``classification`\
+`assignation``$``Basal`` ``<-`` `[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Basal-like'``]``]``$``classification`\
+`assignation``$``newAssignation``[`[`which`](https://rdrr.io/r/base/which.html)`(``assignation``$``Classical`` ``==`` ``"Classical"`` ``&`` `\
+`                    ``assignation``$``Basal`` ``==`` ``"unclassified"``)``]`` ``<-`` ``"Classical"`\
+`assignation``$``newAssignation``[`[`which`](https://rdrr.io/r/base/which.html)`(``assignation``$``Basal`` ``==`` ``"Basal-like"`` ``&`` `\
+`                    ``assignation``$``Classical`` ``==`` ``"unclassified"``)``]`` ``<-`` ``"Basal-like"`\
+\
+`## Merge the current assignments with the Tiriac et al. assignments into `\
+`## one data frame`\
+`assignation`` ``<-`` `[`merge`](https://rdrr.io/r/base/merge.html)`(``assignation``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Samples"``, ``"newAssignation"``)``]``, `\
+`                        ``tiriacAssign``, by.x``=``"Samples"``, `\
+`                        by.y``=``"Line"``, all.y``=``FALSE``, all.x``=``FALSE``)`\
+\
+[`table`](https://rdrr.io/r/base/table.html)`(``assignation``$``newAssignation``, ``assignation``$``Moffitt``)`
 
     ##               
     ##                Basal-like Classical
@@ -867,45 +869,43 @@ assigned to the basal-like signature. The samples for which the
 classification differs from Tiriac et al. (Tiriac et al. 2018) are
 labeled.
 
-``` r
-
-## Required package
-library(ggplot2)
-
-## Get the GSVA score of each sample for both signatures
-gsva <- data.frame(
-    Samples=rownames(classification(result)[['Classical']]),
-    Classical=classification(result)[['Classical']]$GSVA_score,
-    Basal=classification(result)[['Basal-like']]$GSVA_score)
-
-## Add the assignments and identify the samples with a different
-## classification than Tiriac et al.
-gsva <- merge(gsva, assignation, by="Samples")
-gsva$Agreement <- ifelse(gsva$newAssignation == gsva$Moffitt,
-    "Same classification", "Different classification")
-
-## Classification threshold of each signature
-thresholdClassical <- threshold(result)[['Classical']]
-thresholdBasal <- threshold(result)[['Basal-like']]
-
-## Scatter plot of the GSVA scores with the classification thresholds
-## The vertical dashed line is the classical threshold and the horizontal
-## dashed line is the basal-like threshold
-ggplot(gsva, aes(x=Classical, y=Basal)) +
-    geom_vline(xintercept=thresholdClassical, linetype="dashed",
-        color="gray40") +
-    geom_hline(yintercept=thresholdBasal, linetype="dashed",
-        color="gray40") +
-    geom_point(aes(color=Agreement, shape=Moffitt), size=3) +
-    geom_text(data=gsva[gsva$Agreement == "Different classification", ],
-        aes(label=Samples), vjust=-1, size=3.5) +
-    scale_color_manual(values=c("Same classification"="gray60",
-        "Different classification"="firebrick")) +
-    labs(x="GSVA score - Classical signature",
-        y="GSVA score - Basal-like signature",
-        color="Compared to Tiriac et al.", shape="Tiriac et al.") +
-    theme_bw()
-```
+\
+`## Required package`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
+\
+`## Get the GSVA score of each sample for both signatures`\
+`gsva`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`    Samples``=`[`rownames`](https://rdrr.io/r/base/colnames.html)`(`[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``)``,`\
+`    Classical``=`[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``$``GSVA_score``,`\
+`    Basal``=`[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Basal-like'``]``]``$``GSVA_score``)`\
+\
+`## Add the assignments and identify the samples with a different`\
+`## classification than Tiriac et al.`\
+`gsva`` ``<-`` `[`merge`](https://rdrr.io/r/base/merge.html)`(``gsva``, ``assignation``, by``=``"Samples"``)`\
+`gsva``$``Agreement`` ``<-`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``gsva``$``newAssignation`` ``==`` ``gsva``$``Moffitt``,`\
+`    ``"Same classification"``, ``"Different classification"``)`\
+\
+`## Classification threshold of each signature`\
+`thresholdClassical`` ``<-`` `[`threshold`](https://adeschen.github.io/splitTypeR/reference/threshold.md)`(``result``)``[[``'Classical'``]``]`\
+`thresholdBasal`` ``<-`` `[`threshold`](https://adeschen.github.io/splitTypeR/reference/threshold.md)`(``result``)``[[``'Basal-like'``]``]`\
+\
+`## Scatter plot of the GSVA scores with the classification thresholds`\
+`## The vertical dashed line is the classical threshold and the horizontal`\
+`## dashed line is the basal-like threshold`\
+[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``gsva``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x``=``Classical``, y``=``Basal``)``)`` ``+`\
+`    `[`geom_vline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``xintercept``=``thresholdClassical``, linetype``=``"dashed"``,`\
+`        color``=``"gray40"``)`` ``+`\
+`    `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept``=``thresholdBasal``, linetype``=``"dashed"``,`\
+`        color``=``"gray40"``)`` ``+`\
+`    `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(`[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``color``=``Agreement``, shape``=``Moffitt``)``, size``=``3``)`` ``+`\
+`    `[`geom_text`](https://ggplot2.tidyverse.org/reference/geom_text.html)`(``data``=``gsva``[``gsva``$``Agreement`` ``==`` ``"Different classification"``, ``]``,`\
+`        `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``label``=``Samples``)``, vjust``=``-``1``, size``=``3.5``)`` ``+`\
+`    `[`scale_color_manual`](https://ggplot2.tidyverse.org/reference/scale_manual.html)`(``values``=`[`c`](https://rdrr.io/r/base/c.html)`(``"Same classification"``=``"gray60"``,`\
+`        ``"Different classification"``=``"firebrick"``)``)`` ``+`\
+`    `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``x``=``"GSVA score - Classical signature"``,`\
+`        y``=``"GSVA score - Basal-like signature"``,`\
+`        color``=``"Compared to Tiriac et al."``, shape``=``"Tiriac et al."``)`` ``+`\
+`    `[`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
 ![](splitTypeR_files/figure-html/compared-1.png)
 
@@ -942,13 +942,13 @@ Here is the output of
 [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) on the
 system on which this document was compiled:
 
-    ## R Under development (unstable) (2026-11-03 r90835)
+    ## R Under development (unstable) (2026-12-05 r91033)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.4 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -966,67 +966,69 @@ system on which this document was compiled:
     ## [8] base     
     ## 
     ## other attached packages:
-    ##  [1] ggplot2_4.0.3               splitTypeR_0.99.9          
-    ##  [3] SummarizedExperiment_1.43.0 Biobase_2.73.2             
-    ##  [5] GenomicRanges_1.65.4        Seqinfo_1.3.2              
-    ##  [7] IRanges_2.47.5              S4Vectors_0.51.10          
-    ##  [9] BiocGenerics_0.59.12        generics_0.1.4             
-    ## [11] MatrixGenerics_1.25.0       matrixStats_1.5.0          
-    ## [13] knitr_1.52                  BiocStyle_2.41.0           
+    ##  [1] ggplot2_4.0.5               splitTypeR_0.99.9          
+    ##  [3] SummarizedExperiment_1.45.0 Biobase_2.75.1             
+    ##  [5] GenomicRanges_1.67.0        Seqinfo_1.5.0              
+    ##  [7] IRanges_2.49.0              S4Vectors_0.53.1           
+    ##  [9] BiocGenerics_0.61.1         generics_0.1.4             
+    ## [11] MatrixGenerics_1.27.0       matrixStats_1.5.0          
+    ## [13] knitr_1.52                  BiocStyle_2.43.0           
     ## 
     ## loaded via a namespace (and not attached):
-    ##   [1] DBI_1.3.0                   GSEABase_1.75.0            
+    ##   [1] DBI_1.4.0                   GSEABase_1.77.2            
     ##   [3] rlang_1.3.0                 magrittr_2.0.5             
-    ##   [5] otel_0.2.0                  compiler_4.7.0             
-    ##   [7] RSQLite_3.53.3              DelayedMatrixStats_1.35.0  
-    ##   [9] png_0.1-9                   systemfonts_1.3.2          
+    ##   [5] otel_0.3.0                  compiler_4.7.0             
+    ##   [7] RSQLite_3.54.1              DelayedMatrixStats_1.37.0  
+    ##   [9] png_0.1-9                   systemfonts_1.3.5          
     ##  [11] vctrs_0.7.3                 stringr_1.6.0              
-    ##  [13] pkgconfig_2.0.3             SpatialExperiment_1.23.0   
+    ##  [13] pkgconfig_2.0.3             SpatialExperiment_1.25.0   
     ##  [15] crayon_1.5.3                memuse_4.2-3               
     ##  [17] fastmap_1.2.0               magick_2.9.1               
-    ##  [19] XVector_0.53.0              labeling_0.4.3             
-    ##  [21] rmarkdown_2.32              graph_1.91.0               
+    ##  [19] XVector_0.55.0              labeling_0.4.3             
+    ##  [21] rmarkdown_2.32              graph_1.93.0               
     ##  [23] ragg_1.5.2                  purrr_1.2.2                
-    ##  [25] bit_4.6.0                   xfun_0.62                  
+    ##  [25] bit_4.6.0                   xfun_0.63                  
     ##  [27] cachem_1.1.0                jsonlite_2.0.0             
-    ##  [29] blob_1.3.0                  rhdf5filters_1.25.5        
-    ##  [31] DelayedArray_0.39.8         Rhdf5lib_2.1.0             
-    ##  [33] BiocParallel_1.47.0         parallel_4.7.0             
+    ##  [29] blob_1.3.0                  rhdf5filters_1.27.0        
+    ##  [31] DelayedArray_0.41.0         Rhdf5lib_2.3.0             
+    ##  [33] BiocParallel_1.49.0         parallel_4.7.0             
     ##  [35] R6_2.6.1                    stringi_1.8.9              
     ##  [37] bslib_0.12.0                RColorBrewer_1.1-3         
     ##  [39] jquerylib_0.1.4             Rcpp_1.1.2                 
-    ##  [41] bookdown_0.48               GSVA_2.7.28                
-    ##  [43] mixtools_2.0.0.1            BiocBaseUtils_1.15.1       
+    ##  [41] bookdown_0.48               GSVA_3.1.5                 
+    ##  [43] mixtools_2.0.0.1            BiocBaseUtils_1.17.0       
     ##  [45] Matrix_1.7-6                splines_4.7.0              
     ##  [47] tidyselect_1.2.1            abind_1.4-8                
     ##  [49] yaml_2.3.12                 codetools_0.2-20           
     ##  [51] lattice_0.23-1              tibble_3.3.1               
-    ##  [53] withr_3.0.3                 KEGGREST_1.53.6            
-    ##  [55] S7_0.2.2                    evaluate_1.0.5             
-    ##  [57] survival_3.8-12             desc_1.4.3                 
-    ##  [59] kernlab_0.9-33              Biostrings_2.81.9          
+    ##  [53] withr_3.0.3                 KEGGREST_1.55.0            
+    ##  [55] S7_1.0.1                    evaluate_1.0.5             
+    ##  [57] survival_3.8-13             desc_1.4.3                 
+    ##  [59] kernlab_0.9-33              Biostrings_2.83.1          
     ##  [61] pillar_1.11.1               BiocManager_1.30.27        
-    ##  [63] plotly_4.12.1               sparseMatrixStats_1.25.0   
+    ##  [63] plotly_4.12.1               sparseMatrixStats_1.27.0   
     ##  [65] scales_1.4.0                xtable_1.8-8               
     ##  [67] glue_1.8.1                  tools_4.7.0                
-    ##  [69] data.table_1.18.6.1         annotate_1.91.0            
+    ##  [69] data.table_1.18.6.1         annotate_1.93.0            
     ##  [71] fs_2.1.0                    XML_3.99-0.25              
-    ##  [73] rhdf5_2.57.20               grid_4.7.0                 
-    ##  [75] tidyr_1.3.2                 AnnotationDbi_1.75.2       
-    ##  [77] SingleCellExperiment_1.35.2 nlme_3.1-172               
-    ##  [79] HDF5Array_1.41.3            cli_3.6.6                  
-    ##  [81] textshaping_1.0.5           segmented_2.2-2            
-    ##  [83] S4Arrays_1.13.2             viridisLite_0.4.3          
+    ##  [73] rhdf5_2.59.4                grid_4.7.0                 
+    ##  [75] tidyr_1.3.2                 AnnotationDbi_1.77.1       
+    ##  [77] SingleCellExperiment_1.37.1 nlme_3.1-172               
+    ##  [79] HDF5Array_1.43.2            cli_3.6.6                  
+    ##  [81] textshaping_1.1.0           segmented_2.3-0            
+    ##  [83] S4Arrays_1.15.0             viridisLite_0.4.3          
     ##  [85] dplyr_1.2.1                 gtable_0.3.6               
-    ##  [87] sass_0.4.10                 digest_0.6.39              
-    ##  [89] SparseArray_1.13.4          rjson_0.2.23               
+    ##  [87] sass_0.5.0                  digest_0.6.39              
+    ##  [89] SparseArray_1.15.0          rjson_0.2.23               
     ##  [91] htmlwidgets_1.6.4           farver_2.1.2               
     ##  [93] memoise_2.0.1               htmltools_0.5.9            
     ##  [95] pkgdown_2.2.0               lifecycle_1.0.5            
-    ##  [97] h5mread_1.5.3               httr_1.4.9                 
+    ##  [97] h5mread_1.7.0               httr_1.4.9                 
     ##  [99] MASS_7.3-66                 bit64_4.8.6
 
 \
+
+## References
 
 Benaglia, Tatiana, Didier Chauveau, David R. Hunter, and Derek S. Young.
 2009. “Mixtools: An r Package for Analyzing Mixture Models.” *Journal of
@@ -1073,7 +1075,7 @@ Subtypes of Pancreatic Ductal Adenocarcinoma.” *Nature Genetics* 47:
 1168–78. <https://doi.org/10.1038/ng.3398>.
 
 O’Kane, Grainne M., Barbara T. Grunwald, Gun Ho Jang, et al. 2020.
-“GATA6 Expression Distinguishes Classical and Basal-Like Subtypes in
+“GATA6 Expression Distinguishes Classical and Basal-like Subtypes in
 Advanced Pancreatic Cancer.” *Clinical Cancer Research* 26 (September):
 4901–10. <https://doi.org/10.1158/1078-0432.CCR-19-3724>.
 
