@@ -81,7 +81,25 @@ artificially create skewed subsets.
 The __`r Rpackage("splitTypeR")`__ package resolves these issues by providing 
 an automated statistical framework to classify heterogeneous biological 
 samples based on gene signature lists, effectively isolating the 
-signature-positive samples. 
+signature-positive samples.
+
+Several tools also score gene signatures in each sample, such as
+`r BiocStyle::Biocpkg("GSVA")` [@Hanzelmann2013],
+`r BiocStyle::Biocpkg("singscore")` [@Foroutan2018] and
+`r BiocStyle::Biocpkg("AUCell")` [@Aibar2017]. GSVA and singscore return
+continuous scores; singscore can also test whether a sample's score is
+higher than the scores of random gene sets, but neither assigns samples to
+a class within the cohort. AUCell, designed for single-cell data, proposes
+activity thresholds, including one derived from a mixture of two normal
+distributions fitted to the scores. In practice, bulk samples are often
+split at the median or with k-means on the scores, which ignores the
+uncertainty of each score. The __`r Rpackage("splitTypeR")`__ package
+builds on these approaches by estimating, through permutations, the
+uncertainty of each sample's GSVA score and by including this uncertainty
+in the mixture model. Each sample is then tested against the low-mean
+distribution: samples are assigned to the signature only when the test is
+significant and are otherwise left unclassified. Each signature is
+evaluated independently, without training data or clinical outcome.
 
 This classification method is designed for bulk transcriptomic datasets.
 
