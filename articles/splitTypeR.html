@@ -143,6 +143,25 @@ scale, and artificially create skewed subsets.</li>
 issues by providing an automated statistical framework to classify
 heterogeneous biological samples based on gene signature lists,
 effectively isolating the signature-positive samples.</p>
+<p>Several tools also score gene signatures in each sample, such as
+<em><a href="https://bioconductor.org/packages/3.25/GSVA" class="external-link">GSVA</a></em>
+<span class="citation">(Hänzelmann et al. 2013)</span>, <em><a href="https://bioconductor.org/packages/3.25/singscore" class="external-link">singscore</a></em>
+<span class="citation">(Foroutan et al. 2018)</span> and <em><a href="https://bioconductor.org/packages/3.25/AUCell" class="external-link">AUCell</a></em>
+<span class="citation">(Aibar et al. 2017)</span>. GSVA and singscore
+return continuous scores; singscore can also test whether a sample’s
+score is higher than the scores of random gene sets, but neither assigns
+samples to a class within the cohort. AUCell, designed for single-cell
+data, proposes activity thresholds, including one derived from a mixture
+of two normal distributions fitted to the scores. In practice, bulk
+samples are often split at the median or with k-means on the scores,
+which ignores the uncertainty of each score. The
+<strong><em>splitTypeR</em></strong> package builds on these approaches
+by estimating, through permutations, the uncertainty of each sample’s
+GSVA score and by including this uncertainty in the mixture model. Each
+sample is then tested against the low-mean distribution: samples are
+assigned to the signature only when the test is significant and are
+otherwise left unclassified. Each signature is evaluated independently,
+without training data or clinical outcome.</p>
 <p>This classification method is designed for bulk transcriptomic
 datasets.</p>
 <p><br></p>
@@ -695,7 +714,7 @@ function.</p>
 <span><span class="co">## attr(,"assay")</span></span>
 <span><span class="co">## [1] "es"</span></span>
 <span><span class="co">## attr(,"gsvaVersion")</span></span>
-<span><span class="co">## [1] "3.1.5"</span></span>
+<span><span class="co">## [1] "3.1.6"</span></span>
 <span><span class="co">## attr(,"geneSets")</span></span>
 <span><span class="co">## attr(,"geneSets")$`Basal-like`</span></span>
 <span><span class="co">##  [1] "ANO1"     "ADORA2B"  "S100A2"   "CSF2"     "ANXA1"    "EREG"    </span></span>
@@ -972,7 +991,7 @@ were reviewed and validated by the package maintainer.</p>
 </h2>
 <p>Here is the output of <code><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo()</a></code> on the system on
 which this document was compiled:</p>
-<pre><code><span><span class="co">## R Under development (unstable) (2026-12-09 r91045)</span></span>
+<pre><code><span><span class="co">## R Under development (unstable) (2026-12-10 r91052)</span></span>
 <span><span class="co">## Platform: x86_64-pc-linux-gnu</span></span>
 <span><span class="co">## Running under: Ubuntu 26.04.1 LTS</span></span>
 <span><span class="co">## </span></span>
@@ -1025,7 +1044,7 @@ which this document was compiled:</p>
 <span><span class="co">##  [35] R6_2.6.1                    stringi_1.8.9              </span></span>
 <span><span class="co">##  [37] bslib_0.12.0                RColorBrewer_1.1-3         </span></span>
 <span><span class="co">##  [39] jquerylib_0.1.4             Rcpp_1.1.2                 </span></span>
-<span><span class="co">##  [41] bookdown_0.48               GSVA_3.1.5                 </span></span>
+<span><span class="co">##  [41] bookdown_0.48               GSVA_3.1.6                 </span></span>
 <span><span class="co">##  [43] mixtools_2.0.0.1            BiocBaseUtils_1.17.0       </span></span>
 <span><span class="co">##  [45] Matrix_1.7-7                splines_4.7.0              </span></span>
 <span><span class="co">##  [47] tidyselect_1.2.1            abind_1.4-8                </span></span>
@@ -1046,7 +1065,7 @@ which this document was compiled:</p>
 <span><span class="co">##  [77] SingleCellExperiment_1.37.1 nlme_3.1-173               </span></span>
 <span><span class="co">##  [79] HDF5Array_1.43.2            cli_3.6.6                  </span></span>
 <span><span class="co">##  [81] textshaping_1.1.0           segmented_2.3-0            </span></span>
-<span><span class="co">##  [83] S4Arrays_1.15.0             viridisLite_0.4.3          </span></span>
+<span><span class="co">##  [83] S4Arrays_1.15.1             viridisLite_0.4.3          </span></span>
 <span><span class="co">##  [85] dplyr_1.2.1                 gtable_0.3.6               </span></span>
 <span><span class="co">##  [87] sass_0.5.0                  digest_0.6.39              </span></span>
 <span><span class="co">##  [89] SparseArray_1.15.0          rjson_0.2.23               </span></span>
@@ -1061,6 +1080,11 @@ which this document was compiled:</p>
 <h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Aibar2017" class="csl-entry">
+Aibar, Sara, Carmen Bravo González-Blas, Thomas Moerman, et al. 2017.
+<span>“SCENIC: Single-Cell Regulatory Network Inference and
+Clustering.”</span> <em>Nature Methods</em> 14: 1083–86. <a href="https://doi.org/10.1038/nmeth.4463" class="external-link">https://doi.org/10.1038/nmeth.4463</a>.
+</div>
 <div id="ref-JSSv032i06" class="csl-entry">
 Benaglia, Tatiana, Didier Chauveau, David R. Hunter, and Derek S. Young.
 2009. <span>“Mixtools: An r Package for Analyzing Mixture
@@ -1083,6 +1107,11 @@ Eide, Peter W., Jarle Bruun, Ragnhild A. Lothe, and Anita Sveen. 2017.
 <span>“CMScaller: An r Package for Consensus Molecular Subtyping of
 Colorectal Cancer Pre-Clinical Models.”</span> <em>Scientific
 Reports</em> 7 (December). <a href="https://doi.org/10.1038/s41598-017-16747-x" class="external-link">https://doi.org/10.1038/s41598-017-16747-x</a>.
+</div>
+<div id="ref-Foroutan2018" class="csl-entry">
+Foroutan, Momeneh, Dharmesh D. Bhuva, Ruqian Lyu, Kristy Horan, Joseph
+Cursons, and Melissa J. Davis. 2018. <span>“Single Sample Scoring of
+Molecular Phenotypes.”</span> <em>BMC Bioinformatics</em> 19: 404. <a href="https://doi.org/10.1186/s12859-018-2435-4" class="external-link">https://doi.org/10.1186/s12859-018-2435-4</a>.
 </div>
 <div id="ref-Gendoo2016" class="csl-entry">
 Gendoo, Deena M. A., Natchar Ratanasirigulchai, Markus S. Schröder, et

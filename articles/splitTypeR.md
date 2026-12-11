@@ -82,6 +82,26 @@ automated statistical framework to classify heterogeneous biological
 samples based on gene signature lists, effectively isolating the
 signature-positive samples.
 
+Several tools also score gene signatures in each sample, such as
+*[GSVA](https://bioconductor.org/packages/3.25/GSVA)* (Hänzelmann et al.
+2013), *[singscore](https://bioconductor.org/packages/3.25/singscore)*
+(Foroutan et al. 2018) and
+*[AUCell](https://bioconductor.org/packages/3.25/AUCell)* (Aibar et al.
+2017). GSVA and singscore return continuous scores; singscore can also
+test whether a sample’s score is higher than the scores of random gene
+sets, but neither assigns samples to a class within the cohort. AUCell,
+designed for single-cell data, proposes activity thresholds, including
+one derived from a mixture of two normal distributions fitted to the
+scores. In practice, bulk samples are often split at the median or with
+k-means on the scores, which ignores the uncertainty of each score. The
+***splitTypeR*** package builds on these approaches by estimating,
+through permutations, the uncertainty of each sample’s GSVA score and by
+including this uncertainty in the mixture model. Each sample is then
+tested against the low-mean distribution: samples are assigned to the
+signature only when the test is significant and are otherwise left
+unclassified. Each signature is evaluated independently, without
+training data or clinical outcome.
+
 This classification method is designed for bulk transcriptomic datasets.
 
 \
@@ -629,7 +649,7 @@ The information can be accessed using the appropriate getter function.
     ## attr(,"assay")
     ## [1] "es"
     ## attr(,"gsvaVersion")
-    ## [1] "3.1.5"
+    ## [1] "3.1.6"
     ## attr(,"geneSets")
     ## attr(,"geneSets")$`Basal-like`
     ##  [1] "ANO1"     "ADORA2B"  "S100A2"   "CSF2"     "ANXA1"    "EREG"    
@@ -948,7 +968,7 @@ Here is the output of
 [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) on the
 system on which this document was compiled:
 
-    ## R Under development (unstable) (2026-12-09 r91045)
+    ## R Under development (unstable) (2026-12-10 r91052)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -1001,7 +1021,7 @@ system on which this document was compiled:
     ##  [35] R6_2.6.1                    stringi_1.8.9              
     ##  [37] bslib_0.12.0                RColorBrewer_1.1-3         
     ##  [39] jquerylib_0.1.4             Rcpp_1.1.2                 
-    ##  [41] bookdown_0.48               GSVA_3.1.5                 
+    ##  [41] bookdown_0.48               GSVA_3.1.6                 
     ##  [43] mixtools_2.0.0.1            BiocBaseUtils_1.17.0       
     ##  [45] Matrix_1.7-7                splines_4.7.0              
     ##  [47] tidyselect_1.2.1            abind_1.4-8                
@@ -1022,7 +1042,7 @@ system on which this document was compiled:
     ##  [77] SingleCellExperiment_1.37.1 nlme_3.1-173               
     ##  [79] HDF5Array_1.43.2            cli_3.6.6                  
     ##  [81] textshaping_1.1.0           segmented_2.3-0            
-    ##  [83] S4Arrays_1.15.0             viridisLite_0.4.3          
+    ##  [83] S4Arrays_1.15.1             viridisLite_0.4.3          
     ##  [85] dplyr_1.2.1                 gtable_0.3.6               
     ##  [87] sass_0.5.0                  digest_0.6.39              
     ##  [89] SparseArray_1.15.0          rjson_0.2.23               
@@ -1035,6 +1055,10 @@ system on which this document was compiled:
 \
 
 ## References
+
+Aibar, Sara, Carmen Bravo González-Blas, Thomas Moerman, et al. 2017.
+“SCENIC: Single-Cell Regulatory Network Inference and Clustering.”
+*Nature Methods* 14: 1083–86. <https://doi.org/10.1038/nmeth.4463>.
 
 Benaglia, Tatiana, Didier Chauveau, David R. Hunter, and Derek S. Young.
 2009. “Mixtools: An r Package for Analyzing Mixture Models.” *Journal of
@@ -1054,6 +1078,11 @@ Eide, Peter W., Jarle Bruun, Ragnhild A. Lothe, and Anita Sveen. 2017.
 “CMScaller: An r Package for Consensus Molecular Subtyping of Colorectal
 Cancer Pre-Clinical Models.” *Scientific Reports* 7 (December).
 <https://doi.org/10.1038/s41598-017-16747-x>.
+
+Foroutan, Momeneh, Dharmesh D. Bhuva, Ruqian Lyu, Kristy Horan, Joseph
+Cursons, and Melissa J. Davis. 2018. “Single Sample Scoring of Molecular
+Phenotypes.” *BMC Bioinformatics* 19: 404.
+<https://doi.org/10.1186/s12859-018-2435-4>.
 
 Gendoo, Deena M. A., Natchar Ratanasirigulchai, Markus S. Schröder, et
 al. 2016. “Genefu: An r/Bioconductor Package for Computation of Gene
