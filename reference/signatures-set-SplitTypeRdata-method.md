@@ -28,18 +28,3 @@ the modified `SplitTypeRdata` object when the new value is valid.
 ## Author
 
 Astrid Deschênes
-
-## Examples
-
-``` r
-
-## Create a SplitTypeRdata object
-paramDemo <- new("SplitTypeRdata")
-
-## Demo study data frame
-signaDemo <- list("SignatureA"=c("KRAS", "AKT1", "MTOR"), 
-    "SignatureB"=c("PIK3CB", "CTTN"))
-
-## Assign the new list to the signatures slot in the object
-signatures(paramDemo) <- signaDemo
-```

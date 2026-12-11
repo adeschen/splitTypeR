@@ -39,7 +39,7 @@ runSubtypingBimodal(
 - expectedCountsMatrixLog:
 
   a log2-normalized gene expression data `matrix` with rows
-  corresponding to genes and columns to samples. Other data that also be
+  corresponding to genes and columns to samples. Other data can also be
   used as long as it conforms with the Gaussian behavior. As examples,
   log2(TPM + 1), log2(CPM + 1), or vst(counts) would be acceptable.
 
@@ -47,29 +47,39 @@ runSubtypingBimodal(
 
   a `numeric` between 0 and 1 representing the number of samples that
   are retained for the permutation step. The rounded value of the number
-  of patients multiplied by this `numeric` should be inferior to the
-  total number of patients so that the permutation step is not done on
-  the entire cohort. Default: `0.75`.
+  of samples multiplied by this `numeric` should be lower than the total
+  number of samples so that the permutation step is not done on the
+  entire cohort. Default: `0.75`.
 
 - permNbr:
 
-  a `integer`, 5 or higher, representing the number of permutation
-  sampling done. In addition, the number of permutations must be equal
-  or inferior to the total number of unique permutations possible with
+  an `integer`, 5 or higher, representing the number of permutation
+  sampling done. In addition, the number of permutations must be lower
+  than or equal to the total number of unique permutations possible with
   the dataset considering the parameters selected by the user. Default:
   `20`.
 
 - upscaleNbr:
 
-  a `integer`, 2 or higher, representing the number of values taken for
+  an `integer`, 2 or higher, representing the number of values taken for
   the normal distribution for each sample to run the up-scaling step.
   Default: `10`.
 
 ## Value
 
-a `list` of class `splitTypeResults` containing the signature-specific
+a `SplitTypeRdata` object containing the signature-specific
 classification for each sample as well as all the results generated at
-each step of the statistical workflow.
+each step of the statistical workflow. The results can be accessed with
+the getters
+([`signatures()`](https://adeschen.github.io/splitTypeR/reference/signatures.md),
+[`gsvaResults()`](https://adeschen.github.io/splitTypeR/reference/gsvaResults.md),
+[`permutations()`](https://adeschen.github.io/splitTypeR/reference/permutations.md),
+[`standardDeviation()`](https://adeschen.github.io/splitTypeR/reference/standardDeviation.md),
+[`upscaling()`](https://adeschen.github.io/splitTypeR/reference/upscaling.md),
+[`model()`](https://adeschen.github.io/splitTypeR/reference/model.md),
+[`threshold()`](https://adeschen.github.io/splitTypeR/reference/threshold.md)
+and
+[`classification()`](https://adeschen.github.io/splitTypeR/reference/classification.md)).
 
 ## Author
 

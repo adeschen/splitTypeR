@@ -28,18 +28,3 @@ the modified `SplitTypeRdata` object when the new value is valid.
 ## Author
 
 Astrid Deschênes
-
-## Examples
-
-``` r
-
-## Two demo signatures
-sign <- list("SignatureA"=c("EGFR", "CTTN", "ACTB"), 
-    "SignatureB"=c("ACTR2", "AKT1"))
-    
-## Create a SplitTypeRdata object with the signatures
-demo <- new("SplitTypeRdata", signatures=sign)
-
-## Assign a classification threshold to each signature
-threshold(demo) <- list("SignatureA"=0.12, "SignatureB"=-0.05)
-```

@@ -12,7 +12,7 @@ An S4 class to represent the splitTypeR data
 - `gsvaResults`:
 
   `NULL` or a `numeric` `matrix` with the sample GSVA results for each
-  signature. The `matrix` should be have one row per signature. Default:
+  signature. The `matrix` should have one row per signature. Default:
   `NULL`.
 
 - `permutations`:

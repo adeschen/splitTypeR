@@ -9,7 +9,7 @@ alternative distribution. Samples that successfully reject the null
 hypothesis are assigned to the signature classification. By contrast,
 samples that fail to reject the null hypothesis remain unclassified. The
 null hypothesis is rejected when the probability of the samples being
-part of the alternative distribution is inferior to 0.05.
+part of the alternative distribution is lower than 0.05.
 
 ## Usage
 

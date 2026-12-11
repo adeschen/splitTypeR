@@ -32,8 +32,8 @@ extractFromNormalDist(geneLists, gsvaRes, gsvaSD, nbValues)
 
 - nbValues:
 
-  a `integer` superior or egal to 2 representing the number of values
-  sampled.
+  an `integer` greater than or equal to 2 representing the number of
+  values sampled.
 
 ## Value
 

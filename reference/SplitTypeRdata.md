@@ -65,8 +65,8 @@ SplitTypeRdata(
 
 ## Value
 
-an object of class `SplitTypeRdata` that contains all the required
-parameters needed by the RAIDS workflow.
+an object of class `SplitTypeRdata` that contains the signatures and the
+results of each step of the splitTypeR workflow.
 
 ## Author
 

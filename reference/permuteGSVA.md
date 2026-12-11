@@ -29,7 +29,7 @@ permuteGSVA(geneLists, countMatrix, permRatio, permNbr)
 
 - permNbr:
 
-  a `integer` bigger than or equal to 5 representing the number of
+  an `integer` bigger than or equal to 5 representing the number of
   permutation samplings done.
 
 ## Value

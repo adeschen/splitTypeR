@@ -19,12 +19,12 @@ Source:
 
 Deschênes A, Belleau P, Tuveson DA (2026). *splitTypeR: Transcriptomic
 Classification using Mixture of Normal Distributions*. R package version
-0.99.9, <https://github.com/adeschen/splitTypeR>.
+0.99.10, <https://github.com/adeschen/splitTypeR>.
 
 @Manual{,\
   title = {splitTypeR: Transcriptomic Classification using Mixture of Normal Distributions},\
   author = {Astrid Deschênes and Pascal Belleau and David A. Tuveson},\
   year = {2026},\
-  note = {R package version 0.99.9},\
+  note = {R package version 0.99.10},\
   url = {https://github.com/adeschen/splitTypeR},\
 }

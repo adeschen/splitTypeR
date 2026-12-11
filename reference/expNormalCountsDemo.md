@@ -49,7 +49,7 @@ set.seed(221)
 ## Run classification on the 30 patients using 25 permutations on 70% of 
 ## the cohort, and 10 points per patient for the up-scaling step
 results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-    expectedCountsMatrix=expNormalCountsDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
     permRatio=0.70, permNbr=25, upscaleNbr=10)
 #> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 #> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)

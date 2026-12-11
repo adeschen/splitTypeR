@@ -14,26 +14,27 @@ validateRunSubtypingSubSection(nbAll, permRatio, permNbr, upscaleNbr)
 
 - nbAll:
 
-  a `integer` representing the total number of samples present in the
+  an `integer` representing the total number of samples present in the
   expression matrix.
 
 - permRatio:
 
   a `numeric` between 0 and 1 representing the number of samples that
   are retained for the permutation step. The rounded value of the number
-  of patients multiplied by this `numeric` should be inferior to the
-  total number of patients so that the permutation step is not done on
-  the entire cohort.
+  of samples multiplied by this `numeric` should be lower than the total
+  number of samples so that the permutation step is not done on the
+  entire cohort.
 
 - permNbr:
 
-  a `integer` bigger than or equal to 5 representing the number of
+  an `integer` bigger than or equal to 5 representing the number of
   permutation samplings done.
 
 - upscaleNbr:
 
-  a `integer`, 2 or higher, representing the number of values taken from
-  the normal distribution for each sample to run the upscaling step.
+  an `integer`, 2 or higher, representing the number of values taken
+  from the normal distribution for each sample to run the upscaling
+  step.
 
 ## Value
 

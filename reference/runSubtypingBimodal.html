@@ -35,7 +35,7 @@ assigned to the signature classification."><meta property="og:image" content="ht
 
     <a class="navbar-brand me-2" href="../index.html">splitTypeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -101,7 +101,7 @@ two signature gene lists must be present.</p></dd>
 <dt id="arg-expectedcountsmatrixlog">expectedCountsMatrixLog<a class="anchor" aria-label="anchor" href="#arg-expectedcountsmatrixlog"></a></dt>
 <dd><p>a log2-normalized gene expression data
 <code>matrix</code> with rows corresponding to genes and columns to samples.
-Other data that also be used as long as it conforms with the Gaussian
+Other data can also be used as long as it conforms with the Gaussian
 behavior. As examples, log2(TPM + 1), log2(CPM + 1), or vst(counts) would
 be acceptable.</p></dd>
 
@@ -109,31 +109,34 @@ be acceptable.</p></dd>
 <dt id="arg-permratio">permRatio<a class="anchor" aria-label="anchor" href="#arg-permratio"></a></dt>
 <dd><p>a <code>numeric</code> between 0 and 1 representing the
 number of samples that are retained for the permutation step. The
-rounded value of the number of patients multiplied by this <code>numeric</code>
-should be inferior to the total number of patients so that the
+rounded value of the number of samples multiplied by this <code>numeric</code>
+should be lower than the total number of samples so that the
 permutation step is not done on the entire cohort.
 Default: <code>0.75</code>.</p></dd>
 
 
 <dt id="arg-permnbr">permNbr<a class="anchor" aria-label="anchor" href="#arg-permnbr"></a></dt>
-<dd><p>a <code>integer</code>, 5 or higher, representing the
+<dd><p>an <code>integer</code>, 5 or higher, representing the
 number of permutation sampling done. In addition, the number of permutations
-must be equal or inferior to the total number of unique permutations
+must be lower than or equal to the total number of unique permutations
 possible with the dataset considering the parameters selected by the user.
 Default: <code>20</code>.</p></dd>
 
 
 <dt id="arg-upscalenbr">upscaleNbr<a class="anchor" aria-label="anchor" href="#arg-upscalenbr"></a></dt>
-<dd><p>a <code>integer</code>, 2 or higher, representing the
+<dd><p>an <code>integer</code>, 2 or higher, representing the
 number of values taken for the normal distribution for each sample to run
 the up-scaling step. Default: <code>10</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>a <code>list</code> of class <code>splitTypeResults</code> containing the
-signature-specific classification for each sample as well as all the
-results generated at each step of the statistical workflow.</p>
+    <p>a <code>SplitTypeRdata</code> object containing the signature-specific
+classification for each sample as well as all the results generated at
+each step of the statistical workflow. The results can be accessed with
+the getters (<code><a href="signatures.html">signatures()</a></code>, <code><a href="gsvaResults.html">gsvaResults()</a></code>,
+<code><a href="permutations.html">permutations()</a></code>, <code><a href="standardDeviation.html">standardDeviation()</a></code>, <code><a href="upscaling.html">upscaling()</a></code>,
+<code><a href="model.html">model()</a></code>, <code><a href="threshold.html">threshold()</a></code> and <code><a href="classification.html">classification()</a></code>).</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

@@ -22,8 +22,9 @@ validatePlotDensityWithUpscalingSamplesBimodal(
 
 - x:
 
-  a "SplitTypeRdata" object, the output object from
-  `runSubtyping`function, to be graphed.
+  a `SplitTypeRdata` object, the output of the
+  [`runSubtypingBimodal`](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md)
+  function, to be graphed.
 
 - signature:
 
@@ -78,7 +79,7 @@ set.seed(1221)
 ## Run classification on the 30 patients using 10 permutations on 75% of 
 ## the dataset, and 10 points per patient for the up-scaling step
 results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-    expectedCountsMatrix=expNormalCountsDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
     permRatio=0.75, permNbr=10, upscaleNbr=5)
 #> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 #> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)

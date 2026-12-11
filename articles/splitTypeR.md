@@ -8,8 +8,8 @@
 <https://orcid.org/0000-0002-0802-1071>), David A. Tuveson \[aut\]
 (ORCID: <https://orcid.org/0000-0002-8017-2712>), Lustgarten Foundation
 \[fnd\]\
-**Version**: 0.99.9\
-**Compiled date**: 2026-12-07\
+**Version**: 0.99.10\
+**Compiled date**: 2026-12-11\
 **License**: Artistic-2.0\
 
 ## Licensing and citing
@@ -29,7 +29,7 @@ following:
     ## 
     ##   Deschênes A, Belleau P, Tuveson DA (2026). _splitTypeR:
     ##   Transcriptomic Classification using Mixture of Normal Distributions_.
-    ##   R package version 0.99.9, <https://github.com/adeschen/splitTypeR>.
+    ##   R package version 0.99.10, <https://github.com/adeschen/splitTypeR>.
     ## 
     ## A BibTeX entry for LaTeX users is
     ## 
@@ -37,7 +37,7 @@ following:
     ##     title = {splitTypeR: Transcriptomic Classification using Mixture of Normal Distributions},
     ##     author = {Astrid Deschênes and Pascal Belleau and David A. Tuveson},
     ##     year = {2026},
-    ##     note = {R package version 0.99.9},
+    ##     note = {R package version 0.99.10},
     ##     url = {https://github.com/adeschen/splitTypeR},
     ##   }
 
@@ -88,15 +88,19 @@ This classification method is designed for bulk transcriptomic datasets.
 
 ## Installation
 
-As with any R package, the ***splitTypeR*** package should first be
-loaded with the following command:
+The ***splitTypeR*** package can be installed from Bioconductor with the
+following commands:
 
 \
 `if`` ``(``!`[`require`](https://rdrr.io/r/base/library.html)`(`[`"BiocManager"`](https://bioconductor.github.io/BiocManager/)`, quietly ``=`` ``TRUE``)``)`` ``{`\
 `    `[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
 `}`\
 \
-`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"splitTypeR"``)`` `\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"splitTypeR"``)`
+
+As with any R package, the ***splitTypeR*** package should then be
+loaded with the following command:
+
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`splitTypeR`](https://github.com/adeschen/splitTypeR)`)`
 
@@ -929,10 +933,12 @@ Claude Sonnet 5 was used for improving the workflow figure. It was also
 used for proofreading and copyediting sections of this text.
 
 Claude Opus 5.5, through Claude Code, was used to assist with code
-maintenance, including renaming the demonstration signatures, updating
-the associated documentation and unit tests, removing unused internal
-data, and adding the Quick start section to this vignette. All changes
-were reviewed and validated by the package maintainer.
+maintenance and package development, including bug fixes, refactoring of
+the `SplitTypeRdata` class, updates to the documentation, unit tests and
+this vignette (including the Step 5 schematic figure), and the
+preparation of the package for Bioconductor submission. It was also used
+to assist with the design of the package logo. All changes were reviewed
+and validated by the package maintainer.
 
 \
 
@@ -942,7 +948,7 @@ Here is the output of
 [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) on the
 system on which this document was compiled:
 
-    ## R Under development (unstable) (2026-12-05 r91033)
+    ## R Under development (unstable) (2026-12-09 r91045)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -966,7 +972,7 @@ system on which this document was compiled:
     ## [8] base     
     ## 
     ## other attached packages:
-    ##  [1] ggplot2_4.0.5               splitTypeR_0.99.9          
+    ##  [1] ggplot2_4.0.5               splitTypeR_0.99.10         
     ##  [3] SummarizedExperiment_1.45.0 Biobase_2.75.1             
     ##  [5] GenomicRanges_1.67.0        Seqinfo_1.5.0              
     ##  [7] IRanges_2.49.0              S4Vectors_0.53.1           
@@ -979,14 +985,14 @@ system on which this document was compiled:
     ##   [3] rlang_1.3.0                 magrittr_2.0.5             
     ##   [5] otel_0.3.0                  compiler_4.7.0             
     ##   [7] RSQLite_3.54.1              DelayedMatrixStats_1.37.0  
-    ##   [9] png_0.1-9                   systemfonts_1.3.5          
-    ##  [11] vctrs_0.7.3                 stringr_1.6.0              
+    ##   [9] png_0.1-9                   systemfonts_1.3.6          
+    ##  [11] vctrs_0.7.4                 stringr_1.6.0              
     ##  [13] pkgconfig_2.0.3             SpatialExperiment_1.25.0   
     ##  [15] crayon_1.5.3                memuse_4.2-3               
     ##  [17] fastmap_1.2.0               magick_2.9.1               
     ##  [19] XVector_0.55.0              labeling_0.4.3             
     ##  [21] rmarkdown_2.32              graph_1.93.0               
-    ##  [23] ragg_1.5.2                  purrr_1.2.2                
+    ##  [23] ragg_1.6.0                  purrr_1.2.2                
     ##  [25] bit_4.6.0                   xfun_0.63                  
     ##  [27] cachem_1.1.0                jsonlite_2.0.0             
     ##  [29] blob_1.3.0                  rhdf5filters_1.27.0        
@@ -997,7 +1003,7 @@ system on which this document was compiled:
     ##  [39] jquerylib_0.1.4             Rcpp_1.1.2                 
     ##  [41] bookdown_0.48               GSVA_3.1.5                 
     ##  [43] mixtools_2.0.0.1            BiocBaseUtils_1.17.0       
-    ##  [45] Matrix_1.7-6                splines_4.7.0              
+    ##  [45] Matrix_1.7-7                splines_4.7.0              
     ##  [47] tidyselect_1.2.1            abind_1.4-8                
     ##  [49] yaml_2.3.12                 codetools_0.2-20           
     ##  [51] lattice_0.23-1              tibble_3.3.1               
@@ -1011,9 +1017,9 @@ system on which this document was compiled:
     ##  [67] glue_1.8.1                  tools_4.7.0                
     ##  [69] data.table_1.18.6.1         annotate_1.93.0            
     ##  [71] fs_2.1.0                    XML_3.99-0.25              
-    ##  [73] rhdf5_2.59.4                grid_4.7.0                 
+    ##  [73] rhdf5_2.59.5                grid_4.7.0                 
     ##  [75] tidyr_1.3.2                 AnnotationDbi_1.77.1       
-    ##  [77] SingleCellExperiment_1.37.1 nlme_3.1-172               
+    ##  [77] SingleCellExperiment_1.37.1 nlme_3.1-173               
     ##  [79] HDF5Array_1.43.2            cli_3.6.6                  
     ##  [81] textshaping_1.1.0           segmented_2.3-0            
     ##  [83] S4Arrays_1.15.0             viridisLite_0.4.3          

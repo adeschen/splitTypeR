@@ -14,8 +14,9 @@ validatePlotPermutationSamplesNormal(x, signature, samples, pointColor)
 
 - x:
 
-  a `list` of class "splitTypeResults", the output object from
-  `runSubtyping`function, to be graphed.
+  a `SplitTypeRdata` object, the output of the
+  [`runSubtypingBimodal`](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md)
+  function, to be graphed.
 
 - signature:
 
@@ -58,7 +59,7 @@ set.seed(1221)
 ## Run classification on the 30 patients using 10 permutations on 75% of 
 ## the dataset, and 10 points per patient for the up-scaling step
 results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-    expectedCountsMatrix=log2(expNormalCountsDemo + 1), 
+    expectedCountsMatrixLog=log2(expNormalCountsDemo + 1), 
     permRatio=0.75, permNbr=10, upscaleNbr=5)
 #> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 #> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)

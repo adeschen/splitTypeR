@@ -25,8 +25,9 @@ plotPermutationSamplesDistribution(
 
 - x:
 
-  a `list` of class "SplitTypeRdata", the output object from
-  `runSubtyping`function, to be graphed.
+  a `SplitTypeRdata` object, the output of the
+  [`runSubtypingBimodal`](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md)
+  function, to be graphed.
 
 - signature:
 
@@ -68,8 +69,9 @@ plotPermutationSamplesDistribution(
 
 - seed:
 
-  a `integer` that will be used as seed to make the jitter reproducible.
-  If `NA`, the seed is initialized with a random value. Default: `NA`.
+  an `integer` that will be used as seed to make the jitter
+  reproducible. If `NA`, the seed is initialized with a random value.
+  Default: `NA`.
 
 ## Value
 
@@ -97,7 +99,7 @@ set.seed(1221)
 ## Run classification on the 30 patients using 20 permutations on 75% of 
 ## the dataset, and 10 points per patient for the up-scaling step
 results <- runSubtypingBimodal(geneLists=signaturesDemo, 
-    expectedCountsMatrix=expNormalCountsDemo, 
+    expectedCountsMatrixLog=expNormalCountsDemo, 
     permRatio=0.75, permNbr=30, upscaleNbr=5)
 #> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)
 #> ℹ rowNorm='auto' selects 'ecdf' (the input is not processed as sparse)

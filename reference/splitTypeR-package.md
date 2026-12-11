@@ -1,4 +1,4 @@
-# Transcriptomic classification using multimodal distributions
+# Transcriptomic classification using mixture of normal distributions
 
 The `splitTypeR` package provides an automated statistical framework for
 classifying heterogeneous biological samples based on gene signature
@@ -39,6 +39,35 @@ heterogeneous transcriptomic datasets.
 
 - [getGeneSignatures](https://adeschen.github.io/splitTypeR/reference/getGeneSignatures.md)
   for the available and ready-to-use gene signature lists
+
+- [getGenesInSignature](https://adeschen.github.io/splitTypeR/reference/getGenesInSignature.md)
+  for the genes of a specific ready-to-use gene signature list
+
+- [SplitTypeRdata-class](https://adeschen.github.io/splitTypeR/reference/SplitTypeRdata-class.md)
+  for the object returned by
+  [runSubtypingBimodal](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md),
+  whose content is accessed with the getters
+  [signatures](https://adeschen.github.io/splitTypeR/reference/signatures.md),
+  [gsvaResults](https://adeschen.github.io/splitTypeR/reference/gsvaResults.md),
+  [permutations](https://adeschen.github.io/splitTypeR/reference/permutations.md),
+  [standardDeviation](https://adeschen.github.io/splitTypeR/reference/standardDeviation.md),
+  [upscaling](https://adeschen.github.io/splitTypeR/reference/upscaling.md),
+  [model](https://adeschen.github.io/splitTypeR/reference/model.md),
+  [threshold](https://adeschen.github.io/splitTypeR/reference/threshold.md)
+  and
+  [classification](https://adeschen.github.io/splitTypeR/reference/classification.md)
+
+- [plotPermutationSamplesDistribution](https://adeschen.github.io/splitTypeR/reference/plotPermutationSamplesDistribution.md)
+  for a graph of the enrichment results obtained during the permutation
+  step for selected samples
+
+- [plotPermutationSamplesNormal](https://adeschen.github.io/splitTypeR/reference/plotPermutationSamplesNormal.md)
+  for violin plots of the enrichment results obtained during the
+  permutation step for selected samples
+
+- [plotDensityWithUpscalingSamplesBimodal](https://adeschen.github.io/splitTypeR/reference/plotDensityWithUpscalingSamplesBimodal.md)
+  for a graph of the signature and alternative distributions obtained
+  from the up-scaling step
 
 ## Author
 
