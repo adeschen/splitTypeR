@@ -149,7 +149,7 @@ method can be run on it in a few lines:
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``121``)`\
 \
 `## Run the subtyping method`\
-`## The normalized expected counts used as input are log2-transformed `\
+`## The normalized expected counts used as input are log2-transformed`\
 `quickResult`` ``<-`` `[`runSubtypingBimodal`](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md)`(``geneLists``=``signaturesDemo``,`\
 `    expectedCountsMatrixLog``=`[`log2`](https://rdrr.io/r/base/Log.html)`(``expNormalCountsDemo`` ``+`` ``1``)``,`\
 `    permRatio``=``0.75``, permNbr``=``20``, upscaleNbr``=``10``)`
@@ -412,9 +412,9 @@ are the ones defined for PDOs in Tiriac et al. (Tiriac et al. 2018).
 \
 `## Prepare the PDOs basal-like and classical signatures`\
 `signaturesList`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
-`signaturesList``[[``"Basal-like"``]``]`` ``<-`` `\
+`signaturesList``[[``"Basal-like"``]``]`` ``<-`\
 `        `[`getGenesInSignature`](https://adeschen.github.io/splitTypeR/reference/getGenesInSignature.md)`(``"Tiriac_PDAC_PDO_Basal_like"``)`\
-`signaturesList``[[``"Classical"``]``]`` ``<-`` `\
+`signaturesList``[[``"Classical"``]``]`` ``<-`\
 `        `[`getGenesInSignature`](https://adeschen.github.io/splitTypeR/reference/getGenesInSignature.md)`(``"Tiriac_PDAC_PDO_Classical"``)`
 
 \
@@ -438,18 +438,18 @@ available distribution functions.
 [`library`](https://rdrr.io/r/base/library.html)`(`[`SummarizedExperiment`](https://bioconductor.org/packages/SummarizedExperiment)`)`\
 \
 `## Load the SummarizedExperiment object`\
-`path`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"Tiriac_NormExpCounts.RDS"``, `\
+`path`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"Tiriac_NormExpCounts.RDS"``,`\
 `                        package``=``"splitTypeR"``)`\
 `se`` ``<-`` `[`readRDS`](https://rdrr.io/r/base/readRDS.html)`(``path``)`\
 \
 `## Extract the normalized counts and assign the gene names as row names`\
-`## The row names should correspond to the information present in the `\
-`## gene signatures. In this case, the gene names are used. `\
+`## The row names should correspond to the information present in the`\
+`## gene signatures. In this case, the gene names are used.`\
 `normCounts`` ``<-`` `[`assays`](https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html)`(``se``)``[[``"normalizedCounts"``]``]`\
 [`rownames`](https://rdrr.io/r/base/colnames.html)`(``normCounts``)`` ``<-`` ``rowRanges``(``se``)``$``gene_name`\
 \
-`## Log2-transform the data, adding a small pseudo-count to `\
-`## prevent log2(0) errors `\
+`## Log2-transform the data, adding a small pseudo-count to`\
+`## prevent log2(0) errors`\
 `log2normCounts`` ``<-`` `[`log2`](https://rdrr.io/r/base/Log.html)`(``normCounts`` ``+`` ``1``)`
 
 \
@@ -478,7 +478,7 @@ used to estimate its standard deviation.
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``81``)`\
 \
 `## Run the subtyping method using the log2-transformed data`\
-`result`` ``<-`` `[`runSubtypingBimodal`](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md)`(``geneLists``=``signaturesList``, `\
+`result`` ``<-`` `[`runSubtypingBimodal`](https://adeschen.github.io/splitTypeR/reference/runSubtypingBimodal.md)`(``geneLists``=``signaturesList``,`\
 `    expectedCountsMatrixLog``=``log2normCounts``,`\
 `    permRatio``=``0.75``,`\
 `    permNbr``=``20``,`\
@@ -682,7 +682,7 @@ The information can be accessed using the appropriate getter function.
 \
 
 \
-`## Get the GSVA scores for the first 5 samples in the first 6 permutations `\
+`## Get the GSVA scores for the first 5 samples in the first 6 permutations`\
 `## (columns) done for the classical signature`\
 [`permutations`](https://adeschen.github.io/splitTypeR/reference/permutations.md)`(``result``)``[[``'Classical'``]``]``[`[`seq_len`](https://rdrr.io/r/base/seq.html)`(``5``)``, `[`seq_len`](https://rdrr.io/r/base/seq.html)`(``6``)``]`
 
@@ -696,7 +696,7 @@ The information can be accessed using the appropriate getter function.
 \
 
 \
-`## Get the standard deviation of the GSVA scores for all samples for the `\
+`## Get the standard deviation of the GSVA scores for all samples for the`\
 `## classical signature`\
 `## The standard deviation is inferred from the permutation step`\
 [`standardDeviation`](https://adeschen.github.io/splitTypeR/reference/standardDeviation.md)`(``result``)``$``Classical`
@@ -719,7 +719,7 @@ The information can be accessed using the appropriate getter function.
 \
 
 \
-`## Get the first 6 upscaling GSVA scores (columns) for the first 5 samples `\
+`## Get the first 6 upscaling GSVA scores (columns) for the first 5 samples`\
 `## for the classical signature`\
 [`upscaling`](https://adeschen.github.io/splitTypeR/reference/upscaling.md)`(``result``)``[[``'Classical'``]``]``[`[`seq_len`](https://rdrr.io/r/base/seq.html)`(``5``)``, `[`seq_len`](https://rdrr.io/r/base/seq.html)`(``6``)``]`
 
@@ -771,7 +771,7 @@ The information can be accessed using the appropriate getter function.
 \
 
 \
-`## Get the final classification of the first samples `\
+`## Get the final classification of the first samples`\
 `## for the classical signature`\
 [`head`](https://rdrr.io/r/utils/head.html)`(`[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``)`
 
@@ -792,11 +792,11 @@ visualization of the GSVA results obtained during the permutation step
 for a specific signature and specific samples.
 
 \
-`## The GSVA results obtained for three samples during the permutation step `\
+`## The GSVA results obtained for three samples during the permutation step`\
 `## for the classical signature`\
 `## The seed is fixed to ensure reproducibility`\
-[`plotPermutationSamplesDistribution`](https://adeschen.github.io/splitTypeR/reference/plotPermutationSamplesDistribution.md)`(``x``=``result``, signature``=``"Classical"``, `\
-`    pointColor``=``"darkorange"``, alpha``=``1``, samples``=`[`c`](https://rdrr.io/r/base/c.html)`(``"hF23"``, ``"hT82"``, ``"hT89"``)``, `\
+[`plotPermutationSamplesDistribution`](https://adeschen.github.io/splitTypeR/reference/plotPermutationSamplesDistribution.md)`(``x``=``result``, signature``=``"Classical"``,`\
+`    pointColor``=``"darkorange"``, alpha``=``1``, samples``=`[`c`](https://rdrr.io/r/base/c.html)`(``"hF23"``, ``"hT82"``, ``"hT89"``)``,`\
 `    seed``=``121``)`
 
 ![](splitTypeR_files/figure-html/graphPermutation-1.png)
@@ -818,9 +818,9 @@ The sampled GSVA scores are shown as dots in this graph.
 `## Fix seed for reproducibility`\
 [`set.seed`](https://rdrr.io/r/base/Random.html)`(``121``)`\
 \
-`## The GSVA scores sampled for three samples during the upscaling step `\
+`## The GSVA scores sampled for three samples during the upscaling step`\
 `## for the classical signature`\
-[`plotPermutationSamplesNormal`](https://adeschen.github.io/splitTypeR/reference/plotPermutationSamplesNormal.md)`(``result``, signature``=``"Classical"``, `\
+[`plotPermutationSamplesNormal`](https://adeschen.github.io/splitTypeR/reference/plotPermutationSamplesNormal.md)`(``result``, signature``=``"Classical"``,`\
 `    samples``=`[`c`](https://rdrr.io/r/base/c.html)`(``"hF23"``, ``"hT82"``, ``"hT89"``)``, pointColor``=``"darkviolet"``)`
 
 ![](splitTypeR_files/figure-html/graphUp-1.png)
@@ -864,19 +864,19 @@ et al. (Tiriac et al. 2018).
 `## The samples are classified only if they are assigned to one of the signatures`\
 `## When assigned to both signatures, the samples remain unclassified`\
 `assignation`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
-`        Samples``=`[`rownames`](https://rdrr.io/r/base/colnames.html)`(`[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``)``, `\
+`        Samples``=`[`rownames`](https://rdrr.io/r/base/colnames.html)`(`[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``)``,`\
 `        newAssignation``=``"unclassified"``)`\
 `assignation``$``Classical`` ``<-`` `[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Classical'``]``]``$``classification`\
 `assignation``$``Basal`` ``<-`` `[`classification`](https://adeschen.github.io/splitTypeR/reference/classification.md)`(``result``)``[[``'Basal-like'``]``]``$``classification`\
-`assignation``$``newAssignation``[`[`which`](https://rdrr.io/r/base/which.html)`(``assignation``$``Classical`` ``==`` ``"Classical"`` ``&`` `\
+`assignation``$``newAssignation``[`[`which`](https://rdrr.io/r/base/which.html)`(``assignation``$``Classical`` ``==`` ``"Classical"`` ``&`\
 `                    ``assignation``$``Basal`` ``==`` ``"unclassified"``)``]`` ``<-`` ``"Classical"`\
-`assignation``$``newAssignation``[`[`which`](https://rdrr.io/r/base/which.html)`(``assignation``$``Basal`` ``==`` ``"Basal-like"`` ``&`` `\
+`assignation``$``newAssignation``[`[`which`](https://rdrr.io/r/base/which.html)`(``assignation``$``Basal`` ``==`` ``"Basal-like"`` ``&`\
 `                    ``assignation``$``Classical`` ``==`` ``"unclassified"``)``]`` ``<-`` ``"Basal-like"`\
 \
-`## Merge the current assignments with the Tiriac et al. assignments into `\
+`## Merge the current assignments with the Tiriac et al. assignments into`\
 `## one data frame`\
-`assignation`` ``<-`` `[`merge`](https://rdrr.io/r/base/merge.html)`(``assignation``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Samples"``, ``"newAssignation"``)``]``, `\
-`                        ``tiriacAssign``, by.x``=``"Samples"``, `\
+`assignation`` ``<-`` `[`merge`](https://rdrr.io/r/base/merge.html)`(``assignation``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Samples"``, ``"newAssignation"``)``]``,`\
+`                        ``tiriacAssign``, by.x``=``"Samples"``,`\
 `                        by.y``=``"Line"``, all.y``=``FALSE``, all.x``=``FALSE``)`\
 \
 [`table`](https://rdrr.io/r/base/table.html)`(``assignation``$``newAssignation``, ``assignation``$``Moffitt``)`
