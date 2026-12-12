@@ -98,8 +98,9 @@ classes within a cohort.
 single-cell data, proposes activity thresholds, among them one derived
 from a mixture of two normal distributions fitted to the scores. In
 practice, bulk samples are commonly assigned to classes by splitting
-them at the median of the scores or with k-means, which uses only the
-point estimate of each score and ignores its uncertainty.
+them at the median of the scores or with k-means (e.g. Wang et al. 2023;
+Zhang et al. 2022), which uses only the point estimate of each score and
+ignores its uncertainty.
 
 The ***splitTypeR*** package builds on these approaches by estimating,
 through permutations, the uncertainty of each sample’s GSVA score and by
@@ -1126,6 +1127,17 @@ Tiriac, Hervé, Pascal Belleau, Dannielle D. Engle, et al. 2018.
 Pancreatic Cancer.” *Cancer Discovery* 8: 1112–29.
 <https://doi.org/10.1158/2159-8290.CD-18-0349>.
 
+Wang, Beibei, Linlin Huang, Shanliang Ye, Zhongwen Zheng, and Shanying
+Liao. 2023. “Identification of Novel Prognostic Biomarkers That Are
+Associated with Immune Microenvironment Based on GABA-Related Molecular
+Subtypes in Gastric Cancer.” *Pharmacogenomics and Personalized
+Medicine* 16: 665–79. <https://doi.org/10.2147/PGPM.S411862>.
+
 Yersal, Ozlem. 2014. “Biological Subtypes of Breast Cancer: Prognostic
 and Therapeutic Implications.” *World Journal of Clinical Oncology* 5:
 412. <https://doi.org/10.5306/wjco.v5.i3.412>.
+
+Zhang, Xun, Dizhi Jiang, Shunjia Li, Xinyu Zhang, Wendi Zheng, and Bo
+Cheng. 2022. “A Signature-Based Classification of Lung Adenocarcinoma
+That Stratifies Tumor Immunity.” *Frontiers in Oncology* 12: 1023833.
+<https://doi.org/10.3389/fonc.2022.1023833>.
