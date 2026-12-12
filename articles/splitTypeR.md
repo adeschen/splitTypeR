@@ -9,7 +9,7 @@
 (ORCID: <https://orcid.org/0000-0002-8017-2712>), Lustgarten Foundation
 \[fnd\]\
 **Version**: 0.99.10\
-**Compiled date**: 2026-12-11\
+**Compiled date**: 2026-12-12\
 **License**: Artistic-2.0\
 
 ## Licensing and citing
@@ -89,18 +89,18 @@ Several tools also score gene signatures in each sample, such as
 *[AUCell](https://bioconductor.org/packages/3.25/AUCell)* (Aibar et al.
 2017). GSVA and singscore return continuous scores; singscore can also
 test whether a sample’s score is higher than the scores of random gene
-sets, but neither assigns samples to a class within the cohort. AUCell,
-designed for single-cell data, proposes activity thresholds, including
-one derived from a mixture of two normal distributions fitted to the
-scores. In practice, bulk samples are often split at the median or with
-k-means on the scores, which ignores the uncertainty of each score. The
-***splitTypeR*** package builds on these approaches by estimating,
-through permutations, the uncertainty of each sample’s GSVA score and by
-including this uncertainty in the mixture model. Each sample is then
-tested against the low-mean distribution: samples are assigned to the
-signature only when the test is significant and are otherwise left
-unclassified. Each signature is evaluated independently, without
-training data or clinical outcome.
+sets, but neither package assigns samples to a class within the cohort.
+AUCell, designed for single-cell data, proposes activity thresholds,
+including one derived from a mixture of two normal distributions fitted
+to the scores. In practice, bulk samples are often split at the median
+or with k-means on the scores, which ignores the uncertainty of each
+score. The ***splitTypeR*** package builds on these approaches by
+estimating, through permutations, the uncertainty of each sample’s GSVA
+score and by including this uncertainty in the mixture model. Each
+sample is then tested against the low-mean distribution: samples are
+assigned to the signature only when the test is significant and are
+otherwise left unclassified. Each signature is evaluated independently,
+without training data or clinical outcome.
 
 This classification method is designed for bulk transcriptomic datasets.
 
