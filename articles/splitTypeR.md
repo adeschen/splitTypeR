@@ -95,10 +95,11 @@ test, by permutation, whether a sample’s score exceeds those of random
 gene sets of the same size, but neither package assigns samples to
 classes within a cohort.
 *[AUCell](https://bioconductor.org/packages/3.25/AUCell)*, designed for
-single-cell data, proposes activity thresholds, including one derived
+single-cell data, proposes activity thresholds, among them one derived
 from a mixture of two normal distributions fitted to the scores. In
-practice, bulk samples are often split at the median or with k-means on
-the scores, which ignores the uncertainty of each score. The
+practice, bulk samples are commonly split at the median or with k-means
+on the scores, which uses only the point estimate of each score and
+ignores the uncertainty of each score its uncertainty. The
 ***splitTypeR*** package builds on these approaches by estimating,
 through permutations, the uncertainty of each sample’s GSVA score and by
 including this uncertainty in the mixture model. Each sample is then
