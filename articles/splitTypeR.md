@@ -269,7 +269,7 @@ less than a 5% probability of being produced by the “low-mean”
 distribution (one-sided p-value \< 0.05). In that case, H₀ is rejected.
 
 ![Classification of the samples (schematic). The curve represents the
-"low-mean" distribution of the mixture model. The dashed line is the
+“low-mean” distribution of the mixture model. The dashed line is the
 classification threshold (95th percentile) and the shaded area
 represents the upper 5% of the distribution. Sample A, with a score
 below the threshold, remains unclassified while sample B, with a score
