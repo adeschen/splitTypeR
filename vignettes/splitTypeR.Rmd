@@ -95,8 +95,8 @@ a cohort. `r BiocStyle::Biocpkg("AUCell")`, designed for single-cell data,
 proposes activity thresholds, among them one derived from a mixture of two
 normal distributions fitted to the scores. In practice, bulk samples are
 commonly assigned to classes by splitting them at the median of the scores
-or with k-means, which uses only the point estimate of each score and
-ignores its uncertainty.
+or with k-means [e.g. @Wang2023; @Zhang2022], which uses only the point
+estimate of each score and ignores its uncertainty.
 
 The __`r Rpackage("splitTypeR")`__ package
 builds on these approaches by estimating, through permutations, the
