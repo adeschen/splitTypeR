@@ -30,8 +30,8 @@ suppressPackageStartupMessages({
 
 # Licensing and citing
 
-This package and the underlying __`r Rpackage("splitTypeR")`__ code are 
-distributed under the Artistic license 2.0. You are free to use and 
+This package and the underlying __`r Rpackage("splitTypeR")`__ code are
+distributed under the Artistic license 2.0. You are free to use and
 redistribute this software.
 
 If you use this package for a publication, we would ask you to cite the
@@ -46,56 +46,56 @@ citation("splitTypeR")
 
 # Introduction
 
-Cancer classification, using RNA sequencing, is now part of modern precision 
-oncology. For some cancers, RNA classification provides deep insights into 
-tumor aggressiveness and growth rates. For example, breast cancer subtypes 
-(like Luminal-A, Luminal-B, HER2-enriched, or Basal-like) help forecast 
-patient outcomes [@Cascianelli2020]. The Luminal-A is the most 
-common molecular subtype of breast cancer, making up to 60% of all breast 
-cancer cases. It is also associated with good prognosis, while 
-Luminal-B tumors have a more aggressive phenotype and a worse 
+Cancer classification, using RNA sequencing, is now part of modern precision
+oncology. For some cancers, RNA classification provides deep insights into
+tumor aggressiveness and growth rates. For example, breast cancer subtypes
+(like Luminal-A, Luminal-B, HER2-enriched, or Basal-like) help forecast
+patient outcomes [@Cascianelli2020]. The Luminal-A is the most
+common molecular subtype of breast cancer, making up to 60% of all breast
+cancer cases. It is also associated with good prognosis, while
+Luminal-B tumors have a more aggressive phenotype and a worse
 prognosis [@Yersal2014]. Once widely accepted by major oncology
 organizations, gene signatures for RNA subtyping are used to classify cancer
 subtypes, predict patient survival, and guide treatment.
 
-From a research perspective, the classification of new samples using their 
-transcriptional profiles can be done using different tools. For some cancers, 
-machine learning models and dedicated software are available such as 
-the Bioconductor Genefu package for breast cancer molecular 
-subtyping [@Gendoo2016], and the CMScaller package for subtyping of 
+From a research perspective, the classification of new samples using their
+transcriptional profiles can be done using different tools. For some cancers,
+machine learning models and dedicated software are available such as
+the Bioconductor Genefu package for breast cancer molecular
+subtyping [@Gendoo2016], and the CMScaller package for subtyping of
 colorectal cancer [@Eide2017].
 
-In the absence of dedicated software, unsupervised clustering with a 
-heatmap visualization to classify transcriptomic samples with a 
-gene signature is often employed. This method is relatively simple and 
+In the absence of dedicated software, unsupervised clustering with a
+heatmap visualization to classify transcriptomic samples with a
+gene signature is often employed. This method is relatively simple and
 offers instant visual support. However, this method has a few drawbacks:
 
-* _Lack of statistical metrics_: It doesn't 
-provide a statistical probability score for a sample's class assignment; it 
-mainly acts as a visual summary. 
-* _Metric sensitivity_: Changing the clustering metric (e.g., from "Euclidean" to 
-"Pearson" distance) can alter the resulting clusters. 
-* _Outlier distortion_: Extreme outliers can squash the color scale, and 
+* _Lack of statistical metrics_: It doesn't
+provide a statistical probability score for a sample's class assignment; it
+mainly acts as a visual summary.
+* _Metric sensitivity_: Changing the clustering metric (e.g., from "Euclidean" to
+"Pearson" distance) can alter the resulting clusters.
+* _Outlier distortion_: Extreme outliers can squash the color scale, and
 artificially create skewed subsets.
 
-The __`r Rpackage("splitTypeR")`__ package resolves these issues by providing 
-an automated statistical framework to classify heterogeneous biological 
-samples based on gene signature lists, effectively isolating the 
+The __`r Rpackage("splitTypeR")`__ package resolves these issues by providing
+an automated statistical framework to classify heterogeneous biological
+samples based on gene signature lists, effectively isolating the
 signature-positive samples.
 
 Several tools also score gene signatures in each sample, such as
 `r BiocStyle::Biocpkg("GSVA")` [@Hanzelmann2013],
 `r BiocStyle::Biocpkg("singscore")` [@Foroutan2018] and
-`r BiocStyle::Biocpkg("AUCell")` [@Aibar2017]. `r BiocStyle::Biocpkg("GSVA")` 
-and `r BiocStyle::Biocpkg("singscore")` return continuous 
-scores; `r BiocStyle::Biocpkg("singscore")` can also test, by 
-permutation, whether a sample's score exceeds those of random gene sets of 
-the same size, but neither package assigns samples to classes within 
-a cohort. `r BiocStyle::Biocpkg("AUCell")`, designed for single-cell data, 
-proposes activity thresholds, among them one derived from a mixture of two 
-normal distributions fitted to the scores. In practice, bulk samples are 
-commonly assigned to classes by splitting them at the median of the scores 
-or with k-means, which uses only the point estimate of each score and 
+`r BiocStyle::Biocpkg("AUCell")` [@Aibar2017]. `r BiocStyle::Biocpkg("GSVA")`
+and `r BiocStyle::Biocpkg("singscore")` return continuous
+scores; `r BiocStyle::Biocpkg("singscore")` can also test, by
+permutation, whether a sample's score exceeds those of random gene sets of
+the same size, but neither package assigns samples to classes within
+a cohort. `r BiocStyle::Biocpkg("AUCell")`, designed for single-cell data,
+proposes activity thresholds, among them one derived from a mixture of two
+normal distributions fitted to the scores. In practice, bulk samples are
+commonly assigned to classes by splitting them at the median of the scores
+or with k-means, which uses only the point estimate of each score and
 ignores its uncertainty.
 
 The __`r Rpackage("splitTypeR")`__ package
@@ -134,7 +134,7 @@ library(splitTypeR)
 
 # Quick start
 
-The __`r Rpackage("splitTypeR")`__ package includes a small demonstration 
+The __`r Rpackage("splitTypeR")`__ package includes a small demonstration
 dataset: two gene signatures
 (`signaturesDemo`) and a matrix of normalized expected counts for 30
 patients (`expNormalCountsDemo`). The whole subtyping method can be run
@@ -149,7 +149,7 @@ data(expNormalCountsDemo)
 set.seed(121)
 
 ## Run the subtyping method
-## The normalized expected counts used as input are log2-transformed 
+## The normalized expected counts used as input are log2-transformed
 quickResult <- runSubtypingBimodal(geneLists=signaturesDemo,
     expectedCountsMatrixLog=log2(expNormalCountsDemo + 1),
     permRatio=0.75, permNbr=20, upscaleNbr=10)
@@ -165,10 +165,10 @@ complete demonstration on a published dataset.
 
 # Method
 
-The following figure represents the statistical method employed to turn a noisy, 
-single-number enrichment score into a confident binary classification of 
+The following figure represents the statistical method employed to turn a noisy,
+single-number enrichment score into a confident binary classification of
 each sample. In summary, the method estimates the uncertainty around each
-enrichment score, models the cohort as a mixture of two biological states, and 
+enrichment score, models the cohort as a mixture of two biological states, and
 then statistically tests each sample against that mixture.
 
 
@@ -177,41 +177,41 @@ knitr::include_graphics("enrichment_pipeline_300dpi_crop2.jpg")
 ```
 <br />
 
-The statistical method is split into 5 steps. Each of those steps is 
-performed for one specific signature at a time. A signature is typically a 
-predefined set of features (transcriptomic expression in this situation) that 
+The statistical method is split into 5 steps. Each of those steps is
+performed for one specific signature at a time. A signature is typically a
+predefined set of features (transcriptomic expression in this situation) that
 is associated with some biological state, pathway, or phenotype.
 
 
 ## Step 1. Enrichment score
 
-The enrichment scores are first computed for every single sample 
-with the Bioconductor `r BiocStyle::Biocpkg("GSVA")` 
-package [@Hanzelmann2013]. Those scores represent the real score for each 
-sample. Later steps treat this real score as the anchor point around which 
+The enrichment scores are first computed for every single sample
+with the Bioconductor `r BiocStyle::Biocpkg("GSVA")`
+package [@Hanzelmann2013]. Those scores represent the real score for each
+sample. Later steps treat this real score as the anchor point around which
 uncertainty gets modeled.
 
 ## Step 2. Permutation
 
-Random subsets of samples, of fixed size, from the full dataset are 
-repeatedly drawn. For each of these resampled subsets, the enrichment score 
+Random subsets of samples, of fixed size, from the full dataset are
+repeatedly drawn. For each of these resampled subsets, the enrichment score
 for the samples present is recomputed.
 
 This step enables a per-sample uncertainty estimation (standard deviation).
 
-## Step 3. Upscaling 
+## Step 3. Upscaling
 
-For each sample, a fixed number of simulated enrichment scores are drawn 
-from a normal distribution centered on the real score, using the standard 
+For each sample, a fixed number of simulated enrichment scores are drawn
+from a normal distribution centered on the real score, using the standard
 deviation estimated from permutations.
 
-This step enables the upscaling of the total number of values that will 
-be used in the next step. 
+This step enables the upscaling of the total number of values that will
+be used in the next step.
 
 ## Step 4. Mixture model
 
-The synthetic values across all samples are pooled to fit two overlapping 
-normal distributions to them. The two normal distributions are extracted using 
+The synthetic values across all samples are pooled to fit two overlapping
+normal distributions to them. The two normal distributions are extracted using
 a mixture model approach implemented in the `r BiocStyle::CRANpkg("mixtools")`
 package [@JSSv032i06]. The assumption is that the whole cohort is a
 blend of two underlying populations (a "low-mean" population and a
@@ -220,7 +220,7 @@ blend of two underlying populations (a "low-mean" population and a
 
 ## Step 5. Classification
 
-Each sample is classified with a one-sided hypothesis test based on the 
+Each sample is classified with a one-sided hypothesis test based on the
 "low-mean" distribution of the mixture model (from Step 4):
 
 * **Null hypothesis (H₀)**: the sample belongs to the "low-mean" distribution
@@ -265,12 +265,12 @@ ggplot(curve, aes(x=score, y=density)) +
     theme_bw()
 ```
 
-When H₀ is rejected (p-value < 0.05), the sample is assigned to the tested 
-signature. Otherwise, the sample is labeled as "unclassified" for that 
+When H₀ is rejected (p-value < 0.05), the sample is assigned to the tested
+signature. Otherwise, the sample is labeled as "unclassified" for that
 signature.
 
-Since each signature is tested independently, a sample can be assigned 
-to one signature, to several signatures, or to none of them. 
+Since each signature is tested independently, a sample can be assigned
+to one signature, to several signatures, or to none of them.
 
 <br />
 
@@ -279,7 +279,7 @@ to one signature, to several signatures, or to none of them.
 
 The __`r Rpackage("splitTypeR")`__ package provides transcriptomic signatures.
 
-The _getGeneSignaturesNames()_ function lists the names of all the 
+The _getGeneSignaturesNames()_ function lists the names of all the
 available signatures.
 
 ```{r signaturesNames, echo=TRUE}
@@ -289,9 +289,9 @@ getGeneSignaturesNames()
 
 <br />
 
-The _getGenesInSignature()_ function returns the genes of one signature, 
-while the _getGeneSignatures()_ function returns a named list containing one 
-or more signatures. When no name is given, _getGeneSignatures()_ returns all 
+The _getGenesInSignature()_ function returns the genes of one signature,
+while the _getGeneSignatures()_ function returns a named list containing one
+or more signatures. When no name is given, _getGeneSignatures()_ returns all
 the available signatures.
 
 ```{r signaturesContent, echo=TRUE}
@@ -307,34 +307,34 @@ lengths(allSignatures)
 
 The current signatures are:
 
-* **Tiriac_PDAC_PDO_Basal_like**: the basal-like signature 
-(26 genes) defined for pancreatic ductal adenocarcinoma (PDAC) 
+* **Tiriac_PDAC_PDO_Basal_like**: the basal-like signature
+(26 genes) defined for pancreatic ductal adenocarcinoma (PDAC)
 patient-derived organoids (PDOs) in Tiriac et al. [@Tiriac2018].
-* **Tiriac_PDAC_PDO_Classical**: the classical signature 
+* **Tiriac_PDAC_PDO_Classical**: the classical signature
 (62 genes) defined for PDAC PDOs in Tiriac et al. [@Tiriac2018].
-* **Moffitt_Basal_like**: the original basal-like signature 
+* **Moffitt_Basal_like**: the original basal-like signature
 (25 genes) defined for PDAC in Moffitt et al. [@Moffitt2015].
-* **Moffitt_Classical**: the original classical signature 
+* **Moffitt_Classical**: the original classical signature
 (25 genes) defined for PDAC in Moffitt et al. [@Moffitt2015].
-* **Miyabayashi_Fast**: the fast signature (231 genes), updated from the 
-Ensembl IDs (GENCODE v48/org.Hs.eg.db), defined 
+* **Miyabayashi_Fast**: the fast signature (231 genes), updated from the
+Ensembl IDs (GENCODE v48/org.Hs.eg.db), defined
 for PDAC xenografts in Miyabayashi et al. [@Miyabayashi2020].
-* **Miyabayashi_Slow**: the slow signature (333 genes), updated from the 
-Ensembl IDs (GENCODE v48/org.Hs.eg.db), defined 
+* **Miyabayashi_Slow**: the slow signature (333 genes), updated from the
+Ensembl IDs (GENCODE v48/org.Hs.eg.db), defined
 for PDAC xenografts in Miyabayashi et al. [@Miyabayashi2020].
 
 <br />
 
 ## Using your own signatures
 
-The method is not limited to the signatures included in the 
+The method is not limited to the signatures included in the
 __`r Rpackage("splitTypeR")`__
-package. Any named `list` of at least two gene vectors can be passed to the 
-_runSubtypingBimodal()_ function. The names of the list are used as the 
-signature names in the results. The gene identifiers must use the same 
-format as the row names of the expression matrix (e.g., gene names, Ensembl 
-IDs). Genes absent from the expression matrix are ignored. It is recommended 
-to use signatures with 10 genes or more to ensure statistical stability and 
+package. Any named `list` of at least two gene vectors can be passed to the
+_runSubtypingBimodal()_ function. The names of the list are used as the
+signature names in the results. The gene identifiers must use the same
+format as the row names of the expression matrix (e.g., gene names, Ensembl
+IDs). Genes absent from the expression matrix are ignored. It is recommended
+to use signatures with 10 genes or more to ensure statistical stability and
 reliability of the enrichment scores.
 
 ```{r ownSignatures, echo=TRUE, eval=FALSE}
@@ -351,19 +351,19 @@ mySignatures <- list(
 
 # Demonstration
 
-For this demonstration, we are going to use the published RNA-seq dataset of 
-pancreatic ductal adenocarcinoma (PDAC) patient-derived organoids (PDOs) 
-published in Tiriac et al. [@Tiriac2018]. The RNA-seq has been aligned with 
+For this demonstration, we are going to use the published RNA-seq dataset of
+pancreatic ductal adenocarcinoma (PDAC) patient-derived organoids (PDOs)
+published in Tiriac et al. [@Tiriac2018]. The RNA-seq has been aligned with
 GENCODE v48 on GRCh38.p14 genome with STAR v2.7.9a [@Dobin2013]. Only one
-PDO per patient was retained. The expected counts were processed with 
-`r BiocStyle::Biocpkg("DESeq2")` v1.50.2 [@Love2014] on genes expressed in at 
-least 20% of the PDOs. The normalized expression is available in a 
-_SummarizedExperiment_ object. 
+PDO per patient was retained. The expected counts were processed with
+`r BiocStyle::Biocpkg("DESeq2")` v1.50.2 [@Love2014] on genes expressed in at
+least 20% of the PDOs. The normalized expression is available in a
+_SummarizedExperiment_ object.
 
-In PDAC, the basal-like and classical subtypes, as defined in Moffitt et 
-al. [@Moffitt2015], are the two consistently employed molecular subtypes. The 
-classical signature is associated with better prognosis and better response to 
-standard chemotherapy, while the basal-like subtype is associated 
+In PDAC, the basal-like and classical subtypes, as defined in Moffitt et
+al. [@Moffitt2015], are the two consistently employed molecular subtypes. The
+classical signature is associated with better prognosis and better response to
+standard chemotherapy, while the basal-like subtype is associated
 with worse overall prognosis [@Moffitt2015; @OKane2020]. These signatures were
 later redefined for patient-derived organoids [@Tiriac2018].
 
@@ -371,8 +371,8 @@ later redefined for patient-derived organoids [@Tiriac2018].
 
 ## Prepare the signatures
 
-The basal-like and classical gene signatures used in the demonstration are 
-the ones defined for PDOs in Tiriac et al. [@Tiriac2018]. 
+The basal-like and classical gene signatures used in the demonstration are
+the ones defined for PDOs in Tiriac et al. [@Tiriac2018].
 
 ```{r geneSignatures, echo=TRUE}
 
@@ -381,9 +381,9 @@ library(splitTypeR)
 
 ## Prepare the PDOs basal-like and classical signatures
 signaturesList <- list()
-signaturesList[["Basal-like"]] <- 
+signaturesList[["Basal-like"]] <-
         getGenesInSignature("Tiriac_PDAC_PDO_Basal_like")
-signaturesList[["Classical"]] <- 
+signaturesList[["Classical"]] <-
         getGenesInSignature("Tiriac_PDAC_PDO_Classical")
 
 ```
@@ -392,17 +392,17 @@ signaturesList[["Classical"]] <-
 
 ## Prepare the log2-transformed normalized expected counts
 
-A matrix of normalized expected counts is required. The rows are the genes, 
+A matrix of normalized expected counts is required. The rows are the genes,
 while the patients (samples) are the columns.
 
-The row annotation must correspond to the signature format. As an example, if 
-the signatures are composed of gene names, the row annotation for the 
+The row annotation must correspond to the signature format. As an example, if
+the signatures are composed of gene names, the row annotation for the
 normalized expected counts must also be gene names.
 
-For GSVA analysis, the normalized expected counts should be log-transformed to 
-enable the use of the Gaussian distribution function. The current 
-behavior of GSVA is to automatically choose one of the available distribution 
-functions. 
+For GSVA analysis, the normalized expected counts should be log-transformed to
+enable the use of the Gaussian distribution function. The current
+behavior of GSVA is to automatically choose one of the available distribution
+functions.
 
 
 ```{r expCount, echo=TRUE}
@@ -411,18 +411,18 @@ functions.
 library(SummarizedExperiment)
 
 ## Load the SummarizedExperiment object
-path <- system.file("extdata", "Tiriac_NormExpCounts.RDS", 
+path <- system.file("extdata", "Tiriac_NormExpCounts.RDS",
                         package="splitTypeR")
 se <- readRDS(path)
 
 ## Extract the normalized counts and assign the gene names as row names
-## The row names should correspond to the information present in the 
-## gene signatures. In this case, the gene names are used. 
+## The row names should correspond to the information present in the
+## gene signatures. In this case, the gene names are used.
 normCounts <- assays(se)[["normalizedCounts"]]
 rownames(normCounts) <- rowRanges(se)$gene_name
 
-## Log2-transform the data, adding a small pseudo-count to 
-## prevent log2(0) errors 
+## Log2-transform the data, adding a small pseudo-count to
+## prevent log2(0) errors
 log2normCounts <- log2(normCounts + 1)
 
 ```
@@ -454,7 +454,7 @@ its standard deviation.
 set.seed(81)
 
 ## Run the subtyping method using the log2-transformed data
-result <- runSubtypingBimodal(geneLists=signaturesList, 
+result <- runSubtypingBimodal(geneLists=signaturesList,
     expectedCountsMatrixLog=log2normCounts,
     permRatio=0.75,
     permNbr=20,
@@ -467,7 +467,7 @@ result
 
 <br />
 
-The resulting object contains information from each step of the process. 
+The resulting object contains information from each step of the process.
 The information can be accessed using the appropriate getter function.
 
 <br />
@@ -487,7 +487,7 @@ gsvaResults(result)
 <br />
 
 ```{r permutationGetter, echo=TRUE}
-## Get the GSVA scores for the first 5 samples in the first 6 permutations 
+## Get the GSVA scores for the first 5 samples in the first 6 permutations
 ## (columns) done for the classical signature
 permutations(result)[['Classical']][seq_len(5), seq_len(6)]
 ```
@@ -495,7 +495,7 @@ permutations(result)[['Classical']][seq_len(5), seq_len(6)]
 <br />
 
 ```{r standardDeviationGetter, echo=TRUE}
-## Get the standard deviation of the GSVA scores for all samples for the 
+## Get the standard deviation of the GSVA scores for all samples for the
 ## classical signature
 ## The standard deviation is inferred from the permutation step
 standardDeviation(result)$Classical
@@ -504,7 +504,7 @@ standardDeviation(result)$Classical
 <br />
 
 ```{r upscalingGetter, echo=TRUE}
-## Get the first 6 upscaling GSVA scores (columns) for the first 5 samples 
+## Get the first 6 upscaling GSVA scores (columns) for the first 5 samples
 ## for the classical signature
 upscaling(result)[['Classical']][seq_len(5), seq_len(6)]
 ```
@@ -538,7 +538,7 @@ threshold(result)
 <br />
 
 ```{r classificationGetter, echo=TRUE}
-## Get the final classification of the first samples 
+## Get the final classification of the first samples
 ## for the classical signature
 head(classification(result)[['Classical']])
 ```
@@ -547,17 +547,17 @@ head(classification(result)[['Classical']])
 
 ## Visual representation of the results at the permutation step
 
-The _plotPermutationSamplesDistribution()_ function enables the visualization 
-of the GSVA results obtained during the permutation step for a specific 
-signature and specific samples. 
+The _plotPermutationSamplesDistribution()_ function enables the visualization
+of the GSVA results obtained during the permutation step for a specific
+signature and specific samples.
 
 ```{r graphPermutation, echo=TRUE}
 
-## The GSVA results obtained for three samples during the permutation step 
+## The GSVA results obtained for three samples during the permutation step
 ## for the classical signature
 ## The seed is fixed to ensure reproducibility
-plotPermutationSamplesDistribution(x=result, signature="Classical", 
-    pointColor="darkorange", alpha=1, samples=c("hF23", "hT82", "hT89"), 
+plotPermutationSamplesDistribution(x=result, signature="Classical",
+    pointColor="darkorange", alpha=1, samples=c("hF23", "hT82", "hT89"),
     seed=121)
 
 ```
@@ -566,13 +566,13 @@ plotPermutationSamplesDistribution(x=result, signature="Classical",
 
 ## Visual representation of the results at the upscaling step
 
-From the permutation step, the standard deviation is calculated for each 
-sample. The upscaling is done with the real GSVA score as mean and the 
+From the permutation step, the standard deviation is calculated for each
+sample. The upscaling is done with the real GSVA score as mean and the
 calculated standard deviation.
 
-The _plotPermutationSamplesNormal()_ function shows the GSVA scores sampled 
-during the upscaling step. The mean is shown as a vertical dotted line, while 
-the normal distribution is shown as a dashed line. The sampled GSVA scores 
+The _plotPermutationSamplesNormal()_ function shows the GSVA scores sampled
+during the upscaling step. The mean is shown as a vertical dotted line, while
+the normal distribution is shown as a dashed line. The sampled GSVA scores
 are shown as dots in this graph.
 
 ```{r graphUp, echo=TRUE}
@@ -580,9 +580,9 @@ are shown as dots in this graph.
 ## Fix seed for reproducibility
 set.seed(121)
 
-## The GSVA scores sampled for three samples during the upscaling step 
+## The GSVA scores sampled for three samples during the upscaling step
 ## for the classical signature
-plotPermutationSamplesNormal(result, signature="Classical", 
+plotPermutationSamplesNormal(result, signature="Classical",
     samples=c("hF23", "hT82", "hT89"), pointColor="darkviolet")
 ```
 
@@ -590,9 +590,9 @@ plotPermutationSamplesNormal(result, signature="Classical",
 
 ## Visual representation of the results at the mixture model step
 
-The _plotDensityWithUpscalingSamplesBimodal()_ function enables the 
-visualization of the two normal distributions obtained for a specific 
-signature. In this graph, the GSVA values are those generated during the 
+The _plotDensityWithUpscalingSamplesBimodal()_ function enables the
+visualization of the two normal distributions obtained for a specific
+signature. In this graph, the GSVA values are those generated during the
 upscaling step.
 
 ```{r graphDensity, echo=TRUE}
@@ -609,7 +609,7 @@ plotDensityWithUpscalingSamplesBimodal(breaks = 26L,
 
 ## Classification of the samples
 
-Let's compare the classification obtained here with the one from 
+Let's compare the classification obtained here with the one from
 Tiriac et al. [@Tiriac2018].
 
 
@@ -625,19 +625,19 @@ tiriacAssign <- read.table(pathAssign, sep="\t", header=TRUE)
 ## The samples are classified only if they are assigned to one of the signatures
 ## When assigned to both signatures, the samples remain unclassified
 assignation <- data.frame(
-        Samples=rownames(classification(result)[['Classical']]), 
+        Samples=rownames(classification(result)[['Classical']]),
         newAssignation="unclassified")
 assignation$Classical <- classification(result)[['Classical']]$classification
 assignation$Basal <- classification(result)[['Basal-like']]$classification
-assignation$newAssignation[which(assignation$Classical == "Classical" & 
+assignation$newAssignation[which(assignation$Classical == "Classical" &
                     assignation$Basal == "unclassified")] <- "Classical"
-assignation$newAssignation[which(assignation$Basal == "Basal-like" & 
+assignation$newAssignation[which(assignation$Basal == "Basal-like" &
                     assignation$Classical == "unclassified")] <- "Basal-like"
 
-## Merge the current assignments with the Tiriac et al. assignments into 
+## Merge the current assignments with the Tiriac et al. assignments into
 ## one data frame
-assignation <- merge(assignation[, c("Samples", "newAssignation")], 
-                        tiriacAssign, by.x="Samples", 
+assignation <- merge(assignation[, c("Samples", "newAssignation")],
+                        tiriacAssign, by.x="Samples",
                         by.y="Line", all.y=FALSE, all.x=FALSE)
 
 table(assignation$newAssignation, assignation$Moffitt)
@@ -712,11 +712,11 @@ therefore remains unclassified.
 
 # Acknowledgment
 
-D.A. Tuveson is a distinguished scholar of the Lustgarten Foundation and 
-Director of the Lustgarten Foundation-designated Laboratory of Pancreatic 
+D.A. Tuveson is a distinguished scholar of the Lustgarten Foundation and
+Director of the Lustgarten Foundation-designated Laboratory of Pancreatic
 Cancer Research. This project is supported by the Lustgarten Foundation.
 
-Claude Sonnet 5 was used for improving the workflow figure. It was also used 
+Claude Sonnet 5 was used for improving the workflow figure. It was also used
 for proofreading and copyediting sections of this text.
 
 Claude Opus 5.5, through Claude Code, was used to assist with code
@@ -731,7 +731,7 @@ the package maintainer.
 
 # Session info
 
-Here is the output of `sessionInfo()` on the system on which this document was 
+Here is the output of `sessionInfo()` on the system on which this document was
 compiled:
 
 ```{r sessionInfo, echo=FALSE}
