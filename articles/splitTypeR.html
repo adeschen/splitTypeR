@@ -155,16 +155,16 @@ random gene sets of the same size, but neither package assigns samples
 to classes within a cohort. <em><a href="https://bioconductor.org/packages/3.25/AUCell" class="external-link">AUCell</a></em>,
 designed for single-cell data, proposes activity thresholds, among them
 one derived from a mixture of two normal distributions fitted to the
-scores. In practice, bulk samples are commonly split at the median or
-with k-means on the scores, which uses only the point estimate of each
-score and ignores the uncertainty of each score its uncertainty. The
-<strong><em>splitTypeR</em></strong> package builds on these approaches
-by estimating, through permutations, the uncertainty of each sample’s
-GSVA score and by including this uncertainty in the mixture model. Each
-sample is then tested against the low-mean distribution: samples are
-assigned to the signature only when the test is significant and are
-otherwise left unclassified. Each signature is evaluated independently,
-without training data or clinical outcome.</p>
+scores. In practice, bulk samples are commonly assigned to classes by
+splitting them at the median of the scores or with k-means, which uses
+only the point estimate of each score and ignores its uncertainty.</p>
+<p>The <strong><em>splitTypeR</em></strong> package builds on these
+approaches by estimating, through permutations, the uncertainty of each
+sample’s GSVA score and by including this uncertainty in the mixture
+model. Each sample is then tested against the low-mean distribution:
+samples are assigned to the signature only when the test is significant
+and are otherwise left unclassified. Each signature is evaluated
+independently, without training data or clinical outcome.</p>
 <p>This classification method is designed for bulk transcriptomic
 datasets.</p>
 <p><br></p>
