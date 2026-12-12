@@ -147,14 +147,16 @@ effectively isolating the signature-positive samples.</p>
 <em><a href="https://bioconductor.org/packages/3.25/GSVA" class="external-link">GSVA</a></em>
 <span class="citation">(Hänzelmann et al. 2013)</span>, <em><a href="https://bioconductor.org/packages/3.25/singscore" class="external-link">singscore</a></em>
 <span class="citation">(Foroutan et al. 2018)</span> and <em><a href="https://bioconductor.org/packages/3.25/AUCell" class="external-link">AUCell</a></em>
-<span class="citation">(Aibar et al. 2017)</span>. GSVA and singscore
-return continuous scores; singscore can also test whether a sample’s
-score is higher than the scores of random gene sets, but neither package
-assigns samples to a class within the cohort. AUCell, designed for
-single-cell data, proposes activity thresholds, including one derived
-from a mixture of two normal distributions fitted to the scores. In
-practice, bulk samples are often split at the median or with k-means on
-the scores, which ignores the uncertainty of each score. The
+<span class="citation">(Aibar et al. 2017)</span>. <em><a href="https://bioconductor.org/packages/3.25/GSVA" class="external-link">GSVA</a></em> and
+<em><a href="https://bioconductor.org/packages/3.25/singscore" class="external-link">singscore</a></em>
+return continuous scores; <em><a href="https://bioconductor.org/packages/3.25/singscore" class="external-link">singscore</a></em>
+can also test, by permutation, whether a sample’s score exceeds those of
+random gene sets of the same size, but neither package assigns samples
+to classes within a cohort. <em><a href="https://bioconductor.org/packages/3.25/AUCell" class="external-link">AUCell</a></em>,
+designed for single-cell data, proposes activity thresholds, including
+one derived from a mixture of two normal distributions fitted to the
+scores. In practice, bulk samples are often split at the median or with
+k-means on the scores, which ignores the uncertainty of each score. The
 <strong><em>splitTypeR</em></strong> package builds on these approaches
 by estimating, through permutations, the uncertainty of each sample’s
 GSVA score and by including this uncertainty in the mixture model. Each

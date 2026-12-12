@@ -87,20 +87,25 @@ Several tools also score gene signatures in each sample, such as
 2013), *[singscore](https://bioconductor.org/packages/3.25/singscore)*
 (Foroutan et al. 2018) and
 *[AUCell](https://bioconductor.org/packages/3.25/AUCell)* (Aibar et al.
-2017). GSVA and singscore return continuous scores; singscore can also
-test whether a sample’s score is higher than the scores of random gene
-sets, but neither package assigns samples to a class within the cohort.
-AUCell, designed for single-cell data, proposes activity thresholds,
-including one derived from a mixture of two normal distributions fitted
-to the scores. In practice, bulk samples are often split at the median
-or with k-means on the scores, which ignores the uncertainty of each
-score. The ***splitTypeR*** package builds on these approaches by
-estimating, through permutations, the uncertainty of each sample’s GSVA
-score and by including this uncertainty in the mixture model. Each
-sample is then tested against the low-mean distribution: samples are
-assigned to the signature only when the test is significant and are
-otherwise left unclassified. Each signature is evaluated independently,
-without training data or clinical outcome.
+2017). *[GSVA](https://bioconductor.org/packages/3.25/GSVA)* and
+*[singscore](https://bioconductor.org/packages/3.25/singscore)* return
+continuous scores;
+*[singscore](https://bioconductor.org/packages/3.25/singscore)* can also
+test, by permutation, whether a sample’s score exceeds those of random
+gene sets of the same size, but neither package assigns samples to
+classes within a cohort.
+*[AUCell](https://bioconductor.org/packages/3.25/AUCell)*, designed for
+single-cell data, proposes activity thresholds, including one derived
+from a mixture of two normal distributions fitted to the scores. In
+practice, bulk samples are often split at the median or with k-means on
+the scores, which ignores the uncertainty of each score. The
+***splitTypeR*** package builds on these approaches by estimating,
+through permutations, the uncertainty of each sample’s GSVA score and by
+including this uncertainty in the mixture model. Each sample is then
+tested against the low-mean distribution: samples are assigned to the
+signature only when the test is significant and are otherwise left
+unclassified. Each signature is evaluated independently, without
+training data or clinical outcome.
 
 This classification method is designed for bulk transcriptomic datasets.
 
