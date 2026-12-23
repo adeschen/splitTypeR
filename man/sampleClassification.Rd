@@ -5,7 +5,7 @@
 \alias{sampleClassification}
 \title{Assign a signature-specific classification to each sample}
 \usage{
-sampleClassification(geneLists, gsvaRes, modelMix)
+sampleClassification(geneLists, gsvaRes, modelMix, alpha = 0.05)
 }
 \arguments{
 \item{geneLists}{a \code{list} containing signature gene lists.}
@@ -19,16 +19,25 @@ present in the \code{geneLists} object. Each entry contains the mixtures
 of two normal distributions for the signature calculated with sampled 
 values. The entry corresponds to the object returned by the 
 `mixtools::normalmixEM` function.}
+
+\item{alpha}{a \code{numeric} between 0 and 1 (exclusive) representing the
+significance level of the one-sided test done for each sample. 
+Default: \code{0.05}.}
 }
 \value{
 a \code{list} containing one entry for each gene signature 
-present in the \code{geneLists} object. Each entry contains the 
-signature-specific classification assigned to each sample. When the sample 
-is not assigned to the signature, the \code{unclassified} value is present. 
-Conversely, the name of the signature 
-is present when the sample is assigned to the signature. When the mixture 
-of normal distributions has not been calculated successfully, the \code{NA}
-value is returned.
+present in the \code{geneLists} object. Each entry is a \code{data.frame} 
+with one row per sample and 4 columns:
+\itemize{
+    \item \code{GSVA_score} the GSVA score of the sample
+    \item \code{p_value} the one-sided p-value of the sample
+    \item \code{adjusted_p_value} the p-value adjusted across the samples, 
+    separately for each signature, with the Benjamini-Hochberg method
+    \item \code{classification} the name of the signature when the sample 
+    is assigned to the signature; \code{unclassified} otherwise
+}
+When the mixture of normal distributions has not been calculated 
+successfully, the \code{NA} value is returned.
 }
 \description{
 This function assigns a signature-specific classification 
@@ -39,8 +48,11 @@ hypothesis-testing approach where the null hypothesis posits that a
 sample belongs to this alternative distribution. Samples that successfully 
 reject the null hypothesis are assigned to the signature classification. 
 By contrast, samples that fail to reject the null hypothesis remain 
-unclassified. The null hypothesis is rejected when the probability of 
-the samples being part of the alternative distribution is lower than 0.05.
+unclassified. The null hypothesis is rejected when the one-sided p-value, 
+which is the probability of obtaining a score at least as high from the 
+alternative distribution, is lower than \code{alpha}. The p-values adjusted 
+for multiple testing are also returned, but are not used to assign the 
+samples.
 }
 \examples{
 
@@ -77,7 +89,7 @@ model <- splitTypeR:::normalMix(geneLists=geneLists, resultNorm=normResult)
 
 ## Obtain the assignment of each sample for each signature
 result <- splitTypeR:::sampleClassification(geneLists=geneLists, 
-    gsvaRes=resClass, modelMix=model)
+    gsvaRes=resClass, modelMix=model, alpha=0.05)
     
 ## Assignment for the classical signature
 head(result$classical)

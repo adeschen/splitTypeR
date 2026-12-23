@@ -5,7 +5,7 @@
 \alias{calculateThreshold}
 \title{Calculate the classification threshold of each signature}
 \usage{
-calculateThreshold(geneLists, modelMix)
+calculateThreshold(geneLists, modelMix, alpha = 0.05)
 }
 \arguments{
 \item{geneLists}{a \code{list} containing signature gene lists.}
@@ -15,6 +15,10 @@ present in the \code{geneLists} object. Each entry contains the mixtures
 of two normal distributions for the signature calculated with sampled 
 values. The entry corresponds to the object returned by the 
 `mixtools::normalmixEM` function.}
+
+\item{alpha}{a \code{numeric} between 0 and 1 (exclusive) representing the
+significance level of the one-sided test done for each sample. 
+Default: \code{0.05}.}
 }
 \value{
 a \code{list} containing one entry for each gene signature 
@@ -26,10 +30,10 @@ value is returned.
 \description{
 This function calculates the classification threshold of 
 each signature using the mixture model of normal distributions. The 
-threshold corresponds to the 95th percentile of the sub-distribution with 
-the lower mean value (the alternative distribution). A sample with a 
-score above the threshold has a probability lower than 0.05 of being part 
-of the alternative distribution.
+threshold corresponds to the (1 - alpha) quantile of the sub-distribution 
+with the lower mean value (the alternative distribution). With the default 
+\code{alpha} value, this is the 95th percentile. A sample with a score 
+above the threshold has a one-sided p-value lower than \code{alpha}.
 }
 \examples{
 
@@ -47,7 +51,8 @@ modelExp <- normalmixEM(c(rnorm(50, mean=-0.4, sd=0.2),
 model <- list("SignatureA"=modelExp, "SignatureB"=modelExp)
 
 ## Calculate the classification threshold of each signature
-splitTypeR:::calculateThreshold(geneLists=geneLists, modelMix=model)
+splitTypeR:::calculateThreshold(geneLists=geneLists, modelMix=model, 
+    alpha=0.05)
 
 }
 \author{

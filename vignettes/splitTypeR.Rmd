@@ -226,22 +226,33 @@ Each sample is classified with a one-sided hypothesis test based on the
 * **Null hypothesis (H₀)**: the sample belongs to the "low-mean" distribution
 * **Alternative hypothesis (H₁)**: the sample belongs to the "high-mean" distribution
 
-The 95th percentile of the "low-mean" distribution is used as the
-classification threshold. Each sample's real enrichment score (from Step 1)
-is compared to this threshold. A score above the threshold has less than a
-5% probability of being produced by the "low-mean" distribution (one-sided
-p-value < 0.05). In that case, H₀ is rejected.
+The one-sided p-value of a sample is the probability of obtaining an
+enrichment score at least as high as its real score (from Step 1) from the
+"low-mean" distribution. H₀ is rejected when the p-value is lower than the
+significance level `alpha` (0.05 by default). This is equivalent to comparing
+the real score to a classification threshold, which is the 95th percentile of
+the "low-mean" distribution when `alpha` is 0.05.
 
 ```{r step5Schematic, echo=FALSE, fig.align='center', out.width="100%", fig.cap="Classification of the samples (schematic). The curve represents the “low-mean” distribution of the mixture model. The dashed line is the classification threshold (95th percentile) and the shaded area represents the upper 5% of the distribution. Sample A, with a score below the threshold, remains unclassified while sample B, with a score above the threshold, is assigned to the signature."}
 knitr::include_graphics("step5Schematic_300dpi_v01.png")
 ```
 
-When H₀ is rejected (p-value < 0.05), the sample is assigned to the tested
+When H₀ is rejected, the sample is assigned to the tested
 signature. Otherwise, the sample is labeled as "unclassified" for that
 signature.
 
 Since each signature is tested independently, a sample can be assigned
 to one signature, to several signatures, or to none of them.
+
+The significance level applies to each sample individually: a sample from the
+"low-mean" distribution has approximately a 5% chance of being assigned to the
+signature with the default value. As many samples are tested, p-values adjusted
+across samples with the Benjamini-Hochberg method are also provided for each
+signature. They are not used for the classification, but they can be used to
+control the false discovery rate among the samples assigned to a signature.
+
+The p-values depend on the fitted mixture model and should be considered
+approximate.
 
 <br />
 
@@ -402,14 +413,15 @@ log2normCounts <- log2(normCounts + 1)
 
 ## Run the subtyping method
 
-The _runSubtypingBimodal_ function runs all the steps. Three parameters
-control the permutation and upscaling steps:
+The _runSubtypingBimodal_ function runs all the steps. Four parameters
+control the permutation, upscaling and classification steps:
 
 | Parameter | Description | Default | Trade-off |
 |:----------|:------------|:-------:|:----------|
 | `permRatio` | Proportion of the samples randomly selected in each permutation (Step 2). Must be between 0 and 1, and must not select all the samples. | 0.75 | A lower value creates more variation between permutations, but each GSVA score is computed on fewer samples. |
 | `permNbr` | Number of permutations (Step 2). Must be 5 or higher. | 20 | More permutations give a more stable standard deviation for each sample, but take longer to run since GSVA is run once per permutation. |
 | `upscaleNbr` | Number of values drawn from the normal distribution of each sample (Step 3). Must be 2 or higher. | 10 | More values give more data to fit the mixture model (Step 4), with little impact on the run time. |
+| `alpha` | Significance level of the test done for each sample (Step 5). Must be between 0 and 1. | 0.05 | A lower value reduces the number of samples wrongly assigned to a signature, but leaves more samples unclassified. |
 
 <br />
 
@@ -429,7 +441,8 @@ result <- runSubtypingBimodal(geneLists=signaturesList,
     expectedCountsMatrixLog=log2normCounts,
     permRatio=0.75,
     permNbr=20,
-    upscaleNbr=12)
+    upscaleNbr=12,
+    alpha=0.05)
 
 ## Summary of the classification results
 result
@@ -503,6 +516,7 @@ classicalModel$lambda
 ```{r thresholdGetter, echo=TRUE}
 ## Get the classification threshold of each signature
 ## The threshold is the 95th percentile of the "low-mean" distribution
+## as alpha is 0.05
 threshold(result)
 ```
 
@@ -512,6 +526,20 @@ threshold(result)
 ## Get the final classification of the first samples
 ## for the classical signature
 head(classification(result)[['Classical']])
+```
+
+<br />
+
+The classification is based on the unadjusted p-value (`p_value` column). To
+control the false discovery rate instead, the samples can be selected with the
+adjusted p-value (`adjusted_p_value` column).
+
+```{r adjustedPValue, echo=TRUE}
+## Number of samples assigned to the classical signature with the
+## unadjusted and with the adjusted p-values
+classicalClass <- classification(result)[['Classical']]
+sum(classicalClass$p_value < 0.05)
+sum(classicalClass$adjusted_p_value < 0.05)
 ```
 
 <br />

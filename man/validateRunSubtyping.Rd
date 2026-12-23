@@ -10,7 +10,8 @@ validateRunSubtyping(
   expectedCountsMatrixLog,
   permRatio,
   permNbr,
-  upscaleNbr
+  upscaleNbr,
+  alpha
 )
 }
 \arguments{
@@ -35,6 +36,9 @@ number of permutation sampling done.}
 \item{upscaleNbr}{an \code{integer}, 2 or higher, representing the
 number of values taken for the normal distribution for each sample to run 
 the upscaling step.}
+
+\item{alpha}{a \code{numeric} between 0 and 1 (exclusive) representing the
+significance level of the one-sided test done for each sample.}
 }
 \value{
 \code{TRUE} when all parameters are valid
@@ -60,7 +64,7 @@ expCountsLog <- log2(expCounts + 1)
 ## The function returns TRUE when all parameters are valid
 splitTypeR:::validateRunSubtyping(geneLists=gList, 
      expectedCountsMatrixLog=expCountsLog, permRatio=0.8, permNbr=10, 
-     upscaleNbr=20)
+     upscaleNbr=20, alpha=0.05)
 
 }
 \author{

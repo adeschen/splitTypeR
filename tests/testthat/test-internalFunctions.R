@@ -323,6 +323,17 @@ test_that("calculateThreshold() must return the 95th percentile of the low-mean 
     expect_equal(results$SignatureB, expected)
 })
 
+test_that("calculateThreshold() must use the alpha value", {
+    
+    gList <- list("SignatureA"=c("Gene1", "Gene2", "Gene3"))
+    modelRes <- list("SignatureA"=list(mu=c(0.5, -0.4), sigma=c(0.3, 0.2)))
+    
+    results <- splitTypeR:::calculateThreshold(geneLists=gList, 
+        modelMix=modelRes, alpha=0.01)
+    
+    expect_equal(results$SignatureA, qnorm(p=0.99, mean=-0.4, sd=0.2))
+})
+
 test_that("calculateThreshold() must return NA when mixture model is not present", {
     
     gList <- list("SignatureA"=c("Gene1", "Gene2", "Gene3"), 
@@ -388,8 +399,10 @@ test_that("sampleClassification() must return expected results", {
     expect_equal(class(results$basal), "data.frame")
     expect_equal(rownames(results$basal), paste0("Patient_", 1:12))
     expect_equal(rownames(results$classical), paste0("Patient_", 1:12))
-    expect_equal(colnames(results$basal), c("GSVA_score", "classification"))
-    expect_equal(colnames(results$classical), c("GSVA_score", "classification"))
+    expect_equal(colnames(results$basal), c("GSVA_score", "p_value", 
+        "adjusted_p_value", "classification"))
+    expect_equal(colnames(results$classical), c("GSVA_score", "p_value", 
+        "adjusted_p_value", "classification"))
     expect_equal(results$classical$classification, c("unclassified", 
         "classical", "unclassified", "classical", "unclassified", "classical", 
         "unclassified", "unclassified", "unclassified", "classical", 
@@ -401,6 +414,36 @@ test_that("sampleClassification() must return expected results", {
                     tolerance=1e-5)
     expect_equal(results$classical$GSVA_score, unname(gsvaRes["classical", ]), 
                     tolerance=1e-5)
+})
+
+test_that("sampleClassification() must return expected p-values and use the alpha value", {
+    
+    gList <- list("SignatureA"=c("Gene1", "Gene2", "Gene3"))
+    ## The low-mean distribution is not the first one
+    modelRes <- list("SignatureA"=list(mu=c(0.5, 0), sigma=c(0.3, 1)))
+    gsvaRes <- matrix(data=c(0, 1.8, 2.5, -1), nrow=1, 
+        dimnames=list("SignatureA", paste0("Patient_", 1:4)))
+    
+    res05 <- splitTypeR:::sampleClassification(geneLists=gList, 
+        gsvaRes=gsvaRes, modelMix=modelRes)$SignatureA
+    res01 <- splitTypeR:::sampleClassification(geneLists=gList, 
+        gsvaRes=gsvaRes, modelMix=modelRes, alpha=0.01)$SignatureA
+    
+    ## Upper tail of the standard normal distribution
+    pValues <- c(0.5, 0.03593032, 0.006209665, 0.8413447)
+    expect_equal(res05$p_value, pValues, tolerance=1e-6)
+    ## Benjamini-Hochberg: p * 4 / rank
+    expect_equal(res05$adjusted_p_value, c(0.5 * 4 / 3, 0.03593032 * 2, 
+        0.006209665 * 4, 0.8413447), tolerance=1e-6)
+    
+    ## The classification uses the unadjusted p-value
+    expect_equal(res05$classification, c("unclassified", "SignatureA", 
+        "SignatureA", "unclassified"))
+    expect_equal(res01$classification, c("unclassified", "unclassified", 
+        "SignatureA", "unclassified"))
+    ## The p-values do not depend on alpha
+    expect_equal(res01$p_value, res05$p_value)
+    expect_equal(res01$adjusted_p_value, res05$adjusted_p_value)
 })
 
 test_that("sampleClassification() must return expected results when mixture model is not present", {
@@ -442,7 +485,8 @@ test_that("sampleClassification() must return expected results when mixture mode
     expect_equal(class(results$basal), "logical")
     expect_true(is.na(results$basal))
     expect_equal(rownames(results$classical), paste0("Patient_", 1:4))
-    expect_equal(colnames(results$classical), c("GSVA_score", "classification"))
+    expect_equal(colnames(results$classical), c("GSVA_score", "p_value", 
+        "adjusted_p_value", "classification"))
     expect_equal(results$classical$classification, c("unclassified", 
         "classical", "unclassified", "unclassified"))
     expect_equal(results$classical$GSVA_score, unname(gsvaRes["classical", ]), 

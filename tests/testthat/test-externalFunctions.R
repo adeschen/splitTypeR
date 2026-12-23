@@ -300,6 +300,33 @@ test_that("runSubtypingBimodal() must return an error when upscaleNbr is 1", {
         upscaleNbr=1), regexp=message)
 })
 
+test_that("runSubtypingBimodal() must return an error when alpha is not between 0 and 1", {
+    
+    expect_error(runSubtypingBimodal(geneLists=signaturesDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo, alpha=1), 
+        "The \'alpha\' must be a numeric between 0 and 1.", fixed=TRUE)
+})
+
+test_that("runSubtypingBimodal() must use alpha for the threshold and the classification", {
+    
+    ## Same seed so that only alpha differs
+    set.seed(121)
+    res05 <- runSubtypingBimodal(geneLists=signaturesDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo)
+    set.seed(121)
+    res01 <- runSubtypingBimodal(geneLists=signaturesDemo, 
+        expectedCountsMatrixLog=expNormalCountsDemo, alpha=0.01)
+    
+    for (i in names(signaturesDemo)) {
+        class05 <- classification(res05)[[i]]
+        class01 <- classification(res01)[[i]]
+        expect_gt(threshold(res01)[[i]], threshold(res05)[[i]])
+        expect_equal(class01$p_value, class05$p_value)
+        expect_equal(class01$classification == i, class01$p_value < 0.01)
+        expect_equal(class05$classification == i, class05$p_value < 0.05)
+    }
+})
+
 test_that("runSubtypingBimodal() must return expected results", {
     
     ## Basal and classical gene list signatures
@@ -348,13 +375,16 @@ test_that("runSubtypingBimodal() must return expected results", {
         ## Samples above the threshold are assigned to the signature
         expect_equal(classification(res)[[i]]$classification == i, 
             classification(res)[[i]]$GSVA_score > threshold(res)[[i]])
+        ## A p-value lower than 0.05 is equivalent to a score above threshold
+        expect_equal(classification(res)[[i]]$classification == i, 
+            classification(res)[[i]]$p_value < 0.05)
     }
     
     expect_equal(names(classification(res)), c("classical", "basal"))
-    expect_equal(colnames(classification(res)$basal), c("GSVA_score", 
-                                                        "classification"))
-    expect_equal(colnames(classification(res)$classical), c("GSVA_score", 
-                                                       "classification"))
+    expect_equal(colnames(classification(res)$basal), 
+        c("GSVA_score", "p_value", "adjusted_p_value", "classification"))
+    expect_equal(colnames(classification(res)$classical), 
+        c("GSVA_score", "p_value", "adjusted_p_value", "classification"))
     expect_equal(rownames(classification(res)$basal), paste0("Patient_", 1:30))
     expect_equal(rownames(classification(res)$classical), 
                  paste0("Patient_", 1:30))

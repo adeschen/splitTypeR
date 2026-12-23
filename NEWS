@@ -1,3 +1,17 @@
+CHANGES IN VERSION 0.99.11
+--------------------------
+
+NEW FEATURES
+
+    - The runSubtypingBimodal() function has a new alpha argument, the 
+    significance level used to classify the samples. The default value 
+    (0.05) gives the same classification as before.
+
+    - The classification results now contain the one-sided p-value of each 
+    sample (p_value column) and the p-value adjusted across samples with 
+    the Benjamini-Hochberg method (adjusted_p_value column).
+
+
 CHANGES IN VERSION 0.99.10
 --------------------------
 

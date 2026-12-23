@@ -5,7 +5,7 @@
 \alias{validateRunSubtypingSubSection}
 \title{Permutation parameters validation for the runSubtyping function}
 \usage{
-validateRunSubtypingSubSection(nbAll, permRatio, permNbr, upscaleNbr)
+validateRunSubtypingSubSection(nbAll, permRatio, permNbr, upscaleNbr, alpha)
 }
 \arguments{
 \item{nbAll}{an \code{integer} representing the total number of samples 
@@ -23,6 +23,9 @@ number of permutation samplings done.}
 \item{upscaleNbr}{an \code{integer}, 2 or higher, representing the
 number of values taken from the normal distribution for each sample to run 
 the upscaling step.}
+
+\item{alpha}{a \code{numeric} between 0 and 1 (exclusive) representing the
+significance level of the one-sided test done for each sample.}
 }
 \value{
 \code{TRUE} when all parameters are valid
@@ -36,7 +39,7 @@ the user before quitting the program.
 
 ## The function returns TRUE when all parameters are valid
 splitTypeR:::validateRunSubtypingSubSection(nbAll=15, permRatio=0.8, 
-    permNbr=10, upscaleNbr=10)
+    permNbr=10, upscaleNbr=10, alpha=0.05)
 
 }
 \author{

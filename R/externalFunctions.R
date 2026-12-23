@@ -44,12 +44,20 @@
 #' number of values taken for the normal distribution for each sample to run 
 #' the up-scaling step. Default: \code{10}.
 #'
+#' @param alpha a \code{numeric} between 0 and 1 (exclusive) representing the
+#' significance level of the one-sided test done for each sample. A sample 
+#' is assigned to a signature when its unadjusted p-value is lower than 
+#' \code{alpha}. The classification threshold is the (1 - \code{alpha}) 
+#' quantile of the "low-mean" distribution. Default: \code{0.05}.
+#'
 #' @return a \code{SplitTypeRdata} object containing the signature-specific  
 #' classification for each sample as well as all the results generated at 
 #' each step of the statistical workflow. The results can be accessed with 
 #' the getters (\code{signatures()}, \code{gsvaResults()}, 
 #' \code{permutations()}, \code{standardDeviation()}, \code{upscaling()}, 
-#' \code{model()}, \code{threshold()} and \code{classification()}).
+#' \code{model()}, \code{threshold()} and \code{classification()}). The 
+#' classification includes, for each sample, the one-sided p-value and the 
+#' p-value adjusted across samples with the Benjamini-Hochberg method.
 #' 
 #' @examples
 #'
@@ -73,12 +81,12 @@
 #' @encoding UTF-8
 #' @export
 runSubtypingBimodal <- function(geneLists, expectedCountsMatrixLog, 
-    permRatio=0.75, permNbr=20, upscaleNbr=10) {
+    permRatio=0.75, permNbr=20, upscaleNbr=10, alpha=0.05) {
 
     ## Validate parameters
     validateRunSubtyping(geneLists=geneLists,
         expectedCountsMatrixLog=expectedCountsMatrixLog, permRatio=permRatio, 
-        permNbr=permNbr, upscaleNbr=upscaleNbr)
+        permNbr=permNbr, upscaleNbr=upscaleNbr, alpha=alpha)
 
     ## If fewer than 10 samples, a warning
     if (ncol(expectedCountsMatrixLog) < 10) {
@@ -119,11 +127,11 @@ runSubtypingBimodal <- function(geneLists, expectedCountsMatrixLog,
 
     ## Classification threshold of each signature
     threshold(finalSaveData) <- calculateThreshold(geneLists=geneLists, 
-        modelMix=resMix)
+        modelMix=resMix, alpha=alpha)
     
     ## Classification step
     resClass <- sampleClassification(geneLists=geneLists, gsvaRes=resGSVA, 
-            modelMix=resMix)
+            modelMix=resMix, alpha=alpha)
     classification(finalSaveData) <- resClass
     
     return(finalSaveData)

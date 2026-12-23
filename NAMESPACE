@@ -67,6 +67,8 @@ importFrom(rlang,.data)
 importFrom(stats,
   density,
   dnorm,
+  p.adjust,
+  pnorm,
   qnorm,
   rnorm,
   sd
