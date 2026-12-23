@@ -38,9 +38,10 @@ for each signature. The \code{list} should have one entry per signature.
 Default: \code{NULL}.}
 
 \item{\code{threshold}}{\code{NULL} or a \code{list} of the classification 
-thresholds for each signature. The threshold corresponds to the 95th 
-percentile of the "low-mean" distribution of the mixture model. The 
-\code{list} should have one entry per signature. 
+thresholds for each signature. The threshold corresponds to the 
+(1 - alpha) quantile of the "low-mean" distribution of the mixture model 
+(the 95th percentile by default). The \code{list} should have one entry 
+per signature. 
 Default: \code{NULL}.}
 
 \item{\code{classification}}{\code{NULL} or a \code{list} of the classification for 

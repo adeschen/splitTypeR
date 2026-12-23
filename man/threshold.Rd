@@ -15,9 +15,9 @@ threshold(x)
 }
 \value{
 \code{NULL} or a \code{list} of the classification thresholds  
-for each signature. The threshold corresponds to the 95th percentile of 
-the "low-mean" distribution of the mixture model. The \code{list} should 
-be have one entry per signature.
+for each signature. The threshold corresponds to the (1 - alpha) quantile 
+of the "low-mean" distribution of the mixture model (the 95th percentile 
+by default). The \code{list} should have one entry per signature.
 }
 \description{
 A function for getting the threshold slot in a 

@@ -15,7 +15,19 @@ classification(x)
 }
 \value{
 \code{NULL} or a \code{list} of the classification 
-for each signature. The \code{list} should have one entry per signature.
+for each signature. The \code{list} should have one entry per signature. 
+Each entry is a \code{data.frame} with one row per sample, or \code{NA} 
+when the mixture model could not be calculated. The columns are:
+\itemize{
+    \item \code{GSVA_score} the GSVA score of the sample
+    \item \code{p_value} the one-sided p-value of the sample, based on the 
+    "low-mean" distribution of the mixture model
+    \item \code{adjusted_p_value} the p-value adjusted across the samples, 
+    separately for each signature, with the Benjamini-Hochberg method
+    \item \code{classification} the name of the signature when the 
+    unadjusted p-value is lower than the \code{alpha} value passed to 
+    \link{runSubtypingBimodal}; \code{unclassified} otherwise
+}
 }
 \description{
 A function for getting the classification slot in a 

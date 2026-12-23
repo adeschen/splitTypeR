@@ -26,6 +26,9 @@
 #' number of values taken for the normal distribution for each sample to run 
 #' the upscaling step. 
 #' 
+#' @param alpha a \code{numeric} between 0 and 1 (exclusive) representing the
+#' significance level of the one-sided test done for each sample.
+#' 
 #' @return \code{TRUE} when all parameters are valid
 #' 
 #' @examples
@@ -44,13 +47,13 @@
 #' ## The function returns TRUE when all parameters are valid
 #' splitTypeR:::validateRunSubtyping(geneLists=gList, 
 #'      expectedCountsMatrixLog=expCountsLog, permRatio=0.8, permNbr=10, 
-#'      upscaleNbr=20)
+#'      upscaleNbr=20, alpha=0.05)
 #' 
 #' @author Astrid Deschênes
 #' @encoding UTF-8
 #' @keywords internal
 validateRunSubtyping <- function(geneLists, expectedCountsMatrixLog, 
-        permRatio, permNbr, upscaleNbr) {
+        permRatio, permNbr, upscaleNbr, alpha) {
     
     if (!(inherits(geneLists, "list") && length(geneLists) > 1)) {
         stop("The \'geneLists\' object must be a list with ",
@@ -85,7 +88,8 @@ validateRunSubtyping <- function(geneLists, expectedCountsMatrixLog,
     }
 
     return(validateRunSubtypingSubSection(nbAll=ncol(expectedCountsMatrixLog), 
-        permRatio=permRatio, permNbr=permNbr, upscaleNbr=upscaleNbr))
+        permRatio=permRatio, permNbr=permNbr, upscaleNbr=upscaleNbr, 
+        alpha=alpha))
 }
 
 #' @title Permutation parameters validation for the runSubtyping function
@@ -110,20 +114,23 @@ validateRunSubtyping <- function(geneLists, expectedCountsMatrixLog,
 #' number of values taken from the normal distribution for each sample to run 
 #' the upscaling step. 
 #' 
+#' @param alpha a \code{numeric} between 0 and 1 (exclusive) representing the
+#' significance level of the one-sided test done for each sample.
+#' 
 #' @return \code{TRUE} when all parameters are valid
 #' 
 #' @examples
 #' 
 #' ## The function returns TRUE when all parameters are valid
 #' splitTypeR:::validateRunSubtypingSubSection(nbAll=15, permRatio=0.8, 
-#'     permNbr=10, upscaleNbr=10)
+#'     permNbr=10, upscaleNbr=10, alpha=0.05)
 #' 
 #' @author Astrid Deschênes
 #' @importFrom S4Vectors isSingleNumber
 #' @encoding UTF-8
 #' @keywords internal
 validateRunSubtypingSubSection <- function(nbAll, permRatio, permNbr, 
-    upscaleNbr) {
+    upscaleNbr, alpha) {
     
     if (!(isSingleNumber(permRatio) && permRatio > 0 && 
             permRatio < 1)) {
@@ -152,6 +159,10 @@ validateRunSubtypingSubSection <- function(nbAll, permRatio, permNbr,
             upscaleNbr >= 2)) {
         stop("The \'upscaleNbr\' must be an integer equal to or ", 
             "higher than 2.")
+    }
+
+    if (!(isSingleNumber(alpha) && alpha > 0 && alpha < 1)) {
+        stop("The \'alpha\' must be a numeric between 0 and 1.")
     }
     
     return(TRUE)    

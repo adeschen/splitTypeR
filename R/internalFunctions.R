@@ -306,10 +306,10 @@ normalMix <- function(geneLists, resultNorm) {
 #'
 #' @description This function calculates the classification threshold of 
 #' each signature using the mixture model of normal distributions. The 
-#' threshold corresponds to the 95th percentile of the sub-distribution with 
-#' the lower mean value (the alternative distribution). A sample with a 
-#' score above the threshold has a probability lower than 0.05 of being part 
-#' of the alternative distribution.
+#' threshold corresponds to the (1 - alpha) quantile of the sub-distribution 
+#' with the lower mean value (the alternative distribution). With the default 
+#' \code{alpha} value, this is the 95th percentile. A sample with a score 
+#' above the threshold has a one-sided p-value lower than \code{alpha}.
 #' 
 #' @param geneLists a \code{list} containing signature gene lists. 
 #' 
@@ -318,6 +318,10 @@ normalMix <- function(geneLists, resultNorm) {
 #' of two normal distributions for the signature calculated with sampled 
 #' values. The entry corresponds to the object returned by the 
 #' `mixtools::normalmixEM` function.
+#' 
+#' @param alpha a \code{numeric} between 0 and 1 (exclusive) representing the
+#' significance level of the one-sided test done for each sample. 
+#' Default: \code{0.05}.
 #' 
 #' @returns a \code{list} containing one entry for each gene signature 
 #' present in the \code{geneLists} object. Each entry contains the 
@@ -341,13 +345,14 @@ normalMix <- function(geneLists, resultNorm) {
 #' model <- list("SignatureA"=modelExp, "SignatureB"=modelExp)
 #' 
 #' ## Calculate the classification threshold of each signature
-#' splitTypeR:::calculateThreshold(geneLists=geneLists, modelMix=model)
+#' splitTypeR:::calculateThreshold(geneLists=geneLists, modelMix=model, 
+#'     alpha=0.05)
 #' 
 #' @author Astrid Deschênes
 #' @importFrom stats qnorm
 #' @encoding UTF-8
 #' @keywords internal
-calculateThreshold <- function(geneLists, modelMix) {
+calculateThreshold <- function(geneLists, modelMix, alpha=0.05) {
 
     ## Storage for the threshold of each signature
     result <- list()
@@ -355,7 +360,7 @@ calculateThreshold <- function(geneLists, modelMix) {
         model <- modelMix[[i]]
         if (!all(is.na(model))) {
             posMin <- which.min(model$mu)
-            result[[i]] <- qnorm(p=0.95, mean=model$mu[posMin], 
+            result[[i]] <- qnorm(p=1 - alpha, mean=model$mu[posMin], 
                                     sd=model$sigma[posMin], lower.tail=TRUE)
         } else {
             result[[i]] <- NA
@@ -375,8 +380,11 @@ calculateThreshold <- function(geneLists, modelMix) {
 #' sample belongs to this alternative distribution. Samples that successfully 
 #' reject the null hypothesis are assigned to the signature classification. 
 #' By contrast, samples that fail to reject the null hypothesis remain 
-#' unclassified. The null hypothesis is rejected when the probability of 
-#' the samples being part of the alternative distribution is lower than 0.05. 
+#' unclassified. The null hypothesis is rejected when the one-sided p-value, 
+#' which is the probability of obtaining a score at least as high from the 
+#' alternative distribution, is lower than \code{alpha}. The p-values adjusted 
+#' for multiple testing are also returned, but are not used to assign the 
+#' samples.
 #' 
 #' @param geneLists a \code{list} containing signature gene lists. 
 #'
@@ -390,14 +398,23 @@ calculateThreshold <- function(geneLists, modelMix) {
 #' values. The entry corresponds to the object returned by the 
 #' `mixtools::normalmixEM` function.
 #' 
+#' @param alpha a \code{numeric} between 0 and 1 (exclusive) representing the
+#' significance level of the one-sided test done for each sample. 
+#' Default: \code{0.05}.
+#' 
 #' @returns a \code{list} containing one entry for each gene signature 
-#' present in the \code{geneLists} object. Each entry contains the 
-#' signature-specific classification assigned to each sample. When the sample 
-#' is not assigned to the signature, the \code{unclassified} value is present. 
-#' Conversely, the name of the signature 
-#' is present when the sample is assigned to the signature. When the mixture 
-#' of normal distributions has not been calculated successfully, the \code{NA}
-#' value is returned.
+#' present in the \code{geneLists} object. Each entry is a \code{data.frame} 
+#' with one row per sample and 4 columns:
+#' \itemize{
+#'     \item \code{GSVA_score} the GSVA score of the sample
+#'     \item \code{p_value} the one-sided p-value of the sample
+#'     \item \code{adjusted_p_value} the p-value adjusted across the samples, 
+#'     separately for each signature, with the Benjamini-Hochberg method
+#'     \item \code{classification} the name of the signature when the sample 
+#'     is assigned to the signature; \code{unclassified} otherwise
+#' }
+#' When the mixture of normal distributions has not been calculated 
+#' successfully, the \code{NA} value is returned.
 #' 
 #' @examples
 #'
@@ -434,7 +451,7 @@ calculateThreshold <- function(geneLists, modelMix) {
 #' 
 #' ## Obtain the assignment of each sample for each signature
 #' result <- splitTypeR:::sampleClassification(geneLists=geneLists, 
-#'     gsvaRes=resClass, modelMix=model)
+#'     gsvaRes=resClass, modelMix=model, alpha=0.05)
 #'     
 #' ## Assignment for the classical signature
 #' head(result$classical)
@@ -442,24 +459,33 @@ calculateThreshold <- function(geneLists, modelMix) {
 #' head(result$basal)
 #' 
 #' @author Astrid Deschênes
-#' @importFrom mixtools normalmixEM
-#' @importFrom stats qnorm
+#' @importFrom stats p.adjust pnorm
 #' @encoding UTF-8
 #' @keywords internal
-sampleClassification <- function(geneLists, gsvaRes, modelMix) {
+sampleClassification <- function(geneLists, gsvaRes, modelMix, alpha=0.05) {
 
     ## Classification threshold of each signature
-    thresholds <- calculateThreshold(geneLists=geneLists, modelMix=modelMix)
+    thresholds <- calculateThreshold(geneLists=geneLists, modelMix=modelMix, 
+        alpha=alpha)
 
     ## Storage for the results of the mixed model
     result <- list()
     for (i in names(geneLists)) {
         if (!is.na(thresholds[[i]])) {
-            q95Min <- thresholds[[i]]
+            posMin <- which.min(modelMix[[i]]$mu)
             resultTable <- as.data.frame(gsvaRes[i,])
             colnames(resultTable) <- c("GSVA_score")
+            ## One-sided p-value using the distribution with the lower mean
+            resultTable$p_value <- pnorm(q=resultTable$GSVA_score, 
+                mean=modelMix[[i]]$mu[posMin], 
+                sd=modelMix[[i]]$sigma[posMin], lower.tail=FALSE)
+            ## The adjustment is done across all samples
+            resultTable$adjusted_p_value <- p.adjust(resultTable$p_value, 
+                method="BH")
             resultTable$classification <- "unclassified"
-            resultTable$classification[resultTable$GSVA_score > q95Min] <- i
+            ## A score above the threshold is equivalent to p-value < alpha
+            resultTable$classification[resultTable$GSVA_score > 
+                thresholds[[i]]] <- i
             result[[i]] <- resultTable
         } else {
             result[[i]] <- NA
