@@ -1,7 +1,7 @@
-# Description of the files in inst/extdata
+# Description of the file in inst/extdata
 
-This document describes how the files present in the `inst/extdata`
-directory of the **splitTypeR** package were generated. Both files are used
+This document describes how the file present in the `inst/extdata`
+directory of the **splitTypeR** package was generated. The file is used
 in the package vignette.
 
 
@@ -49,23 +49,6 @@ the files from the GDC and does the following steps:
 * `colData(se)`: the `Sample_ID`, `Case_ID` (patient), `Sex_At_Birth`,
   `Tissue_Type` and `GDC_File_ID` (identifier of the downloaded file) of
   each PDO.
-
-
-## Moffitt_Tiriac_2018_Assignation.txt
-
-A tab-delimited text file with two columns:
-
-* `Line`: the GDC sample identifier of the PDO (matching the column names of
-  `GDC_PDO_NormCounts.RDS`).
-* `Moffitt`: the subtype (`Basal-like` or `Classical`) assigned to the PDO.
-
-The file contains the 38 PDOs present in `GDC_PDO_NormCounts.RDS`.
-
-### Source
-
-The subtypes, as defined by Moffitt et al. (2015), that were assigned to the
-PDOs in Tiriac et al. (2018). The names of the PDOs used in the publication
-were replaced by the corresponding GDC sample identifiers.
 
 
 # Other file in inst/scripts
