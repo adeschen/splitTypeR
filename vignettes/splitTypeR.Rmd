@@ -635,37 +635,12 @@ table(subtypes$Subtype)
 
 <br />
 
-The subtypes can be compared with those assigned in Tiriac et al.
-[@Tiriac2018].
-
-```{r classificationTiriac, echo=TRUE}
-
-## Assignments from Tiriac et al., using the GDC sample identifiers
-pathAssign <- system.file("extdata", "Moffitt_Tiriac_2018_Assignation.txt",
-                        package="splitTypeR")
-tiriacAssign <- read.table(pathAssign, sep="\t", header=TRUE)
-
-## Merge the current subtypes with the Tiriac et al. assignments
-subtypes <- merge(subtypes, tiriacAssign, by.x="Samples", by.y="Line")
-subtypes$Agreement <- ifelse(subtypes$Subtype == subtypes$Moffitt,
-    "Same classification", "Different classification")
-
-table(subtypes$Subtype, subtypes$Moffitt)
-```
-
-<br />
-
-About `r round(mean(subtypes$Subtype == subtypes$Moffitt) * 100)`% of the
-samples (`r sum(subtypes$Subtype == subtypes$Moffitt)` out of
-`r nrow(subtypes)`) are assigned the same subtype.
-
 The following graph shows the GSVA scores of each sample for both
 signatures. The dashed lines represent the classification threshold of each
 signature (the 95th percentile of the "low-mean" distribution). A sample
 located to the right of the vertical line is assigned to the classical
 signature, while a sample located above the horizontal line is assigned to
-the basal-like signature. The samples for which the classification differs
-from Tiriac et al. [@Tiriac2018] are labeled.
+the basal-like signature. The unclassified samples are labeled.
 
 ```{r subtypeGraph, echo=TRUE, fig.width=7, fig.height=5.5}
 
@@ -680,14 +655,13 @@ ggplot(subtypes, aes(x=Classical, y=Basal)) +
         linetype="dashed", color="gray40") +
     geom_hline(yintercept=threshold(result)[['Basal-like']],
         linetype="dashed", color="gray40") +
-    geom_point(aes(color=Agreement, shape=Moffitt), size=3) +
-    geom_text(data=subtypes[subtypes$Agreement == "Different classification", ],
+    geom_point(aes(color=Subtype), size=3) +
+    geom_text(data=subtypes[subtypes$Subtype == "unclassified", ],
         aes(label=Samples), hjust=-0.3, size=3.5) +
-    scale_color_manual(values=c("Same classification"="gray60",
-        "Different classification"="firebrick")) +
+    scale_color_manual(values=c("Classical"="steelblue",
+        "Basal-like"="firebrick", "unclassified"="gray50")) +
     labs(x="GSVA score - Classical signature",
-        y="GSVA score - Basal-like signature",
-        color="Compared to Tiriac et al.", shape="Tiriac et al.") +
+        y="GSVA score - Basal-like signature") +
     theme_bw()
 
 ```
@@ -695,10 +669,7 @@ ggplot(subtypes, aes(x=Classical, y=Basal)) +
 <br />
 
 Samples S202 and S221 are located in the region where both signatures are
-assigned and therefore remain unclassified. Sample S220 has intermediate
-scores and is located close to this region. Sample S161, assigned to the
-basal-like subtype in Tiriac et al., has scores similar to those of other
-classical samples.
+assigned and therefore remain unclassified.
 
 <br />
 
