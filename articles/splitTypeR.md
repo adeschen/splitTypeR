@@ -920,12 +920,56 @@ assign one subtype to each sample.
 
 \
 
+The subtypes can be compared with those obtained with a commonly used
+approach: an unsupervised hierarchical clustering on the genes of the
+original basal-like and classical signatures from Moffitt et al.
+(Moffitt et al. 2015). Two clusters are extracted. The cluster with the
+highest expression of the basal-like genes, relative to the classical
+genes, is labeled as basal-like.
+
+\
+`## Moffitt et al. signatures, retaining the genes present in the dataset`\
+`moffittBasal`` ``<-`` `[`intersect`](https://generics.r-lib.org/reference/setops.html)`(`[`getGenesInSignature`](https://adeschen.github.io/splitTypeR/reference/getGenesInSignature.md)`(``"Moffitt_Basal_like"``)``,`\
+`    `[`rownames`](https://rdrr.io/r/base/colnames.html)`(``log2normCounts``)``)`\
+`moffittClassical`` ``<-`` `[`intersect`](https://generics.r-lib.org/reference/setops.html)`(`[`getGenesInSignature`](https://adeschen.github.io/splitTypeR/reference/getGenesInSignature.md)`(``"Moffitt_Classical"``)``,`\
+`    `[`rownames`](https://rdrr.io/r/base/colnames.html)`(``log2normCounts``)``)`\
+\
+`## Scale the expression of each gene (z-score)`\
+`zScores`` ``<-`` `[`t`](https://rdrr.io/r/base/t.html)`(`[`scale`](https://rdrr.io/r/base/scale.html)`(`[`t`](https://rdrr.io/r/base/t.html)`(``log2normCounts``[`[`c`](https://rdrr.io/r/base/c.html)`(``moffittBasal``, ``moffittClassical``)``, ``]``)``)``)`\
+\
+`## Hierarchical clustering of the samples in two clusters`\
+`clusters`` ``<-`` `[`cutree`](https://rdrr.io/r/stats/cutree.html)`(`[`hclust`](https://rdrr.io/r/stats/hclust.html)`(`[`dist`](https://rdrr.io/r/stats/dist.html)`(`[`t`](https://rdrr.io/r/base/t.html)`(``zScores``)``)``, method``=``"ward.D2"``)``, k``=``2``)`\
+\
+`## Identify the basal-like cluster`\
+`basalScore`` ``<-`` `[`colMeans`](https://rdrr.io/pkg/MatrixGenerics/man/rowMeans.html)`(``zScores``[``moffittBasal``, ``]``)`` ``-`\
+`    `[`colMeans`](https://rdrr.io/pkg/MatrixGenerics/man/rowMeans.html)`(``zScores``[``moffittClassical``, ``]``)`\
+`basalCluster`` ``<-`` `[`names`](https://rdrr.io/r/base/names.html)`(`[`which.max`](https://rdrr.io/r/base/which.min.html)`(`[`tapply`](https://rdrr.io/r/base/tapply.html)`(``basalScore``, ``clusters``, ``mean``)``)``)`\
+`subtypes``$``Clustering`` ``<-`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``clusters``[``subtypes``$``Samples``]`` ``==`` ``basalCluster``,`\
+`    ``"Basal-like"``, ``"Classical"``)`\
+\
+[`table`](https://rdrr.io/r/base/table.html)`(``splitTypeR``=``subtypes``$``Subtype``, Clustering``=``subtypes``$``Clustering``)`
+
+    ##               Clustering
+    ## splitTypeR     Basal-like Classical
+    ##   Basal-like            7         0
+    ##   Classical             0        29
+    ##   unclassified          0         2
+
+\
+
+The two approaches give the same subtype for 36 of the 38 samples. This
+comparison is not an independent validation, as both approaches use the
+same expression data. In addition, the clusters can change with the
+distance and the linkage method selected, and the clustering always
+assigns each sample to a cluster, even when its subtype is ambiguous.
+
 The following graph shows the GSVA scores of each sample for both
 signatures. The dashed lines represent the classification threshold of
 each signature (the 95th percentile of the “low-mean” distribution). A
 sample located to the right of the vertical line is assigned to the
 classical signature, while a sample located above the horizontal line is
-assigned to the basal-like signature. The unclassified samples are
+assigned to the basal-like signature. The shape of the points represents
+the subtype obtained with the clustering. The unclassified samples are
 labeled.
 
 \
@@ -940,13 +984,14 @@ labeled.
 `        linetype``=``"dashed"``, color``=``"gray40"``)`` ``+`\
 `    `[`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html)`(``yintercept``=`[`threshold`](https://adeschen.github.io/splitTypeR/reference/threshold.md)`(``result``)``[[``'Basal-like'``]``]``,`\
 `        linetype``=``"dashed"``, color``=``"gray40"``)`` ``+`\
-`    `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(`[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``color``=``Subtype``)``, size``=``3``)`` ``+`\
+`    `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(`[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``color``=``Subtype``, shape``=``Clustering``)``, size``=``3``)`` ``+`\
 `    `[`geom_text`](https://ggplot2.tidyverse.org/reference/geom_text.html)`(``data``=``subtypes``[``subtypes``$``Subtype`` ``==`` ``"unclassified"``, ``]``,`\
 `        `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``label``=``Samples``)``, hjust``=``-``0.3``, size``=``3.5``)`` ``+`\
 `    `[`scale_color_manual`](https://ggplot2.tidyverse.org/reference/scale_manual.html)`(``values``=`[`c`](https://rdrr.io/r/base/c.html)`(``"Classical"``=``"steelblue"``,`\
 `        ``"Basal-like"``=``"firebrick"``, ``"unclassified"``=``"gray50"``)``)`` ``+`\
 `    `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``x``=``"GSVA score - Classical signature"``,`\
-`        y``=``"GSVA score - Basal-like signature"``)`` ``+`\
+`        y``=``"GSVA score - Basal-like signature"``,`\
+`        color``=``"splitTypeR"``, shape``=``"Clustering"``)`` ``+`\
 `    `[`theme_bw`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
 ![](splitTypeR_files/figure-html/subtypeGraph-1.png)
@@ -984,7 +1029,7 @@ Here is the output of
 [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) on the
 system on which this document was compiled:
 
-    ## R Under development (unstable) (2026-12-21 r91136)
+    ## R Under development (unstable) (2026-12-22 r91143)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
