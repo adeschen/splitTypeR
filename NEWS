@@ -18,8 +18,9 @@ SIGNIFICANT USER-VISIBLE CHANGES
     files of the NCI Genomic Data Commons (project ORGANOID-PANCREATIC). 
     The script creating the dataset is in inst/scripts. The 
     Tiriac_NormExpCounts.RDS and Moffitt_Tiriac_2018_Assignation.txt files 
-    have been removed, as well as the comparison with the Tiriac et al. 
-    subtypes in the vignette.
+    have been removed. In the vignette, the comparison with the Tiriac et 
+    al. subtypes has been replaced by a comparison with a hierarchical 
+    clustering on the Moffitt et al. signatures.
 
 
 CHANGES IN VERSION 0.99.10
