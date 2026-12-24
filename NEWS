@@ -11,6 +11,16 @@ NEW FEATURES
     sample (p_value column) and the p-value adjusted across samples with 
     the Benjamini-Hochberg method (adjusted_p_value column).
 
+SIGNIFICANT USER-VISIBLE CHANGES
+
+    - The dataset used in the vignette has been replaced. The new dataset
+    (inst/extdata/GDC_PDO_NormCounts.RDS) is created only from open-access 
+    files of the NCI Genomic Data Commons (project ORGANOID-PANCREATIC). 
+    The script creating the dataset is in inst/scripts. The 
+    Tiriac_NormExpCounts.RDS file has been removed. The 
+    Moffitt_Tiriac_2018_Assignation.txt file now uses the GDC sample 
+    identifiers and only contains the samples of the new dataset.
+
 
 CHANGES IN VERSION 0.99.10
 --------------------------
