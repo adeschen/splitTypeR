@@ -175,22 +175,24 @@ extractFromNormalDist <- function(geneLists, gsvaRes, gsvaSD, nbValues) {
     
     ## Storage for the results of the drawing
     resultNorm <- list()
-
+    
     ## Select a specific number of values from a normal distribution 
     ## for each sample
     for (i in names(geneLists)) {
-        tmpM <- matrix(data=NA, nrow=ncol(gsvaRes), ncol=nbValues)
-        rownames(tmpM) <- colnames(gsvaRes)
-    
-        for(name in rownames(tmpM)) {
-            mean <- gsvaRes[i, name]
-            sd <- unname(gsvaSD[[i]][name])
-            if (!is.na(mean) && !is.na(sd)) {
-                tmpM[name, ] <- rnorm(n=nbValues, mean=mean, sd=sd)
-            }
-        }
+        means <- unname(gsvaRes[i, ])
+        sds <- unname(gsvaSD[[i]][colnames(gsvaRes)])
+        ## Samples with missing mean or standard deviation are kept as NA
+        valid <- !is.na(means) & !is.na(sds)
+        
+        tmpM <- matrix(data=NA_real_, nrow=ncol(gsvaRes), ncol=nbValues,
+                        dimnames=list(colnames(gsvaRes), NULL))
+        tmpM[valid, ] <- matrix(rnorm(n=sum(valid) * nbValues, 
+                            mean=rep(means[valid], each=nbValues), 
+                            sd=rep(sds[valid], each=nbValues)), 
+                            ncol=nbValues, byrow=TRUE)
         resultNorm[[i]] <- tmpM
     }
+    
     return(resultNorm)
 }
 
@@ -271,7 +273,7 @@ normalMix <- function(geneLists, resultNorm) {
     resModel <- list()
     for (i in names(geneLists)) {
         ## Vector of all sampled values for the signature (NA might be present)
-        allRes <- vapply(resultNorm[[i]], FUN=unlist, numeric(1))
+        allRes <- as.numeric(resultNorm[[i]])
         resModel[[i]] <- tryCatch({
             ## Remove NA values before calculating the normal distributions
             ## The messages printed by normalmixEM() (number of iterations)
