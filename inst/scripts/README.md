@@ -1,8 +1,3 @@
-# Description of the files in inst/extdata
-
-This document describes how the files present in the `inst/extdata`
-directory of the **splitTypeR** package were generated. Both files are used
-=======
 # Description of the file in inst/extdata
 
 This document describes how the file present in the `inst/extdata`
