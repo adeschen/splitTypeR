@@ -1026,7 +1026,7 @@ Here is the output of
 [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) on the
 system on which this document was compiled:
 
-    ## R Under development (unstable) (2026-12-26 r91163)
+    ## R Under development (unstable) (2026-12-27 r91164)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
