@@ -16,11 +16,7 @@ SIGNIFICANT USER-VISIBLE CHANGES
     - The dataset used in the vignette has been replaced. The new dataset
     (inst/extdata/GDC_PDO_NormCounts.RDS) is created only from open-access 
     files of the NCI Genomic Data Commons (project ORGANOID-PANCREATIC). 
-    The script creating the dataset is in inst/scripts. The 
-    Tiriac_NormExpCounts.RDS file has been removed. The 
-    Moffitt_Tiriac_2018_Assignation.txt file now uses the GDC sample 
-    identifiers and only contains the samples of the new dataset.
-
+    The script creating the dataset is in inst/scripts. 
 
 CHANGES IN VERSION 0.99.10
 --------------------------
@@ -166,8 +162,7 @@ DOCUMENTATION
 
     - Vignette: new schematic figure for the classification step, new table 
     describing the runSubtypingBimodal() parameters, display of the full 
-    mixture model and of the classification thresholds, and new scatter plot 
-    comparing the classification with Tiriac et al. (2018)
+    mixture model and of the classification thresholds
 
 
 CHANGES IN VERSION 0.99.2
