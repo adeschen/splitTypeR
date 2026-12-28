@@ -1,8 +1,5 @@
 # Transcriptomic Classification using Mixture of Normal Distributions
 
-    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
-    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'HDF5Array'
-
 \
 
 **Package**: *splitTypeR*\
@@ -12,7 +9,7 @@
 (ORCID: <https://orcid.org/0000-0002-8017-2712>), Lustgarten Foundation
 \[fnd\]\
 **Version**: 0.99.11\
-**Compiled date**: 2026-12-24\
+**Compiled date**: 2026-12-28\
 **License**: Artistic-2.0\
 
 ## Licensing and citing
@@ -1029,7 +1026,7 @@ Here is the output of
 [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html) on the
 system on which this document was compiled:
 
-    ## R Under development (unstable) (2026-12-22 r91143)
+    ## R Under development (unstable) (2026-12-26 r91163)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -1059,7 +1056,7 @@ system on which this document was compiled:
     ##  [7] IRanges_2.49.0              S4Vectors_0.53.2           
     ##  [9] BiocGenerics_0.61.1         generics_0.1.4             
     ## [11] MatrixGenerics_1.27.0       matrixStats_1.6.0          
-    ## [13] knitr_1.53                  BiocStyle_2.43.1           
+    ## [13] knitr_1.53                  BiocStyle_2.43.3           
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] DBI_1.4.0                   GSEABase_1.77.2            
